@@ -12,6 +12,6 @@
   </ItemGroup>
   <ItemGroup>
     <!-- the shell channel client: github.com/EpicMorg/HammerShell -->
-    <PackageReference Include="EpicMorg.HammerShell.Client" Version="0.1.0" />
+    <PackageReference Include="EpicMorg.HammerShell.Client" Version="0.2.0" />
   </ItemGroup>
 </Project>
