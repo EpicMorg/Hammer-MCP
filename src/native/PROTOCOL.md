@@ -127,6 +127,7 @@ and `"module"` (addresses are relative to `hammer_dll.dll` / `hammerplusplus_dll
 | `activeDoc`, `doc.vtable` | as for GoldSrc (`0x931280`, `0x74d8b4`) |
 | `doc.selection` | **pointer** to the document's `CSelection` (`0x9f0`) |
 | `selection.list` | the `CUtlVector<CMapClass*>` inside `CSelection` (`0xc`): memory pointer, then allocated, grow, size |
+| `selection.blockItem`, `selection.blockObject` | Hammer++ 8846–8849 only: the list is a `CUtlVector` over `CUtlBlockMemory` (block pointer array, block count, `indexMask:27`/`indexShift:5`, then size); item *i* is `blocks[i >> shift] + (i & mask) * blockItem` and holds the object pointer at `blockObject` (`0xc`, `0x8`). Both or neither |
 | `object.origin`, `object.mins`, `object.maxs`, `object.parent` | `CMapClass` fields; mins/maxs = the box Hammer's own selection bounds use |
 | `entity.className` (+`Length`), `entity.keyValues` | in the `CEditGameClass` part of `CMapEntity` (`0x144`, `0x124`) |
 | `kv.nodes`, `kv.alloc`, `kv.root`, `kv.nodeSize`, `kv.left`, `kv.right`, `kv.key`(+`Length`), `kv.value`(+`Length`) | the keyvalue `CUtlDict` (a red-black tree with 16-bit indices): node array, its size, root index, node stride, child links, `MDkeyvalue` key / value |

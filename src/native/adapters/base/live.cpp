@@ -43,7 +43,7 @@ std::string g_reason;   // why live reading is off (shown in Status)
 // switch the feature off, not throw inside Hammer's window procedure
 const char* const kLengths[] = { "entity.classNameLength", "entity.keyLength", "entity.valueLength", "face.textureLength",
     "kv.keyLength", "kv.valueLength" };
-const char* const kStrides[] = { "entity.keyValueSize", "face.size", "kv.nodeSize" };
+const char* const kStrides[] = { "entity.keyValueSize", "face.size", "kv.nodeSize", "selection.blockItem" };
 constexpr uintptr_t kMaxLength = 4096, kMaxStride = 64 * 1024;
 
 constexpr size_t kMaxItems = 200, kMaxKeys = 128, kMaxFaces = 512, kMaxList = 100000;
@@ -111,6 +111,28 @@ std::vector<uptr> UtlVector(uptr vec) {
     if (!mem || !Rd(vec + sizeof(uptr) + 8, count) || count < 0 || (size_t)count > kMaxList) return out;
     out.resize(count);
     if (count && !Rd(mem, out.data(), count * sizeof(uptr))) out.clear();
+    return out;
+}
+
+// Hammer++ 8846-8849: the selection list is a CUtlVector over CUtlBlockMemory { T** blocks; int blockCount;
+// int indexMask : 27, indexShift : 5; } then int size; item i = blocks[i >> shift] + (i & mask) * itemSize,
+// the object pointer at objectOffset inside the item
+std::vector<uptr> BlockVector(uptr vec, uptr itemSize, uptr objectOffset) {
+    std::vector<uptr> out;
+    uptr blocks = Ptr(vec);
+    int blockCount = 0, count = 0;
+    uint32_t packed = 0;
+    if (!blocks || !itemSize || objectOffset + sizeof(uptr) > itemSize) return out;
+    if (!Rd(vec + sizeof(uptr), blockCount) || !Rd(vec + 2 * sizeof(uptr), packed) || !Rd(vec + sizeof(uptr) + 8, count)) return out;
+    if (count < 0 || (size_t)count > kMaxList || blockCount <= 0) return out;
+    uint32_t shift = packed >> 27, mask = packed & 0x07ffffff;
+    for (int i = 0; i < count; ++i) {
+        uint32_t block = (uint32_t)i >> shift;
+        if (block >= (uint32_t)blockCount) { out.clear(); break; }
+        uptr base = Ptr(blocks + block * sizeof(uptr));
+        if (!base) { out.clear(); break; }
+        out.push_back(Ptr(base + ((uint32_t)i & mask) * itemSize + objectOffset));
+    }
     return out;
 }
 
@@ -346,6 +368,10 @@ bool Load(const std::string& profileLine) {
         for (auto k : kSourceTreeKeys) tree = tree && f.count(k);
         for (auto k : kSourceArrayKeys) array = array && f.count(k);
         g_selection = g_selection && (tree || array);
+        // a block-vector selection list needs both the item size and the object pointer inside the item
+        if (Has("selection.blockItem") != Has("selection.blockObject") ||
+            (Has("selection.blockItem") && Num("selection.blockObject") + sizeof(uptr) > Num("selection.blockItem")))
+            g_selection = false;
     } else
         for (auto k : kSelectionKeys) g_selection = g_selection && f.count(k);
     for (auto k : kLengths)
@@ -374,8 +400,12 @@ std::string Selection(const std::string& id) {
     std::string why;
     uptr doc = Document(why);
     if (!doc) return Error(id, why);
-    // GoldSrc: a CPtrList inside the document; Source: a pointer to CSelection, whose CUtlVector lists the objects
-    auto objs = g_source ? UtlVector(Ptr(doc + Num("doc.selection")) + Num("selection.list")) : PtrList(doc + Num("doc.selection"));
+    // GoldSrc: a CPtrList inside the document; Source: a pointer to CSelection, whose CUtlVector lists the objects;
+    // Hammer++ 8846-8849 keep it in a block vector (selection.blockItem / selection.blockObject)
+    uptr list = Ptr(doc + Num("doc.selection")) + Num("selection.list");
+    auto objs = !g_source ? PtrList(doc + Num("doc.selection"))
+        : Has("selection.blockItem") ? BlockVector(list, Num("selection.blockItem"), Num("selection.blockObject"))
+        : UtlVector(list);
     std::string s = Head("selection", id) + ",\"count\":" + std::to_string(objs.size());
     if (Has("doc.selectionBounds") && !objs.empty()) {
         uptr b = (g_source ? Ptr(doc + Num("doc.selection")) : doc) + Num("doc.selectionBounds");

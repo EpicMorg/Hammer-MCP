@@ -43,7 +43,7 @@
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "6eb18c2da55237f9aef5bef2bd5f89155c735d1a24df13b028731c67fa6b579d", "linked": "2021-03-14" },
       "shell": { "present": false },
       "memory": {
-        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x74289c", "doc.vtable": "0x5bfd94", "doc.selection": "0x9c8", "selection.list": "0xc",
+        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x74289c", "doc.vtable": "0x5bfd94", "doc.selection": "0x9c8", "selection.list": "0xc", "selection.blockItem": "0xc", "selection.blockObject": "0x8",
         "object.origin": "0x14", "object.mins": "0x68", "object.maxs": "0x74", "object.parent": "0x8",
         "entity.vtable": "0x5d6b50", "entity.className": "0xf8", "entity.classNameLength": "0x40", "entity.keyValues": "0xd8",
         "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0", "kv.right": "0x2", "kv.nodeSize": "0x42c",
@@ -61,7 +61,7 @@
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "9f1200daa5be04c8b37041f855bb172510bfc84b28c9118df9d5f9ba8dba98c5", "linked": "2021-03-14" },
       "shell": { "present": false },
       "memory": {
-        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x7417d4", "doc.vtable": "0x5bea24", "doc.selection": "0x9c8", "selection.list": "0xc",
+        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x7417d4", "doc.vtable": "0x5bea24", "doc.selection": "0x9c8", "selection.list": "0xc", "selection.blockItem": "0xc", "selection.blockObject": "0x8",
         "object.origin": "0x14", "object.mins": "0x68", "object.maxs": "0x74", "object.parent": "0x8",
         "entity.vtable": "0x5d57e0", "entity.className": "0xf8", "entity.classNameLength": "0x40", "entity.keyValues": "0xd8",
         "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0", "kv.right": "0x2", "kv.nodeSize": "0x42c",
@@ -79,7 +79,7 @@
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "c67bf296c182fdd053f599feef0ec46259b55b1cbc26bc827afeb2300beea608", "linked": "2021-03-14" },
       "shell": { "present": false },
       "memory": {
-        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x74395c", "doc.vtable": "0x5bfd94", "doc.selection": "0x9c8", "selection.list": "0xc",
+        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x74395c", "doc.vtable": "0x5bfd94", "doc.selection": "0x9c8", "selection.list": "0xc", "selection.blockItem": "0xc", "selection.blockObject": "0x8",
         "object.origin": "0x14", "object.mins": "0x68", "object.maxs": "0x74", "object.parent": "0x8",
         "entity.vtable": "0x5d6b50", "entity.className": "0xf8", "entity.classNameLength": "0x40", "entity.keyValues": "0xd8",
         "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0", "kv.right": "0x2", "kv.nodeSize": "0x42c",
@@ -97,7 +97,7 @@
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "abf018e8fc43c6b435f5cacd9f02b3294024ff558234566b9f287facfd81e17b", "linked": "2021-03-17" },
       "shell": { "present": false },
       "memory": {
-        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x742904", "doc.vtable": "0x5bf3d4", "doc.selection": "0x9c8", "selection.list": "0xc",
+        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x742904", "doc.vtable": "0x5bf3d4", "doc.selection": "0x9c8", "selection.list": "0xc", "selection.blockItem": "0xc", "selection.blockObject": "0x8",
         "object.origin": "0x14", "object.mins": "0x68", "object.maxs": "0x74", "object.parent": "0x8",
         "entity.vtable": "0x5d6450", "entity.className": "0xf8", "entity.classNameLength": "0x40", "entity.keyValues": "0xd8",
         "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0", "kv.right": "0x2", "kv.nodeSize": "0x42c",
@@ -115,7 +115,7 @@
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "84e0634c0453b8b202fc11d46bedca4a068e816d369cabf2baafb337885073ad", "linked": "2021-03-17" },
       "shell": { "present": false },
       "memory": {
-        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x7418cc", "doc.vtable": "0x5bf2c4", "doc.selection": "0x9c8", "selection.list": "0xc",
+        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x7418cc", "doc.vtable": "0x5bf2c4", "doc.selection": "0x9c8", "selection.list": "0xc", "selection.blockItem": "0xc", "selection.blockObject": "0x8",
         "object.origin": "0x14", "object.mins": "0x68", "object.maxs": "0x74", "object.parent": "0x8",
         "entity.vtable": "0x5d6350", "entity.className": "0xf8", "entity.classNameLength": "0x40", "entity.keyValues": "0xd8",
         "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0", "kv.right": "0x2", "kv.nodeSize": "0x42c",
@@ -133,7 +133,7 @@
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "f3f19d1fe13649d6f1ed469941e515e1f21e50b098948f149929ad88d9eb420b", "linked": "2021-03-17" },
       "shell": { "present": false },
       "memory": {
-        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x743994", "doc.vtable": "0x5c0354", "doc.selection": "0x9c8", "selection.list": "0xc",
+        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x743994", "doc.vtable": "0x5c0354", "doc.selection": "0x9c8", "selection.list": "0xc", "selection.blockItem": "0xc", "selection.blockObject": "0x8",
         "object.origin": "0x14", "object.mins": "0x68", "object.maxs": "0x74", "object.parent": "0x8",
         "entity.vtable": "0x5d73e0", "entity.className": "0xf8", "entity.classNameLength": "0x40", "entity.keyValues": "0xd8",
         "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0", "kv.right": "0x2", "kv.nodeSize": "0x42c",
@@ -151,7 +151,7 @@
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "786ccc3b13586f24f2b472ce842e9695d3042ab2588f5e6dbc3e00e755561935", "linked": "2021-03-21" },
       "shell": { "present": false },
       "memory": {
-        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x745914", "doc.vtable": "0x5c24e4", "doc.selection": "0x9c8", "selection.list": "0xc",
+        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x745914", "doc.vtable": "0x5c24e4", "doc.selection": "0x9c8", "selection.list": "0xc", "selection.blockItem": "0xc", "selection.blockObject": "0x8",
         "object.origin": "0x14", "object.mins": "0x68", "object.maxs": "0x74", "object.parent": "0x8",
         "entity.vtable": "0x5d94b8", "entity.className": "0xf8", "entity.classNameLength": "0x40", "entity.keyValues": "0xd8",
         "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0", "kv.right": "0x2", "kv.nodeSize": "0x42c",
@@ -169,7 +169,7 @@
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "cc882fe6e80e9fab9d29e639e50bb6351394bc9ed51b2cf93212a605dcfca2f9", "linked": "2021-03-21" },
       "shell": { "present": false },
       "memory": {
-        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x7458e4", "doc.vtable": "0x5c23e4", "doc.selection": "0x9c8", "selection.list": "0xc",
+        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x7458e4", "doc.vtable": "0x5c23e4", "doc.selection": "0x9c8", "selection.list": "0xc", "selection.blockItem": "0xc", "selection.blockObject": "0x8",
         "object.origin": "0x14", "object.mins": "0x68", "object.maxs": "0x74", "object.parent": "0x8",
         "entity.vtable": "0x5d93c8", "entity.className": "0xf8", "entity.classNameLength": "0x40", "entity.keyValues": "0xd8",
         "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0", "kv.right": "0x2", "kv.nodeSize": "0x42c",
@@ -187,7 +187,7 @@
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "b2378c97201084cb1fd2f6d8ab2c1c5ef9cdc5bcbb802cf99dea3a1e4228c6bf", "linked": "2021-03-21" },
       "shell": { "present": false },
       "memory": {
-        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x7459d4", "doc.vtable": "0x5c2474", "doc.selection": "0x9c8", "selection.list": "0xc",
+        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x7459d4", "doc.vtable": "0x5c2474", "doc.selection": "0x9c8", "selection.list": "0xc", "selection.blockItem": "0xc", "selection.blockObject": "0x8",
         "object.origin": "0x14", "object.mins": "0x68", "object.maxs": "0x74", "object.parent": "0x8",
         "entity.vtable": "0x5d9458", "entity.className": "0xf8", "entity.classNameLength": "0x40", "entity.keyValues": "0xd8",
         "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0", "kv.right": "0x2", "kv.nodeSize": "0x42c",
@@ -205,7 +205,7 @@
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "dbd7b943c7b36ca77d4865bc51e0564079ff093eacd05df7b9467de6c2266609", "linked": "2021-03-24" },
       "shell": { "present": false },
       "memory": {
-        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x74590c", "doc.vtable": "0x5c24c4", "doc.selection": "0x9c8", "selection.list": "0xc",
+        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x74590c", "doc.vtable": "0x5c24c4", "doc.selection": "0x9c8", "selection.list": "0xc", "selection.blockItem": "0xc", "selection.blockObject": "0x8",
         "object.origin": "0x14", "object.mins": "0x68", "object.maxs": "0x74", "object.parent": "0x8",
         "entity.vtable": "0x5d9478", "entity.className": "0xf8", "entity.classNameLength": "0x40", "entity.keyValues": "0xd8",
         "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0", "kv.right": "0x2", "kv.nodeSize": "0x42c",
@@ -223,7 +223,7 @@
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "065ccd2fcd22378f8b03b13f46842188d9aff307c91107a102954f6d9a87e4f5", "linked": "2021-03-24" },
       "shell": { "present": false },
       "memory": {
-        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x7458d4", "doc.vtable": "0x5c23d4", "doc.selection": "0x9c8", "selection.list": "0xc",
+        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x7458d4", "doc.vtable": "0x5c23d4", "doc.selection": "0x9c8", "selection.list": "0xc", "selection.blockItem": "0xc", "selection.blockObject": "0x8",
         "object.origin": "0x14", "object.mins": "0x68", "object.maxs": "0x74", "object.parent": "0x8",
         "entity.vtable": "0x5d9398", "entity.className": "0xf8", "entity.classNameLength": "0x40", "entity.keyValues": "0xd8",
         "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0", "kv.right": "0x2", "kv.nodeSize": "0x42c",
@@ -241,7 +241,7 @@
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "cb70752b803d6c2545a16bf4e5d9f892c0c9fbaa195ad499529189a31156fa77", "linked": "2021-03-24" },
       "shell": { "present": false },
       "memory": {
-        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x7459c4", "doc.vtable": "0x5c2454", "doc.selection": "0x9c8", "selection.list": "0xc",
+        "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x7459c4", "doc.vtable": "0x5c2454", "doc.selection": "0x9c8", "selection.list": "0xc", "selection.blockItem": "0xc", "selection.blockObject": "0x8",
         "object.origin": "0x14", "object.mins": "0x68", "object.maxs": "0x74", "object.parent": "0x8",
         "entity.vtable": "0x5d9418", "entity.className": "0xf8", "entity.classNameLength": "0x40", "entity.keyValues": "0xd8",
         "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0", "kv.right": "0x2", "kv.nodeSize": "0x42c",

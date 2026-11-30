@@ -58,6 +58,11 @@ public class HammerRegistryTests
                     Assert.InRange(Convert.ToInt32(b.Memory["solid.faceBlockSize"], 16), 1, 512);
                 }
             }
+            // Hammer++ 8846-8849: the selection list is a block vector, item size and object offset come together
+            Assert.Equal(b.Memory.ContainsKey("selection.blockItem"), b.Memory.ContainsKey("selection.blockObject"));
+            if (b.Memory.ContainsKey("selection.blockItem"))
+                Assert.True(Convert.ToInt32(b.Memory["selection.blockObject"], 16) + (b.Id.EndsWith("-x64", StringComparison.Ordinal) ? 8 : 4)
+                    <= Convert.ToInt32(b.Memory["selection.blockItem"], 16), $"{b.Id}: the object pointer is outside the block item");
             // the camera is optional for Source layouts (found live, not statically), but all or nothing
             if (!isSource || camera.Any(b.Memory.ContainsKey))
             {

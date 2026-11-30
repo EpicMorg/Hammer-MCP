@@ -31,8 +31,8 @@ Hammer-MCP recognises the editor by the hash of its exe/DLL and looks it up in t
 | GoldSrc: Worldcraft 1.1–3.3 | 7 | — | ○ | ○ | ○ ⁵ | ○ ⁵ |
 | J.A.C.K. / Jackhammer, x64 | 2 | — | — | — | — | — |
 
-¹ Live-checked on 8862 x86. On 8846 the camera works, but the selection layout failed the live check and is being
-fixed (8846–8849).
+¹ Live-checked on 8862 x86. On 8846 the camera works; its first selection check failed because 8846–8849
+keep the selection in a block vector, now read as such (static fix, waiting for a live re-check).
 ² Live-checked on 3.129; the other releases share its layouts by static analysis.
 ³ Nuclear Dawn is checked live (all five). L4D2 and Portal 2 Hammer start only through Steam as the Authoring Tools,
 so their live check is still to do.
