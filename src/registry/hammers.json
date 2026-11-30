@@ -6,7 +6,7 @@
       "id": "hpp-tf2-8873-x64",
       "family": "hammerplusplus", "branch": "tf2", "build": 8873, "arch": "x64",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "a34149879cdf5f91f417063163c52ece898c087bc86e20773f00b722c4bf573b", "linked": "2026-10-27" },
-      "shell": { "present": true, "versionRule": "file", "checkVersionOnlyInSession": true },
+      "shell": { "present": true, "versionRule": "none", "checkVersionOnlyInSession": true },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt",
       "injectAdapter": "menu",
       "verified": { "liveShell": "2026-11-10" },
@@ -24,7 +24,7 @@
       "id": "hpp-2013sp-8873-x86",
       "family": "hammerplusplus", "branch": "2013sp", "build": 8873, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "7af77189243ea622aa722323a7dfa31a7eb8cf759b1c949b2c9631ac5e048754", "linked": "2026-10-27" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt",
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa357d0", "doc.vtable": "0x84507c", "doc.selection": "0xa20", "selection.list": "0xc",
@@ -1314,7 +1314,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "2013mp", "build": 8867, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "0d51b10e104f00ec8bf61f851726d58e1e4b6b341a892913cc491b8a1d7891b0", "linked": "2024-07-02" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x95a1e0", "doc.vtable": "0x7b78bc", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x7d8254", "entity.className": "0x154",
@@ -1330,7 +1330,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "2013sp", "build": 8867, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "f2386ca14349010a69318fec16a9e39bce98f9c39a3ee886303b598c254008b2", "linked": "2024-07-02" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0x95a1e0", "doc.vtable": "0x7b78bc", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x7d8254", "entity.className": "0x154",
@@ -1346,7 +1346,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "gmod", "build": 8867, "arch": "x64",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "edf235e40fb2efe3c1b2a0cd7b3f18bc3e33a5769720eac352ac4eaa82594387", "linked": "2024-07-02" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xbd7b60", "doc.vtable": "0x9012c0", "doc.selection": "0xb88", "selection.list": "0x18",
         "object.origin": "0x50", "object.mins": "0xb0", "object.maxs": "0xbc", "object.parent": "0x40", "entity.vtable": "0x933170", "entity.className": "0x1c8",
@@ -1362,7 +1362,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "l4d2", "build": 8867, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "448ffd972c566f986fabef7272595e63a1861cd069d46b393b97ef1adedcc4fe", "linked": "2024-07-02" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa3e874", "doc.vtable": "0x86269c", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x8831e4", "entity.className": "0x154",
@@ -1378,7 +1378,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "tf2", "build": 8867, "arch": "x64",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "9edfddbc10cec97f107338fdec19425ad0dcf71e91482a821d52de72409a5ecd", "linked": "2024-07-02" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xbca2c8", "doc.vtable": "0x8f2210", "doc.selection": "0xb88", "selection.list": "0x18",
         "object.origin": "0x50", "object.mins": "0xb0", "object.maxs": "0xbc", "object.parent": "0x40", "entity.vtable": "0x924138", "entity.className": "0x1c8",
@@ -1394,7 +1394,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "2013mp", "build": 8868, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "53aa7ae607afc49c489966dd6576c5d565c966681f82b733ba5f32d1c6a0b992", "linked": "2024-07-28" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa166b0", "doc.vtable": "0x82a9cc", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x84b754", "entity.className": "0x154",
@@ -1410,7 +1410,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "2013sp", "build": 8868, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "1d300362f444c3c02c810803a61055ea22bfaea2af7b50ac961ea6326e92c926", "linked": "2024-07-28" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa166b0", "doc.vtable": "0x82a9cc", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x84b744", "entity.className": "0x154",
@@ -1426,7 +1426,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "gmod", "build": 8868, "arch": "x64",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "678f1cc5f7e1fba91d69747185fcfc6fbaf3809a9747408b1e102fe57bd48297", "linked": "2024-10-07" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xc442b8", "doc.vtable": "0x95f4b0", "doc.selection": "0xb88", "selection.list": "0x18",
         "object.origin": "0x50", "object.mins": "0xb0", "object.maxs": "0xbc", "object.parent": "0x40", "entity.vtable": "0x991918", "entity.className": "0x1c8",
@@ -1442,7 +1442,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "l4d2", "build": 8868, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "724eae5d35dcff8f855976751df1fcf000ca289f4222760236e1ef1089d8b617", "linked": "2024-07-28" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa8ade4", "doc.vtable": "0x8a77ac", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x8c86d4", "entity.className": "0x154",
@@ -1458,7 +1458,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "tf2", "build": 8868, "arch": "x64",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "81d4a0268c97454c030a8899000d0b4630a15815c6ed32e670ba3c3d5c82e054", "linked": "2024-10-19" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xc40718", "doc.vtable": "0x95c380", "doc.selection": "0xb88", "selection.list": "0x18",
         "object.origin": "0x50", "object.mins": "0xb0", "object.maxs": "0xbc", "object.parent": "0x40", "entity.vtable": "0x98e870", "entity.className": "0x1c8",
@@ -1474,7 +1474,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "2013mp", "build": 8869, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "acfed5d42a03d69b42691282dc1ce65490fdb753faf945951f61f147b4bfe0dc", "linked": "2024-11-18" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa1e2b0", "doc.vtable": "0x830cc4", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x8512d4", "entity.className": "0x154",
@@ -1490,7 +1490,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "2013sp", "build": 8869, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "bd991ce935fb64efb5a7b3f4fd175e1eaaca368aace7df36660d271cdbff21b6", "linked": "2024-11-18" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa1e350", "doc.vtable": "0x830d14", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x851324", "entity.className": "0x154",
@@ -1506,7 +1506,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "gmod", "build": 8869, "arch": "x64",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "f2b05d4a9d71e9030a11a081a35f4be83e04f4cfc5dab737424cbf900d41780b", "linked": "2024-11-18" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xc442b8", "doc.vtable": "0x95faf0", "doc.selection": "0xb88", "selection.list": "0x18",
         "object.origin": "0x50", "object.mins": "0xb0", "object.maxs": "0xbc", "object.parent": "0x40", "entity.vtable": "0x991058", "entity.className": "0x1c8",
@@ -1522,7 +1522,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "l4d2", "build": 8869, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "3be71ff24ada72b937913f707cb1cd46f38614b0b96b3b014a11ba6e9cc4d2c1", "linked": "2024-11-18" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa8ce14", "doc.vtable": "0x8a9b24", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x8ca2e4", "entity.className": "0x154",
@@ -1538,7 +1538,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "portal2", "build": 8869, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "de57de17f5396a3dbb60bc31b54cdd6bedacf5888d067de3164d03c38d0ca6a4", "linked": "2024-11-18" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa90948", "doc.vtable": "0x8adb8c", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x8ce384", "entity.className": "0x154",
@@ -1554,7 +1554,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "tf2", "build": 8869, "arch": "x64",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "0cb6f0be9b4cbe229bfef1eb2fcff1dd8b0b28b32f2cf1ceb4fc45efb1486eb4", "linked": "2025-03-21" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xc406a8", "doc.vtable": "0x95cb10", "doc.selection": "0xb88", "selection.list": "0x18",
         "object.origin": "0x50", "object.mins": "0xb0", "object.maxs": "0xbc", "object.parent": "0x40", "entity.vtable": "0x98e070", "entity.className": "0x1c8",
@@ -1570,7 +1570,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "2013mp", "build": 8870, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "f7c7fc20c8d2a7218cf33587712a71b2c01094f7af9c1e17e6e0c817baba4629", "linked": "2025-08-01" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa1f3c8", "doc.vtable": "0x82ee7c", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x84f504", "entity.className": "0x154",
@@ -1586,7 +1586,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "2013sp", "build": 8870, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "34bfea6aa96a85022d886a4b52283edb44d7a1b8626ea3eb036a495ac1b61412", "linked": "2025-08-01" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa1f458", "doc.vtable": "0x82eecc", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x84f554", "entity.className": "0x154",
@@ -1602,7 +1602,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "gmod", "build": 8870, "arch": "x64",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "6783980594e18a36558292c328e4f085adafe4e189ee2beacc42831c5dcfed09", "linked": "2025-08-01" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xc47488", "doc.vtable": "0x95fcc0", "doc.selection": "0xb88", "selection.list": "0x18",
         "object.origin": "0x50", "object.mins": "0xb0", "object.maxs": "0xbc", "object.parent": "0x40", "entity.vtable": "0x9912e8", "entity.className": "0x1c8",
@@ -1618,7 +1618,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "l4d2", "build": 8870, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "545d8595952668bc974420a1f7d800bee63d6a42d0497ec0a1e69ef35e2436ac", "linked": "2025-08-01" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa8e048", "doc.vtable": "0x8a7cdc", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x8c84f4", "entity.className": "0x154",
@@ -1634,7 +1634,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "portal2", "build": 8870, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "c6f4860c5bebc83bb4cf7d1eb3c2af82ff82d93deb56af3098369bfd9770b7bb", "linked": "2025-08-01" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa92bf8", "doc.vtable": "0x8acd44", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x8cd5a4", "entity.className": "0x154",
@@ -1650,7 +1650,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "tf2", "build": 8870, "arch": "x64",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "503ed77c48187a7b54bae7575b161d0529ba027471b991fc34943d8f6d7e1284", "linked": "2025-08-01" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xc458b8", "doc.vtable": "0x95ecb0", "doc.selection": "0xb88", "selection.list": "0x18",
         "object.origin": "0x50", "object.mins": "0xb0", "object.maxs": "0xbc", "object.parent": "0x40", "entity.vtable": "0x990270", "entity.className": "0x1c8",
@@ -1666,7 +1666,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "2013mp", "build": 8871, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "dadfb6dac03e227727bc1ae8f016bcddf69e0b5084f9f1b03a907b91b9f4a922", "linked": "2026-04-14" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa2a2c0", "doc.vtable": "0x839e6c", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x85a4f4", "entity.className": "0x154",
@@ -1682,7 +1682,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "2013sp", "build": 8871, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "dcb387dd85e87b1fcbd0e1ab4863c40db736507423a853b1e2a5646f1f56da0b", "linked": "2026-04-14" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa29350", "doc.vtable": "0x838ebc", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x859544", "entity.className": "0x154",
@@ -1698,7 +1698,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "gmod", "build": 8871, "arch": "x64",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "1434d4b6969070ed2a79df4c4d342552c5e337204260f57612059afa7b4722fe", "linked": "2026-04-14" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xc523e8", "doc.vtable": "0x968ca0", "doc.selection": "0xb88", "selection.list": "0x18",
         "object.origin": "0x50", "object.mins": "0xb0", "object.maxs": "0xbc", "object.parent": "0x40", "entity.vtable": "0x99a2f8", "entity.className": "0x1c8",
@@ -1714,7 +1714,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "l4d2", "build": 8871, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "d0fffc08aaad4be75fa80ae5088d488aab16fc5efaef867361d26e6c62ba418c", "linked": "2026-04-14" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa98f70", "doc.vtable": "0x8b2d0c", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x8d3524", "entity.className": "0x154",
@@ -1730,7 +1730,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "mvz", "build": 8871, "arch": "x64",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "8560a185993c9440a508404ca8698daf741408d110e514a42e084c4fce1043b6", "linked": "2026-09-15" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xc66c78", "doc.vtable": "0x97bcf0", "doc.selection": "0xb88", "selection.list": "0x18",
         "object.origin": "0x50", "object.mins": "0xb0", "object.maxs": "0xbc", "object.parent": "0x40", "entity.vtable": "0x9ad3a0", "entity.className": "0x1c8",
@@ -1746,7 +1746,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "portal2", "build": 8871, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "ae176e1f027f7792c2b697c94d1b13f8725095884befcef943a6bb8ca2772b9b", "linked": "2026-04-14" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa9daa0", "doc.vtable": "0x8b7d74", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x8d85d4", "entity.className": "0x154",
@@ -1762,7 +1762,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "tf2", "build": 8871, "arch": "x64",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "43334b440530fd1f73162aaeca437ac4689ca46dd98440971b333056943b21f5", "linked": "2026-04-14" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xc52798", "doc.vtable": "0x969c90", "doc.selection": "0xb88", "selection.list": "0x18",
         "object.origin": "0x50", "object.mins": "0xb0", "object.maxs": "0xbc", "object.parent": "0x40", "entity.vtable": "0x99b290", "entity.className": "0x1c8",
@@ -1778,7 +1778,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "2013mp", "build": 8872, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "86c88bec344b95a6f7d6e21ce1d5d2e9f673cc8dc6035466eda1050aa3a9840d", "linked": "2026-10-01" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa35740", "doc.vtable": "0x84502c", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x865764", "entity.className": "0x154",
@@ -1794,7 +1794,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "2013sp", "build": 8872, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "b4ecf459e8b4a761ac9a859c5649e2a21fc912b02b71bf838e7a71bf7130cccc", "linked": "2026-10-01" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa357d0", "doc.vtable": "0x84507c", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x8657b4", "entity.className": "0x154",
@@ -1810,7 +1810,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "gmod", "build": 8872, "arch": "x64",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "f463ba57f4b1795f73091ab2d314bfef0b7248eceb79af2f707a7286d041a27d", "linked": "2026-10-01" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xc62878", "doc.vtable": "0x977eb0", "doc.selection": "0xb88", "selection.list": "0x18",
         "object.origin": "0x50", "object.mins": "0xb0", "object.maxs": "0xbc", "object.parent": "0x40", "entity.vtable": "0x9a95d8", "entity.className": "0x1c8",
@@ -1826,7 +1826,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "l4d2", "build": 8872, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "782dfab498614543a93cebf9b0a06bec2bb99730d8e31ae4c7517561579b22c6", "linked": "2026-10-01" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xaa4370", "doc.vtable": "0x8bde9c", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x8de754", "entity.className": "0x154",
@@ -1842,7 +1842,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "mvz", "build": 8872, "arch": "x64",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "58c266c6576185922044031c7be8e24b567f4e2c341d85b0a3e8872c8a05686c", "linked": "2026-10-01" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xc62c98", "doc.vtable": "0x978e90", "doc.selection": "0xb88", "selection.list": "0x18",
         "object.origin": "0x50", "object.mins": "0xb0", "object.maxs": "0xbc", "object.parent": "0x40", "entity.vtable": "0x9aa540", "entity.className": "0x1c8",
@@ -1858,7 +1858,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "portal2", "build": 8872, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "63b339825ab7a505d890a32b571e483588f5a1300925c049b872788f60a44e5c", "linked": "2026-10-01" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xaa8f20", "doc.vtable": "0x8c2f04", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x8e3814", "entity.className": "0x154",
@@ -1874,7 +1874,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "2013mp", "build": 8873, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "fd3343eb374bc2cdf599b697e4c5e9dd95d3d3937f5fe600f88213e3f58d3efd", "linked": "2026-10-27" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xa35740", "doc.vtable": "0x84502c", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x865764", "entity.className": "0x154",
@@ -1890,7 +1890,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "gmod", "build": 8873, "arch": "x64",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "6ea1d26b7f27ed90a91b98df76f9ff04a0d9fcdbef2a77c012bfc1af9de1d095", "linked": "2026-10-27" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xc62878", "doc.vtable": "0x977eb0", "doc.selection": "0xb88", "selection.list": "0x18",
         "object.origin": "0x50", "object.mins": "0xb0", "object.maxs": "0xbc", "object.parent": "0x40", "entity.vtable": "0x9a95d8", "entity.className": "0x1c8",
@@ -1906,7 +1906,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "l4d2", "build": 8873, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "d272626bb4a0ccdd37ab870ed1e3dd38ceb72f51dfc6c8a47c428d227ca4e07a", "linked": "2026-10-27" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xaa4370", "doc.vtable": "0x8bde9c", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x8de754", "entity.className": "0x154",
@@ -1922,7 +1922,7 @@
       "injectAdapter": "menu",
       "family": "hammerplusplus", "branch": "portal2", "build": 8873, "arch": "x86",
       "match": { "dll": "hammerplusplus_dll.dll", "sha256": "81c086bc6e0fc4a54a0922027613b2518fe2cfb57e71bfca0e826e385e289f19", "linked": "2026-10-27" },
-      "shell": { "present": true },
+      "shell": { "present": true, "versionRule": "none" },
       "memory": {
         "layout": "source", "module": "hammerplusplus_dll.dll", "activeDoc": "0xaa8f20", "doc.vtable": "0x8c2f04", "doc.selection": "0xa20", "selection.list": "0xc",
         "object.origin": "0x2c", "object.mins": "0x7c", "object.maxs": "0x88", "object.parent": "0x20", "entity.vtable": "0x8e3814", "entity.className": "0x154",

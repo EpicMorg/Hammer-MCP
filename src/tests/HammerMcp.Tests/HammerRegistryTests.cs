@@ -76,6 +76,16 @@ public class HammerRegistryTests
     }
 
     [Fact]
+    public void ShellVersionRuleIsKnown()
+    {
+        // Hammer++ 8867+ session_begin compares neither the map name nor the version (static analysis); stock Hammer does
+        var builds = HammerRegistry.Load(RegistryPath).Builds.Where(b => b.Shell.Present).ToList();
+        Assert.All(builds, b => Assert.Contains(b.Shell.VersionRule, new[] { "file", "none" }));
+        Assert.All(builds.Where(b => b.Family == "hammerplusplus"), b => Assert.Equal("none", b.Shell.VersionRule));
+        Assert.Contains(builds, b => b.Shell.VersionRule == "file");
+    }
+
+    [Fact]
     public void EveryGoldSrcEditorHasItsSettingsKey()
     {
         // found by running each editor (2026-11-15): where Options > Textures keeps the texture WAD list

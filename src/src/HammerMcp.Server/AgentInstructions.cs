@@ -19,7 +19,8 @@ internal static class AgentInstructions
         - Edits go into the map currently open in Hammer and appear immediately. Creation, deletion and rotation can be
           undone (undo / Ctrl+Z); keyvalue changes cannot - read the old value with get_entity first if it matters.
         - The map must be saved first: sessions are bound to the mapversion of the saved .vmf. If an edit is refused,
-          call save_map and retry.
+          call save_map and retry. Hammer++ does not check the version itself: save before editing there too, or the
+          addresses taken from the saved file may not match what is open.
         - Entities are addressed by class + origin (x y z), there are no ids. Two entities of the same class at the
           same origin cannot be told apart: the server refuses such edits and refuses to create a second entity at an
           occupied address. Use list_entities to find exact origins; place new entities at distinct coordinates.
