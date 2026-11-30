@@ -13,8 +13,8 @@ jobs:
       run:
         working-directory: src
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: src/global.json
       - name: Native (for the app's native\ folder)
@@ -44,12 +44,12 @@ jobs:
       matrix:
         arch: [Win32, x64]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Configure
         run: cmake -S src/native -B build/native-${{ matrix.arch }} -A ${{ matrix.arch }}
       - name: Build
         run: cmake --build build/native-${{ matrix.arch }} --config Release
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: native-${{ matrix.arch }}
           path: |
