@@ -2659,6 +2659,8 @@
       "match": { "dll": "hammer_dll.dll", "sha256": "baaee6d3e3c80fc8d531b233c26f8a7099d90ca55d5915473ea5724f4039ab81", "linked": "2023-04-25" },
       "memory": {
         "layout": "source", "module": "hammer_dll.dll", "activeDoc": "0x7b97d8", "doc.vtable": "0x600ac4", "doc.selection": "0x1b8", "selection.list": "0xc",
+        "layout": "source", "module": "hammer_dll.dll", "activeDoc": "0x7b97d8", "doc.vtable": "0x600ac4", "doc.selection": "0x1b8", "selection.blockItem": "0xc",
+        "layout": "source", "module": "hammer_dll.dll", "activeDoc": "0x7b97d8", "doc.vtable": "0x600ac4", "doc.selection": "0x1b8", "selection.blockObject": "0x8",
         "object.origin": "0x14", "object.mins": "0x64", "object.maxs": "0x70", "object.parent": "0x8", "entity.vtable": "0x618ff4", "entity.className": "0xfc",
         "entity.classNameLength": "0x40", "entity.keyValues": "0xdc", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
