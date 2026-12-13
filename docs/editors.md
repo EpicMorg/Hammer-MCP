@@ -28,24 +28,27 @@ Hammer-MCP recognises the editor by the hash of its exe/DLL and looks it up in t
 | Strata Hammer (Portal: Revolution), x64 | 1 | — | ○ | — | — | — |
 | Source 2 Hammer (CS2, Dota 2) | 3 | — | — | — | — | — ⁴ |
 | GoldSrc: Valve Hammer Editor 3.4 / 3.5 and its mods (CSM, Neo, Neon) | 7 | — | ● | ● | ● | ● |
-| GoldSrc: Worldcraft 1.1–3.3 | 7 | — | ○ | ○ | ○ ⁵ | ○ ⁵ |
+| GoldSrc: Worldcraft 1.1–3.3 | 7 | — | ○ ⁵ | ● ⁵ | ● ⁵ | ● ⁵ |
 | J.A.C.K. / Jackhammer, x64 | 2 | — | — | — | — | — |
 
 ¹ Live-checked on 8862 x86. On 8846 the camera works; its first selection check failed because 8846–8849
 keep the selection in a block vector, now read as such (static fix, waiting for a live re-check).
 ² Live-checked on 3.129; the other releases share its layouts by static analysis.
 ³ Nuclear Dawn is checked live (all five). L4D2 and Portal 2 Hammer start only through Steam as the Authoring Tools,
-so their live check is still to do.
+so their live check is still to do. The Episode One SDK Hammer (2007) crashes on start outside the old SDK Launcher
+(stack overflow in its Steam file system), so it is not checked live.
 ⁴ Source 2: maps are read from `.vmap` files, and the unsaved state of the open map through the game's developer
 console (VConsole2). Live-checked on CS2.
-⁵ Worldcraft 3.3 only.
+⁵ The adapter, selection and camera exist for Worldcraft 3.3 only; it is checked live, Select All included. For
+1.1–2.1 only the menu ids are found statically. Worldcraft 3.3 needs its own .rmf test map: it reads neither
+.vmf nor the Valve 220 .map written by newer editors.
 
 Live checks so far (0.9 development builds; each one covers shell edits where the build has the channel, the adapter,
 the selection with entities and a brush, the camera and a mouse-wheel step):
 
-- Hammer++: 8873 TF2 x64, 8862 x86 (no shell channel), 8846 x86 (camera only).
+- Hammer++: 8873 TF2 x64, 8862, 8849 and 8846 x86 (no shell channel).
 - Stock Hammer: TF2 x64, HL2 (2024) x86, Garry's Mod x86 and x64, Counter-Strike: Source x64, Nuclear Dawn.
-- Source Level Editor 3.129; Valve Hammer Editor 3.4 and 3.5; CS2 (map reading incl. unsaved state).
+- Source Level Editor 3.129; Valve Hammer Editor 3.4 and 3.5; Worldcraft 3.3; CS2 (map reading incl. unsaved state).
 
 Static rows become live ones as they are checked; the registry records the details per build.
 
