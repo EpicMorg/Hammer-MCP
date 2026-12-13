@@ -193,8 +193,7 @@ dotnet test --solution HammerMcp.sln
 src/src/HammerMcp.Core      formats (VMF with outputs, RMF/MAP via Sledge, tolerant FGD parser incl. Hammer++/GMod
                             extensions, VMT, Hammer game configs), map validation, build registry, menu ids
 src/src/HammerMcp.Shell     menu commands (WM_COMMAND), process discovery; the shell channel (WM_COPYDATA, sessions)
-                            is here in 0.8 and moves to the standalone HammerShell.Client library in 0.9
-                            (see docs/shell-channel.md)
+                            comes from the EpicMorg.HammerShell.Client package (github.com/EpicMorg/HammerShell)
 src/src/HammerMcp.Server    MCP server (Streamable HTTP, Bearer token) and tools
 src/src/HammerMcp.App       hammer-mcp.exe — WinForms window + tray
 src/src/HammerMcp.Cli       hammer-mcp-cli.exe — the server without the tray app (stdio / HTTP)

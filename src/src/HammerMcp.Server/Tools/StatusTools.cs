@@ -34,7 +34,7 @@ public sealed class StatusTools(HammerRegistry registry, HammerTarget target, Ha
             UserRequests: Requests(),
             Approval: target.Changes.AskUser ? "ask" : "auto",
             PendingChanges: target.Changes.Count,
-            Adapter: target.Adapter?.Hello is { } a ? new AdapterStatus(a.Adapter, a.Version, a.Build, target.Adapter.CanReadLive) : null,
+            Adapter: target.Adapter?.Hello is { } a ? new AdapterStatus(a.Adapter, a.Version, a.Build, target.Adapter.CanReadLive, target.Adapter.CanReadCamera) : null,
             ProcessId: process.ProcessId,
             ExePath: process.ExePath,
             Arch: PeHeader.TryRead(process.ExePath)?.Arch,
@@ -228,7 +228,10 @@ public sealed class StatusTools(HammerRegistry registry, HammerTarget target, Ha
     /// </summary>
     public static IEnumerable<string> EditorDllCandidates(string exePath, string dir)
     {
-        if (Path.GetFileNameWithoutExtension(exePath).StartsWith("hammerplusplus", StringComparison.OrdinalIgnoreCase))
+        var name = Path.GetFileNameWithoutExtension(exePath);
+        if (name.Equals("level_editor", StringComparison.OrdinalIgnoreCase))
+            return [Path.Combine(dir, "level_editor_dll.dll")];
+        if (name.StartsWith("hammerplusplus", StringComparison.OrdinalIgnoreCase))
             return [Path.Combine(dir, EditorDlls[0]), Path.Combine(dir, "hammerplusplus", "bin", EditorDlls[0])];
         // stock / Slammin / Black Mesa / Strata: hammer_dll.dll next to the exe; Source 2: bin/win64/tools/hammer.dll
         return [Path.Combine(dir, EditorDlls[1]), Path.Combine(dir, EditorDlls[2]), Path.Combine(dir, "tools", EditorDlls[2])];
@@ -267,5 +270,5 @@ public sealed record HammerStatus(
     int PendingChanges = 0);
 
 /// <summary>The injected adapter the server is connected to (Hammer shows an MCP menu).</summary>
-/// <summary>LiveRead = hammer_selection / hammer_camera work with this build (layer 2).</summary>
-public sealed record AdapterStatus(string Id, string Version, string Build, bool LiveRead = false);
+/// <summary>LiveRead and LiveCamera report whether the connected build supports live selection and camera reads.</summary>
+public sealed record AdapterStatus(string Id, string Version, string Build, bool LiveRead = false, bool LiveCamera = false);

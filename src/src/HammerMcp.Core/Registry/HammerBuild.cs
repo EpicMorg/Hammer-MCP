@@ -70,7 +70,12 @@ public sealed record ShellInfo
 {
     public bool Present { get; init; }
 
-    /// <summary>"file": session version = mapversion from the saved .vmf (try +1 on refusal).</summary>
+    /// <summary>
+    /// "file": session version = mapversion from the saved .vmf (try +1 on refusal); Hammer refuses session_begin when
+    /// the map name or version differ (stock Valve Hammer). "none": session_begin compares neither (Hammer++ 8867+, by
+    /// static analysis: it only checks that a document is open and no session is active), so an accepted session does
+    /// not prove the open document matches the saved file.
+    /// </summary>
     public string VersionRule { get; init; } = "file";
 
     /// <summary>map_check_version answers ok only inside a session.</summary>
