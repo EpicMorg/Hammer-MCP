@@ -4,6 +4,15 @@
 
 All notable changes to Hammer-MCP. Versions follow [SemVer](https://semver.org/); `-alpha` releases are pre-releases.
 
+## [Unreleased]
+
+### Fixed
+- Live brush tools, viewport capture and prop placement took any `hammer.exe` for stock Source Hammer, including GoldSrc Valve Hammer 3.4 / 3.5, where the same menu ids do other things (32900 is "Export to .MAP"). The editor is now recognised only by the editor DLL it has loaded (`hammer_dll.dll`, `hammerplusplus_dll.dll`), renamed copies included.
+- When a command opens a different dialog than expected, that dialog is cancelled (if it has a Cancel button) and named in the refusal, instead of being left open in Hammer.
+- VMF export for live brush tools waits up to 5 minutes for a big map instead of 15 seconds, so the temporary file is not deleted while Hammer is still writing it; a temp file Hammer still holds no longer fails a read that already succeeded.
+- `list_live_brushes` and `get_live_brush_faces` are no longer marked read-only: they drive Hammer's Export dialog (the map itself is not changed), and their descriptions say so.
+- Prop placement refuses NaN / infinite coordinates and angles, and a malformed model (MDL / VVD / VTX) gives a refusal instead of an error.
+
 ## [0.9.0] - 2026-12-13
 
 ### Added
