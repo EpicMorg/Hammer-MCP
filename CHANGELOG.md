@@ -4,7 +4,7 @@
 
 All notable changes to Hammer-MCP. Versions follow [SemVer](https://semver.org/); `-alpha` releases are pre-releases.
 
-## [Unreleased]
+## [0.9.0] - 2026-12-13
 
 ### Added
 - `insert_brush_section`: paste a brush-only section from another open Hammer++ VMF at explicit coordinates. Requires permission to replace the clipboard; Undo takes two steps if the paste needs repositioning.
@@ -20,8 +20,12 @@ All notable changes to Hammer-MCP. Versions follow [SemVer](https://semver.org/)
 - Oh My Pi (OMP) Streamable HTTP configuration under **Copy client config** in the tray, with the bearer token when configured.
 - **`hammer_ui`: what is known about the attached Hammer's interface**, so an agent does not explore it from scratch: recipes verified live (create a block, make it hollow, place an entity, apply a texture, Run Map... with command ids, dialog control ids and traps such as what needs real keyboard focus or can freeze Hammer), menu items, accelerators, short command tooltips and every dialog with its control ids. First: Valve Hammer Editor 3.4 / 3.5 (the menus and dialogs are dumped from the build's resources by `registry/tools/dump_ui.py --public`: ids, classes, keys and short labels only, none of Valve's own prose such as status texts, message boxes or the About box).
 - **Live selection and camera (adapter layer 2), first for Valve Hammer Editor 3.5**: `hammer_selection` returns what is selected in Hammer right now, unsaved changes included (entities with class, origin and keys; solids with textures and owning entity; bounds), `hammer_camera` returns where the 3D view looks. **MCP > Send selection to agent** in Hammer sends the selection to the agent. Needs the adapter (Advanced mode); `hammer_status` shows `adapter.liveRead`. The memory layout of each build lives in the registry. Selecting a large part of a big map can freeze Hammer: the tool description tells the agent to ask the user first.
+- **Live selection and camera for ~190 Hammer builds**: Hammer++ 8846–8873 (x86 and x64, all branches), Source Level Editor 2.104–3.129, stock Hammer of the 2013 branch and newer (SDK 2013 SP / MP, HL2, TF2, CS:S, HL1 Source, GMod, ZPS, Portal Prelude RTX, dedicated server; x86 and x64), older stock branches and Psycho-A's SDK repack, Nuclear Dawn, Valve Hammer Editor 3.4 / 3.5 and its mods, Worldcraft 3.3. Checked live on Hammer++ 8873 TF2 x64, 8862, 8849 and 8846 x86, stock TF2 x64, HL2, GMod x86 / x64, CS:S x64, Nuclear Dawn, Source Level Editor 3.129, Hammer 3.4 / 3.5 and Worldcraft 3.3; the rest by static analysis. The support matrix per editor: [docs/editors.md](docs/editors.md).
+- `hammer_ui` knowledge for every Hammer build we have (177 public UI dumps, 56 distinct interfaces).
 
 ### Changed
+- **The shell channel client is a separate package**, [`EpicMorg.HammerShell.Client`](https://www.nuget.org/packages/EpicMorg.HammerShell.Client) ([github.com/EpicMorg/HammerShell](https://github.com/EpicMorg/HammerShell)), together with the channel reference. Hammer-MCP uses it from NuGet.
+- Hammer++ 8867+ accepts a shell session for any map name and version (stock Hammer checks both): the registry marks all Hammer++ builds with the channel `versionRule: none`, and the agent is told to save the map before editing in Hammer++ too.
 - **The server token and the OpenCode password are stored encrypted** in `settings.json` (Windows DPAPI, current user): another Windows user or a copy of the file cannot read them. Plain values written by older versions are encrypted on the first start. **After the update, older versions no longer find the token**: if you go back to 0.8.0 or earlier, generate a token again and copy the client config again. A saved secret that cannot be decrypted (settings from another user or machine) is reported in the log; set it again. `HAMMER_MCP_SETTINGS` points the app to another settings file.
 - `compile_log` and `leak_trace` also look in the game's maps folder, where J.A.C.K. compiles (the newest file wins; `path` tells which one). A pointfile older than a compile log in its folder that shows no leak is reported as left from an earlier compile (`leaked: false`).
 
@@ -179,6 +183,7 @@ First public pre-release.
 - Reading the saved map: `hammer_status`, `map_summary`, `list_entities`.
 - Embedded build registry (`registry/hammers.json`, overridable by a file next to the exe).
 
+[0.9.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.5.0...v0.6.0

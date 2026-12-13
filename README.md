@@ -64,7 +64,7 @@ Verified live on **[Hammer++](https://github.com/ficool2/HammerPlusPlus-Website)
 ## Supported editors
 
 The shell channel exists in **every stock Source Hammer since 2006** and in **Hammer++ since build 8867**;
-menu command ids are identical across **all 152 Source Hammer builds** we analysed. From the next release (0.9) the
+menu command ids are identical across **all 152 Source Hammer builds** we analysed. Since 0.9 the
 adapter also reads the live selection and 3D camera on builds with a known memory layout.
 
 | Editor | Live edits (shell) | Menu commands | Selection & camera (adapter, 0.9) | Map files |
@@ -83,7 +83,8 @@ adapter also reads the live selection and 3D camera on builds with a known memor
 ¹ Nuclear Dawn included.
 ² Memory layout derived from the binaries; live check pending.
 
-Checked live so far (0.9 development builds): Hammer++ 8873 (x64 and x86) and 8862, Source Level Editor 3.129, Valve Hammer Editor 3.4 and 3.5,
+Checked live so far: Hammer++ 8873 (x64 and x86), 8862, 8849 and 8846; stock Hammer of TF2 x64, HL2, Garry's Mod x86 / x64,
+CS:S x64 and Nuclear Dawn; Source Level Editor 3.129; Valve Hammer Editor 3.4 and 3.5; Worldcraft 3.3;
 CS2; the rest comes from static analysis of the binaries. Per-build details, what is live-checked and what is not:
 **[editor support matrix](docs/editors.md)**. Reports for other builds are very welcome.
 
