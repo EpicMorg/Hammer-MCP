@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Numerics;
 using System.Runtime.Versioning;
 using System.Text;
 using HammerMcp.Core.Assets;
@@ -208,10 +209,10 @@ public sealed class CompileTools(HammerTarget target, GameData gameData)
     }
 
     [McpServerTool(Name = "compile_log", ReadOnly = true)]
-    [Description("Parses the compile log of the open map (<map>.log next to the .vmf, or a given path): stages with timings, leaks, missing materials, model errors, limits, warnings, errors (deduplicated with counts).")]
+    [Description("Parses the compile log of the open map (<map>.log next to the map, or in the game's maps folder where J.A.C.K. compiles; or a given path): stages with timings, leaks, missing materials, model errors, limits, warnings, errors (deduplicated with counts).")]
     public object Log(string? logPath = null, int limit = 60)
     {
-        var path = logPath ?? (target.Current()?.OpenMapPath is { } map ? Path.ChangeExtension(map, ".log") : null);
+        var path = logPath ?? (target.Current()?.OpenMapPath is { } map ? CompileOutput(map, ".log") : null);
         if (path is null || !File.Exists(path))
             return new { error = $"compile log not found: {path ?? "(no map open)"}" };
         var parsed = CompileLog.Read(path);
@@ -228,13 +229,26 @@ public sealed class CompileTools(HammerTarget target, GameData gameData)
     }
 
     [McpServerTool(Name = "leak_trace", ReadOnly = true)]
-    [Description("The leak path from the pointfile (<map>.lin) written by vbsp when the map leaks: points from the void to the leaking entity. Use the open_run_map_dialog / menu Map > Load Pointfile to show it in Hammer.")]
+    [Description("The leak path from the pointfile (<map>.lin) written by vbsp / hlbsp when the map leaks (next to the map, or in the game's maps folder for J.A.C.K.): points from the void to the leaking entity. Use the open_run_map_dialog / menu Map > Load Pointfile to show it in Hammer.")]
     public object LeakTrace()
     {
         var map = target.Current()?.OpenMapPath;
-        var lin = map is null ? null : Path.ChangeExtension(map, ".lin");
+        var lin = map is null ? null : CompileOutput(map, ".lin");
         if (lin is null || !File.Exists(lin))
-            return new { leaked = false, note = "no .lin next to the map: the last compile did not leak (or vbsp was not run)" };
+            return new { leaked = false, note = "no .lin next to the map or in the game's maps folder: the last compile did not leak (or the bsp compiler was not run)" };
+        // compilers do not always remove an old pointfile: a newer compile log of the same folder without a leak proves it old
+        var log = Path.ChangeExtension(lin, ".log");
+        if (File.Exists(log) && File.GetLastWriteTimeUtc(log) > File.GetLastWriteTimeUtc(lin).AddSeconds(2) && !CompileLog.Read(log).Leaked)
+            return new
+            {
+                leaked = false,
+                path = lin,
+                note = $"{Path.GetFileName(lin)} is left from an earlier compile: the newer compile log {log} shows no leak",
+            };
+        // no log to tell: a .bsp written well after the pointfile means a later compile probably did not leak
+        var bsp = Path.ChangeExtension(lin, ".bsp");
+        var stale = File.Exists(bsp) && File.GetLastWriteTimeUtc(bsp) > File.GetLastWriteTimeUtc(lin).AddMinutes(30)
+            ? $"{Path.GetFileName(bsp)} is much newer than this pointfile: it may be left from an earlier compile" : null;
         var trace = HammerMcp.Core.Compile.LeakTrace.Read(lin);
         return new
         {
@@ -244,7 +258,21 @@ public sealed class CompileTools(HammerTarget target, GameData gameData)
             points = trace.Points.Select(p => new[] { p.X, p.Y, p.Z }),
             lengthUnits = Math.Round(trace.Length),
             leakEnd = trace.Points.LastOrDefault() is var e ? new[] { e.X, e.Y, e.Z } : null,
+            note = stale,
         };
+    }
+
+    /// <summary>
+    /// A compile output of the open map (.log, .lin): next to the map (vbsp) or in the active config's maps folder
+    /// (J.A.C.K. copies the map there and compiles the copy); the newest existing one, else the path next to the map.
+    /// </summary>
+    private string CompileOutput(string map, string extension)
+    {
+        var nextToMap = Path.ChangeExtension(map, extension);
+        if (gameData.Select(null).Active?.BspDir is not { } bspDir)
+            return nextToMap;
+        return new[] { nextToMap, Path.Combine(bspDir, Path.GetFileNameWithoutExtension(map) + extension) }
+            .Where(File.Exists).OrderByDescending(File.GetLastWriteTimeUtc).FirstOrDefault() ?? nextToMap;
     }
 
     internal static object Result(string sequence, List<object> steps, string map, DateTime started, string status, string? bspDir = null)
@@ -415,16 +443,9 @@ public sealed class CompileTools(HammerTarget target, GameData gameData)
     [Description("Entities as they ended up in a COMPILED map (.bsp entity lump): what vbsp actually wrote, with outputs as repeated keys. Default file: the open map's .bsp next to the .vmf, else <GameDir>/maps/<name>.bsp. Filter by classname / targetname (prefix with *), or pass a .bsp path.")]
     public object BspEntitiesTool(string? className = null, string? targetName = null, string? bspPath = null, int limit = 50, string? configName = null)
     {
-        var path = bspPath;
+        var path = bspPath ?? DefaultBspPath(configName);
         if (path is null)
-        {
-            var map = target.Current()?.OpenMapPath;
-            if (map is null)
-                return new { error = "no map open in the attached Hammer; pass bspPath" };
-            path = Path.ChangeExtension(map, ".bsp");
-            if (!File.Exists(path) && gameData.Select(configName).Active is { GameDir: { } gameDir })
-                path = Path.Combine(gameDir, "maps", Path.GetFileName(path));
-        }
+            return new { error = "no map open in the attached Hammer; pass bspPath" };
         if (!File.Exists(path))
             return new { error = $"no {path}" };
         BspEntities.Result bsp;
@@ -455,6 +476,91 @@ public sealed class CompileTools(HammerTarget target, GameData gameData)
             }),
         };
     }
+
+    [McpServerTool(Name = "bsp_visibility", ReadOnly = true)]
+    [Description("Offline Source 1 BSP visibility audit. Omit point for top clusters ranked by distinct potentially visible world faces; pass a world-space point {x,y,z} for its leaf and PVS counts. Leaf bounds are representative, not guaranteed walkable positions. Does not measure FPS or count props and brush entities.")]
+    public object BspVisibilityTool(string? bspPath = null, BspVisibility.Point? point = null, int limit = 20,
+        string? configName = null, CancellationToken cancellationToken = default)
+    {
+        var path = bspPath ?? DefaultBspPath(configName);
+        if (path is null)
+            return new { error = "no map open in the attached Hammer; pass bspPath" };
+        if (point is { } p && !Finite(p))
+            return new { error = "point coordinates must be finite" };
+        try
+        {
+            var bsp = BspVisibility.Read(path);
+            if (point is { } position)
+            {
+                var sample = bsp.At(Vector(position));
+                return new { path, bspVersion = bsp.Version, point, sample, error = sample is null ? NoVisibilityAtPoint : null };
+            }
+            var samples = bsp.Rank(Math.Clamp(limit, 1, 100), cancellationToken);
+            return new { path, bspVersion = bsp.Version, clusters = bsp.Clusters, worldFaces = bsp.WorldFaces, samples };
+        }
+        catch (Exception e) when (IsBspReadError(e))
+        {
+            return new { path, error = e.Message };
+        }
+    }
+
+    [McpServerTool(Name = "bsp_compare", ReadOnly = true)]
+    [Description("Compare two explicit compiled Source 1 BSP paths at the same world-space points {x,y,z}. Deltas are after minus before for potentially visible clusters and distinct world faces. Use the same compile settings; this does not predict FPS.")]
+    public object BspCompare(string beforePath, string afterPath, BspVisibility.Point[] points)
+    {
+        if (points is not { Length: >= 1 and <= 128 } || points.Any(p => !Finite(p)))
+            return new { error = "provide 1–128 points with finite x, y and z coordinates" };
+        var reading = beforePath;
+        try
+        {
+            var before = BspVisibility.Read(beforePath);
+            reading = afterPath;
+            var after = BspVisibility.Read(afterPath);
+            var comparisons = points.Select(p =>
+            {
+                reading = beforePath;
+                var a = before.At(Vector(p));
+                reading = afterPath;
+                var b = after.At(Vector(p));
+                return new
+                {
+                    point = p, before = a, after = b,
+                    beforeError = a is null ? NoVisibilityAtPoint : null,
+                    afterError = b is null ? NoVisibilityAtPoint : null,
+                    deltaVisibleClusters = b?.VisibleClusters - a?.VisibleClusters,
+                    deltaVisibleWorldFaces = b?.VisibleWorldFaces - a?.VisibleWorldFaces,
+                };
+            }).ToArray();
+            return new
+            {
+                beforePath, afterPath, beforeVersion = before.Version, afterVersion = after.Version, comparisons,
+                note = "Compile settings are not inferred from a BSP. Compare builds made with the same settings; deltas are visibility proxies, not FPS.",
+            };
+        }
+        catch (Exception e) when (IsBspReadError(e))
+        {
+            return new { beforePath, afterPath, error = $"{reading}: {e.Message}" };
+        }
+    }
+
+    private string? DefaultBspPath(string? configName)
+    {
+        if (target.Current()?.OpenMapPath is not { } map)
+            return null;
+        var path = Path.ChangeExtension(map, ".bsp");
+        return !File.Exists(path) && gameData.Select(configName).Active is { GameDir: { } gameDir }
+            ? Path.Combine(gameDir, "maps", Path.GetFileName(path)) : path;
+    }
+
+    private const string NoVisibilityAtPoint = "point is in a solid or unclustered BSP leaf";
+
+    private static bool Finite(BspVisibility.Point point) =>
+        float.IsFinite(point.X) && float.IsFinite(point.Y) && float.IsFinite(point.Z);
+
+    private static Vector3 Vector(BspVisibility.Point point) => new(point.X, point.Y, point.Z);
+
+    private static bool IsBspReadError(Exception e) =>
+        e is IOException or InvalidDataException or NotSupportedException or UnauthorizedAccessException or ArgumentException;
 
     internal (string? Map, HammerGameConfig? Config, string? Error) MapAndConfig(string? configName)
     {

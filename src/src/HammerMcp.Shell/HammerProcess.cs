@@ -1,6 +1,9 @@
 using System.Diagnostics;
+using System.Runtime.InteropServices;
+using Microsoft.Win32.SafeHandles;
 using System.Runtime.Versioning;
 using HammerMcp.Core.Maps;
+using HammerShell.Client;
 
 namespace HammerMcp.Shell;
 
@@ -11,7 +14,7 @@ public sealed record HammerProcess(int ProcessId, string Name, string ExePath, n
     /// <summary>Process names of known editors (without .exe), used besides shell-window owners.</summary>
     private static readonly HashSet<string> EditorNames = new(StringComparer.OrdinalIgnoreCase)
     {
-        "hammer", "hammerplusplus", "wc", "jack", "jackhammer", "Sledge.Editor",
+        "hammer", "hammerplusplus", "level_editor", "wc", "jack", "jackhammer", "Sledge.Editor",
     };
 
     /// <summary>Source 2 games whose Workshop Tools run Hammer inside the game process (game/bin/win64/tools/hammer.dll).</summary>
@@ -26,7 +29,64 @@ public sealed record HammerProcess(int ProcessId, string Name, string ExePath, n
     public bool IsSource2 => Path.GetDirectoryName(ExePath) is { } dir && File.Exists(Path.Combine(dir, "tools", "hammer.dll"));
 
     /// <summary>Exe name is one of the known map editors (Hammer, Hammer++, Worldcraft, J.A.C.K., Sledge).</summary>
-    public bool IsKnownEditorName => EditorNames.Contains(Name);
+    public bool IsKnownEditorName => IsEditorName(Name);
+
+    /// <summary>A known editor name, or a renamed copy such as hammer34 / hammer_3.5 / worldcraft16 (not this app).</summary>
+    public static bool IsEditorName(string name) =>
+        EditorNames.Contains(name)
+        || ((name.StartsWith("hammer", StringComparison.OrdinalIgnoreCase) || name.StartsWith("worldcraft", StringComparison.OrdinalIgnoreCase))
+            && !name.StartsWith("hammer-mcp", StringComparison.OrdinalIgnoreCase));
+
+    internal bool TryGetStandaloneSource1(out bool hammerPlusPlus)
+    {
+        hammerPlusPlus = false;
+        if (IsSource2)
+            return false;
+        if (Name.Equals("hammer", StringComparison.OrdinalIgnoreCase))
+            return true;
+        if (Name.Equals("hammerplusplus", StringComparison.OrdinalIgnoreCase))
+            return hammerPlusPlus = true;
+
+        // Include WOW64 modules when MCP is x64 and the renamed editor is x86.
+        // Inspect loaded modules: stock Hammer and Hammer++ can share the same install.
+        const uint modules = 0x08, modules32 = 0x10;
+        using var snapshot = CreateToolhelp32Snapshot(modules | modules32, (uint)ProcessId);
+        if (snapshot.IsInvalid)
+            return false;
+        var entry = new ModuleEntry { Size = (uint)Marshal.SizeOf<ModuleEntry>() };
+        if (!Module32First(snapshot, ref entry))
+            return false;
+        do
+        {
+            if (string.Equals(entry.Name, "hammerplusplus_dll.dll", StringComparison.OrdinalIgnoreCase))
+                return hammerPlusPlus = true;
+            if (string.Equals(entry.Name, "hammer_dll.dll", StringComparison.OrdinalIgnoreCase))
+                return true;
+        } while (Module32Next(snapshot, ref entry));
+        return false;
+    }
+
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct ModuleEntry
+    {
+        public uint Size, ModuleId, ProcessId, GlobalUsage, ProcessUsage;
+        public nint BaseAddress;
+        public uint BaseSize;
+        public nint Module;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 256)] public string Name;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 260)] public string Path;
+    }
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern SafeFileHandle CreateToolhelp32Snapshot(uint flags, uint processId);
+
+    [DllImport("kernel32.dll", EntryPoint = "Module32FirstW", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool Module32First(SafeFileHandle snapshot, ref ModuleEntry entry);
+
+    [DllImport("kernel32.dll", EntryPoint = "Module32NextW", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool Module32Next(SafeFileHandle snapshot, ref ModuleEntry entry);
 
     /// <summary>Map path from a title like "Hammer++ - 64 Bit - [B:\...\map.vmf - Textured Shaded]".</summary>
     /// <remarks>Source 2 Hammer shows only the file name; it is looked up in the install's content tree.
@@ -65,7 +125,7 @@ public sealed record HammerProcess(int ProcessId, string Name, string ExePath, n
             {
                 var pid = process.Id;
                 var interesting = shells.ContainsKey(pid)
-                                  || EditorNames.Contains(process.ProcessName)
+                                  || IsEditorName(process.ProcessName)
                                   || (Source2Games.Contains(process.ProcessName) && HasSource2Hammer(pid))
                                   || (allProcesses && SafeMainWindow(process) != 0);
                 if (!interesting)

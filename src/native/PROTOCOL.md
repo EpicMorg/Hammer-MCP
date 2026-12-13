@@ -83,3 +83,62 @@ All adapter windows (chat, log, approval, status, about) show the Hammer-MCP ico
 - Pending list: **Apply selected** applies the checked rows and leaves the unchecked ones pending; **Later** closes the window. While the list is open, a `state` with another `pending` count makes the adapter ask for the list again.
 - `profile` for a `build` other than the one in `hello` is ignored; `support` from the profile replaces the built-in level (Status shows "profile from the server").
 - Activity log and chat keep the newest 500 / 200 lines.
+
+## Layer 2 — live reading (2026-11-15; first build: Valve Hammer Editor 3.5)
+
+The adapter reads what Hammer holds in memory: the selection and the 3D camera. Nothing build-specific is compiled in:
+the layout comes from the server's registry entry (`"memory"` in `registry/hammers.json`) as the profile's `features`,
+a flat object of `"name": "0x…"`:
+
+| name | meaning |
+|---|---|
+| `module` | module the addresses are relative to (default: the exe) |
+| `activeDoc` | address (module-relative) of the global pointer to the active map document |
+| `doc.vtable` | the document's vtable (module-relative); checked before anything is read |
+| `doc.views`, `doc.selection` | offsets of the document's view list and selection list (MFC `CPtrList`) |
+| `doc.selectionBounds` | offset of the selection's mins (maxs follow) |
+| `view3d.vtable`, `view3d.camera` | the 3D view's vtable and the offset of its camera pointer |
+| `camera.position`, `camera.matrix` / `camera.forward`, `camera.fov` | camera fields; `matrix` = OpenGL modelview (forward = minus its third row) |
+| `object.origin`, `.mins`, `.maxs`, `.parent` | fields of every map object |
+| `entity.vtable`, `.className`, `.classNameLength`, `.keyValues`, `.keyValueCount`, `.keyValueSize`, `.keyLength`, `.valueOffset`, `.valueLength` | entities: class name and the key/value array |
+| `solid.vtable`, `.faces`, `face.size`, `.texture`, `.textureLength` | solids: the face array (`new[]`, count right before it) and each face's texture |
+
+A feature is on only when every field it needs is named and lengths (`…Length`) are 1…4096, strides (`entity.keyValueSize`, `face.size`) 1…64 KB; otherwise it answers with an error that names the bad key (also in MCP > Status). Every read goes through
+`ReadProcessMemory` on the adapter's own process (a wrong address = an error, never a crash) and runs on Hammer's UI
+thread. Other objects in the selection are reported by their RTTI class name (`group`, `sprite`, …).
+
+| direction | message | meaning |
+|---|---|---|
+| → adapter | `{"cmd":"get_selection","id":"…"}` | → `{"type":"selection","id":"…","count":N,"bounds":{"mins":[…],"maxs":[…]},"items":[…],"truncated":true?}` (first 200 items) |
+| → adapter | `{"cmd":"get_camera","id":"…"}` | → `{"type":"camera","id":"…","position":[…],"forward":[…],"yaw":°,"pitch":° (positive = down),"fov":°}` |
+| adapter → | `{"type":"selection",…}` without `id` | the user chose **Send selection to agent** (enabled when the server is connected and the layout has a selection) |
+| adapter → | `{"type":"error","id":"…","message":"…"}` | no map open, layout does not match, Hammer busy (no answer from its window in 3 s) |
+
+Items: `{"kind":"entity","className":…,"origin":[…],"mins":[…],"maxs":[…],"keyValues":{…}}`,
+`{"kind":"solid","mins":[…],"maxs":[…],"faces":6,"textures":[…],"entity":"func_door"?}` (`entity` = the owning brush entity).
+
+
+### Layer 2 — Source Hammer layouts (`"layout": "source"`)
+Source Hammer (stock Valve, Hammer++) keeps the same data in other containers, so its layouts carry `"layout": "source"`
+and `"module"` (addresses are relative to `hammer_dll.dll` / `hammerplusplus_dll.dll`, not to the exe):
+
+| key | meaning (Hammer++ 8862 x86 value) |
+|---|---|
+| `activeDoc`, `doc.vtable` | as for GoldSrc (`0x931280`, `0x74d8b4`) |
+| `doc.selection` | **pointer** to the document's `CSelection` (`0x9f0`) |
+| `selection.list` | the `CUtlVector<CMapClass*>` inside `CSelection` (`0xc`): memory pointer, then allocated, grow, size |
+| `selection.blockItem`, `selection.blockObject` | Hammer++ 8846–8849 only: the list is a `CUtlVector` over `CUtlBlockMemory` (block pointer array, block count, `indexMask:27`/`indexShift:5`, then size); item *i* is `blocks[i >> shift] + (i & mask) * blockItem` and holds the object pointer at `blockObject` (`0xc`, `0x8`). Both or neither |
+| `object.origin`, `object.mins`, `object.maxs`, `object.parent` | `CMapClass` fields; mins/maxs = the box Hammer's own selection bounds use |
+| `entity.className` (+`Length`), `entity.keyValues` | in the `CEditGameClass` part of `CMapEntity` (`0x144`, `0x124`) |
+| `kv.nodes`, `kv.alloc`, `kv.root`, `kv.nodeSize`, `kv.left`, `kv.right`, `kv.key`(+`Length`), `kv.value`(+`Length`) | the keyvalue `CUtlDict` (a red-black tree with 16-bit indices): node array, its size, root index, node stride, child links, `MDkeyvalue` key / value |
+| `solid.faces`, `solid.faceCount` | Contiguous face array pointer and 32-bit count in Hammer++ |
+| `solid.faceBlocks`, `solid.faceBlockSize`, `solid.faceCount16` | Alternative used by stock SDK 2013 SP. The solid contains an inline table of block pointers, with a fixed number of faces per block and a signed 16-bit total count |
+| `face.size`, `face.texture`(+`Length`) | Face stride and material name within each face |
+
+The adapter walks the keyvalue tree from its root (never the raw node array), checks every index against the array
+size and stops after 128 nodes. Camera keys are optional for Source layouts until they are found.
+
+Episode One (2007) Hammer keeps an entity's keyvalues as a flat `CUtlVector<MDkeyvalue>` instead of a `CUtlDict`: its Source
+layout carries the GoldSrc-style array keys (`entity.keyValueCount`, `entity.keyValueSize`, `entity.keyLength`,
+`entity.valueOffset`, `entity.valueLength`; `entity.keyValues` is the vector, whose first field is the data pointer)
+instead of the `kv.*` tree keys. A Source layout needs one of the two sets complete.

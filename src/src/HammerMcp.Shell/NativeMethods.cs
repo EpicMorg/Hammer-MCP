@@ -6,31 +6,36 @@ namespace HammerMcp.Shell;
 [SupportedOSPlatform("windows")]
 internal static partial class NativeMethods
 {
-    public const uint WM_COPYDATA = 0x004A;
     public const uint PROCESS_QUERY_LIMITED_INFORMATION = 0x1000;
 
-    [StructLayout(LayoutKind.Sequential)]
-    public struct COPYDATASTRUCT
-    {
-        public nuint dwData;
-        public uint cbData;
-        public nint lpData;
-    }
 
     public delegate bool EnumWindowsProc(nint hwnd, nint lParam);
 
-    [LibraryImport("user32.dll", EntryPoint = "FindWindowA", StringMarshalling = StringMarshalling.Utf8)]
-    public static partial nint FindWindow(string? className, string? windowName);
 
     [LibraryImport("user32.dll", EntryPoint = "PostMessageW")]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static partial bool PostMessage(nint hwnd, uint msg, nint wParam, nint lParam);
 
+    [LibraryImport("user32.dll", EntryPoint = "SendMessageTimeoutW")]
+    public static partial nint SendMessageTimeout(nint hwnd, uint msg, nint wParam, nint lParam, uint flags, uint timeout,
+        out nint result);
+
+    [LibraryImport("user32.dll")]
+    public static partial nint GetWindow(nint hwnd, uint command);
+
+    [LibraryImport("user32.dll")]
+    public static partial nint GetDlgItem(nint dialog, int id);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static partial bool IsWindowEnabled(nint hwnd);
+
+    [LibraryImport("user32.dll", EntryPoint = "GetClassNameW")]
+    public static unsafe partial int GetClassName(nint hwnd, char* buffer, int maxCount);
+
     [LibraryImport("user32.dll", EntryPoint = "FindWindowExA", StringMarshalling = StringMarshalling.Utf8)]
     public static partial nint FindWindowEx(nint parent, nint childAfter, string? className, string? windowName);
 
-    [LibraryImport("user32.dll", EntryPoint = "SendMessageW")]
-    public static partial nint SendMessage(nint hwnd, uint msg, nint wParam, ref COPYDATASTRUCT lParam);
 
     [LibraryImport("user32.dll")]
     public static partial uint GetWindowThreadProcessId(nint hwnd, out uint processId);
