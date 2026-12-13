@@ -12,7 +12,7 @@ All notable changes to Hammer-MCP. Versions follow [SemVer](https://semver.org/)
 - VMF export for live brush tools waits up to 5 minutes for a big map instead of 15 seconds, so the temporary file is not deleted while Hammer is still writing it; a temp file Hammer still holds no longer fails a read that already succeeded.
 - `list_live_brushes` and `get_live_brush_faces` are no longer marked read-only: they drive Hammer's Export dialog (the map itself is not changed), and their descriptions say so.
 - Prop placement refuses NaN / infinite coordinates and angles, and a malformed model (MDL / VVD / VTX) gives a refusal instead of an error.
-- Stock Portal 2 Hammer (2023-04-25): live selection returned typeless objects with garbage bounds. Its selection list is a block vector, as in Hammer++ 8846–8849; checked live through the Portal 2 Authoring Tools.
+- Stock Portal 2 Hammer (2023-04-25): live selection returned typeless objects with garbage bounds. Its selection list is a block vector, as in Hammer++ 8846–8849; checked live through the Portal 2 Authoring Tools. Same fix for Insurgency (2018), checked live.
 
 ## [0.9.0] - 2026-12-13
 

@@ -36,7 +36,7 @@ keep the selection in a block vector, now read as such (static fix, waiting for 
 ² Live-checked on 3.129; the other releases share its layouts by static analysis.
 ³ Nuclear Dawn is checked live (all five). Portal 2 (through its Authoring Tools) is checked
 live: shell, adapter, selection, camera, wheel; its selection list is a block vector, like Hammer++ 8846–8849.
-L4D1 is checked live too
+Insurgency (2018) is checked live too, with the same block-vector selection fix. L4D1 is checked live
 (adapter, selection, camera, wheel); its title shows only the file name, so shell edits find the map only in a game
 config's map folder. L4D2 is conditional: it starts, the shell and adapter connect, but Hammer then hangs with two
 threads spinning in a `tier0` mutex (seen with and without the adapter), so its selection and camera are unconfirmed.
