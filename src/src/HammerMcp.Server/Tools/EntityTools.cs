@@ -25,6 +25,8 @@ public sealed class EntityTools(HammerTarget target, ActivityLog log, EditJourna
     {
         if (target.Control.Paused || options.AdapterOnlyRefusal is not null)
             return Refuse(options.AdapterOnlyRefusal ?? AgentControl.PausedReason);
+        if (NotFinite(x, y, pitch, yaw, roll) is { } badNumber)
+            return Refuse(badNumber);
         var process = target.Current();
         if (process is not { HasShellChannel: true, OpenMapPath: { } path })
             return Refuse("Attach to Source 1 Hammer with a saved map and a shell channel.");
@@ -66,13 +68,13 @@ public sealed class EntityTools(HammerTarget target, ActivityLog log, EditJourna
                         return live.Hidden || live.EntityId is not null || !live.SameGeometry(support)
                             ? "The support brush changed; recalculate placement." : null;
                     }
-                    catch (Exception e) when (e is InvalidOperationException or InvalidDataException or IOException or UnauthorizedAccessException)
+                    catch (Exception e) when (IsRefusal(e))
                     {
                         return e.Message;
                     }
                 });
         }
-        catch (Exception e) when (e is InvalidOperationException or InvalidDataException or IOException or UnauthorizedAccessException)
+        catch (Exception e) when (IsRefusal(e))
         {
             return Refuse(e.Message);
         }
@@ -85,6 +87,8 @@ public sealed class EntityTools(HammerTarget target, ActivityLog log, EditJourna
     {
         if (target.Control.Paused || options.AdapterOnlyRefusal is not null)
             return Refuse(options.AdapterOnlyRefusal ?? AgentControl.PausedReason);
+        if (NotFinite(x, y, surfaceZ, pitch, yaw, roll) is { } badNumber)
+            return Refuse(badNumber);
         var process = target.Current();
         if (process is not { HasShellChannel: true, OpenMapPath: { } path })
             return Refuse("Attach to Source 1 Hammer with a saved map and a shell channel.");
@@ -121,7 +125,7 @@ public sealed class EntityTools(HammerTarget target, ActivityLog log, EditJourna
                         return "A prop_static already occupies the computed origin.";
                     return null;
                 }
-                catch (Exception e) when (e is InvalidOperationException or InvalidDataException or IOException or UnauthorizedAccessException)
+                catch (Exception e) when (IsRefusal(e))
                 {
                     return e.Message;
                 }
@@ -152,7 +156,7 @@ public sealed class EntityTools(HammerTarget target, ActivityLog log, EditJourna
                 return StudioMesh.Read(mdl.Data, vvd.Data, vtx.Data, transform, body, requireStatic);
             }
         }
-        catch (Exception e) when (e is InvalidOperationException or InvalidDataException or IOException or UnauthorizedAccessException)
+        catch (Exception e) when (IsRefusal(e))
         {
             return Refuse(e.Message);
         }
@@ -332,6 +336,16 @@ public sealed class EntityTools(HammerTarget target, ActivityLog log, EditJourna
         log.Write($"refused: {reason}");
         return new EditResult(false, reason, []);
     }
+
+    /// <summary>Expected failures that become a refusal: editor state, missing files, and malformed model data (a broken or
+    /// unusual MDL / VVD / VTX can make the readers index past the data or overflow an offset).</summary>
+    private static bool IsRefusal(Exception e) =>
+        e is InvalidOperationException or InvalidDataException or IOException or UnauthorizedAccessException
+            or ArgumentException or IndexOutOfRangeException or OverflowException;
+
+    /// <summary>Coordinates and angles must be finite numbers; NaN or infinity would reach the map as a broken origin.</summary>
+    private static string? NotFinite(params float?[] values) =>
+        values.Any(v => v is { } f && !float.IsFinite(f)) ? "Coordinates and angles must be finite numbers." : null;
 
     private static string Xyz(Vector3 v) => FormattableString.Invariant($"{v.X:G} {v.Y:G} {v.Z:G}");
 

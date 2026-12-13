@@ -19,6 +19,9 @@ public sealed class HammerBrushWindow
     private const uint GwOwner = 4, GwChild = 5, GwNext = 2;
     private const uint AbortIfHung = 0x0002, ErrorOnExit = 0x0020;
     private static readonly TimeSpan DialogTimeout = TimeSpan.FromSeconds(4);
+    // A command normally finishes within seconds; VMF export of a big map can take minutes, and the temp file must not
+    // be touched while Hammer is still writing it.
+    private const uint CommandTimeoutMs = 15000, ExportTimeoutMs = 300000;
     private const string LastGoodSave = "Last Good Save";
     private readonly string _recoveryKey;
 
@@ -78,7 +81,7 @@ public sealed class HammerBrushWindow
                 if (filename == 0)
                     throw new InvalidOperationException("Hammer's VMF export dialog did not expose a filename field.");
                 SetText(filename, path);
-            });
+            }, ExportTimeoutMs);
             if (!File.Exists(path))
                 throw new InvalidOperationException("Hammer did not export a VMF. Check that the export file type is Valve Map Files (*.vmf).");
             return read(path);
@@ -93,7 +96,25 @@ public sealed class HammerBrushWindow
                 else
                     recovery.SetValue(LastGoodSave, previousSave, RegistryValueKind.String);
             }
-            File.Delete(path);
+            DeleteTemp(path);
+        }
+    }
+
+    /// <summary>Deletes the export temp file; if Hammer still holds it, retries briefly and otherwise leaves it in %TEMP%
+    /// rather than failing a read that already succeeded.</summary>
+    private static void DeleteTemp(string path)
+    {
+        for (var attempt = 0; attempt < 20; attempt++)
+        {
+            try
+            {
+                File.Delete(path);
+                return;
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                Thread.Sleep(250);
+            }
         }
     }
 
@@ -200,13 +221,13 @@ public sealed class HammerBrushWindow
         EnsureReady();
     }
 
-    private void Dialog(int command, string title, Action<nint> fill)
+    private void Dialog(int command, string title, Action<nint> fill, uint timeoutMs = CommandTimeoutMs)
     {
         EnsureReady();
         // Keep the original command in flight while we fill its modal dialog. Its return is the
         // completion signal: an export may close the Save dialog and write or reopen the file afterwards.
         var dispatch = Task.Run(() => NativeMethods.SendMessageTimeout(Frame, WmCommand, command, 0,
-            AbortIfHung | ErrorOnExit, 15000, out _) != 0);
+            AbortIfHung | ErrorOnExit, timeoutMs, out _) != 0);
 
         nint dialog = 0;
         WaitUntil(() => (dialog = OwnedDialog()) != 0 || dispatch.IsCompleted);
@@ -214,7 +235,7 @@ public sealed class HammerBrushWindow
             throw new InvalidOperationException($"Hammer did not open {title}. Check that the requested operation is available.");
         if (!WindowText(dialog).Equals(title, StringComparison.OrdinalIgnoreCase) ||
             !ClassIs(dialog, "#32770"))
-            throw new InvalidOperationException($"Expected {title}, but Hammer opened '{WindowText(dialog)}'. No edit was confirmed.");
+            throw new InvalidOperationException(CloseUnexpected(dialog, title, dispatch));
 
         try
         {
@@ -231,6 +252,21 @@ public sealed class HammerBrushWindow
                 NativeMethods.IsWindowEnabled(dialog) && WindowText(dialog).Equals(title, StringComparison.OrdinalIgnoreCase))
                 NativeMethods.PostMessage(dialog, WmCommand, Cancel, 0);
         }
+    }
+
+    /// <summary>Our own command opened a different dialog than expected (another editor build, a changed menu): cancel
+    /// it so Hammer is not left blocked, and say what it was. Only a dialog that has a Cancel button is cancelled; an
+    /// editor message box without one stays for the user to read.</summary>
+    private string CloseUnexpected(nint dialog, string title, Task<bool> dispatch)
+    {
+        var opened = WindowText(dialog);
+        if (NativeMethods.GetDlgItem(dialog, Cancel) != 0 && NativeMethods.GetWindow(dialog, GwOwner) == Frame)
+        {
+            NativeMethods.PostMessage(dialog, WmCommand, Cancel, 0);
+            dispatch.Wait(TimeSpan.FromSeconds(4));
+            return $"Expected {title}, but Hammer opened '{opened}'; it was cancelled. No edit was made.";
+        }
+        return $"Expected {title}, but Hammer opened '{opened}'. No edit was confirmed; close that dialog in Hammer.";
     }
 
     private void EnsureReady()
