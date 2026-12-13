@@ -34,8 +34,10 @@ Hammer-MCP recognises the editor by the hash of its exe/DLL and looks it up in t
 ¹ Live-checked on 8862 x86. On 8846 the camera works; its first selection check failed because 8846–8849
 keep the selection in a block vector, now read as such (static fix, waiting for a live re-check).
 ² Live-checked on 3.129; the other releases share its layouts by static analysis.
-³ Nuclear Dawn is checked live (all five). L4D2 and Portal 2 Hammer start only through Steam as the Authoring Tools,
-so their live check is still to do. The Episode One SDK Hammer (2007) crashes on start outside the old SDK Launcher
+³ Nuclear Dawn is checked live (all five). Portal 2 (through its Authoring Tools) is checked
+live: shell, adapter, selection, camera, wheel; its selection list is a block vector, like Hammer++ 8846–8849.
+L4D2 is conditional: its Hammer, started from the Authoring Tools, did not answer for 20 minutes (busy on one
+thread, window never drawn), so only its channel and static layout are confirmed. The Episode One SDK Hammer (2007) crashes on start outside the old SDK Launcher
 (stack overflow in its Steam file system), so it is not checked live.
 ⁴ Source 2: maps are read from `.vmap` files, and the unsaved state of the open map through the game's developer
 console (VConsole2). Live-checked on CS2.
