@@ -36,8 +36,12 @@ keep the selection in a block vector, now read as such (static fix, waiting for 
 ² Live-checked on 3.129; the other releases share its layouts by static analysis.
 ³ Nuclear Dawn is checked live (all five). Portal 2 (through its Authoring Tools) is checked
 live: shell, adapter, selection, camera, wheel; its selection list is a block vector, like Hammer++ 8846–8849.
-L4D2 is conditional: its Hammer, started from the Authoring Tools, did not answer for 20 minutes (busy on one
-thread, window never drawn), so only its channel and static layout are confirmed. The Episode One SDK Hammer (2007) crashes on start outside the old SDK Launcher
+L4D1 is checked live too
+(adapter, selection, camera, wheel); its title shows only the file name, so shell edits find the map only in a game
+config's map folder. L4D2 is conditional: it starts, the shell and adapter connect, but Hammer then hangs with two
+threads spinning in a `tier0` mutex (seen with and without the adapter), so its selection and camera are unconfirmed.
+L4D1 and L4D2 Hammer fail on CPUs with many logical cores ("Out of thread ids … MAX_THREADS_SUPPORTED", or a start that
+never ends): limit the Authoring Tools launcher to 4 cores (Task Manager → Set affinity) before starting Hammer. The Episode One SDK Hammer (2007) crashes on start outside the old SDK Launcher
 (stack overflow in its Steam file system), so it is not checked live.
 ⁴ Source 2: maps are read from `.vmap` files, and the unsaved state of the open map through the game's developer
 console (VConsole2). Live-checked on CS2.
