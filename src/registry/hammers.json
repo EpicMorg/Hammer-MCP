@@ -2539,7 +2539,7 @@
         "object.origin": "0x14", "object.mins": "0x64", "object.maxs": "0x70", "object.parent": "0x8", "entity.vtable": "0x5a504c", "entity.className": "0xfc",
         "entity.classNameLength": "0x40", "entity.keyValues": "0xdc", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
-        "solid.vtable": "0x5a67a8", "solid.faces": "0x1134", "solid.faceCount": "0x1140", "face.size": "0x1bc", "face.texture": "0x14", "face.textureLength": "0x104",
+        "solid.vtable": "0x5a67a8", "solid.faceBlocks": "0xd8", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x234", "face.size": "0x1bc", "face.texture": "0x14", "face.textureLength": "0x104",
         "doc.views": "0x2c", "view3d.vtable": "0x58fc74", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2556,7 +2556,7 @@
         "object.origin": "0x14", "object.mins": "0x48", "object.maxs": "0x54", "object.parent": "0x8", "entity.vtable": "0x2968bc", "entity.className": "0xd8",
         "entity.classNameLength": "0x40", "entity.keyValues": "0xb8", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
-        "solid.vtable": "0x297d2c", "solid.faceBlocks": "0x5c", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0xb0", "face.size": "0x1bc", "face.texture": "0x14",
+        "solid.vtable": "0x297d2c", "solid.faceBlocks": "0xb4", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x164", "face.size": "0x1bc", "face.texture": "0x14",
         "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x29148c", "view3d.camera": "0x68", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
@@ -2810,7 +2810,7 @@
         "object.origin": "0x14", "object.mins": "0x48", "object.maxs": "0x54", "object.parent": "0x8", "entity.vtable": "0x2307bc", "entity.className": "0xd8",
         "entity.classNameLength": "0x40", "entity.keyValues": "0xb8", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
-        "solid.vtable": "0x231c04", "solid.faceBlocks": "0x60", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x15c", "face.size": "0x1bc", "face.texture": "0x14",
+        "solid.vtable": "0x231c04", "solid.faceBlocks": "0xb4", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x210", "face.size": "0x1bc", "face.texture": "0x14",
         "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x22b474", "view3d.camera": "0x68", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
@@ -2828,7 +2828,7 @@
         "object.origin": "0x14", "object.mins": "0x64", "object.maxs": "0x70", "object.parent": "0x8", "entity.vtable": "0x248fa4", "entity.className": "0xf4",
         "entity.classNameLength": "0x40", "entity.keyValues": "0xd4", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
-        "solid.vtable": "0x24a624", "solid.faceBlocks": "0x60", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x15c", "face.size": "0x1bc", "face.texture": "0x14",
+        "solid.vtable": "0x24a624", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c", "face.size": "0x1bc", "face.texture": "0x14",
         "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x243bcc", "view3d.camera": "0x68", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
@@ -2846,7 +2846,7 @@
         "object.origin": "0x14", "object.mins": "0x48", "object.maxs": "0x54", "object.parent": "0x8", "entity.vtable": "0x2307bc", "entity.className": "0xd8",
         "entity.classNameLength": "0x40", "entity.keyValues": "0xb8", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
-        "solid.vtable": "0x231c04", "solid.faceBlocks": "0x60", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x15c", "face.size": "0x1bc", "face.texture": "0x14",
+        "solid.vtable": "0x231c04", "solid.faceBlocks": "0xb4", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x210", "face.size": "0x1bc", "face.texture": "0x14",
         "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x22b474", "view3d.camera": "0x68", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
@@ -2864,7 +2864,7 @@
         "object.origin": "0x14", "object.mins": "0x64", "object.maxs": "0x70", "object.parent": "0x8", "entity.vtable": "0x248fa4", "entity.className": "0xf4",
         "entity.classNameLength": "0x40", "entity.keyValues": "0xd4", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
-        "solid.vtable": "0x24a624", "solid.faceBlocks": "0x60", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x15c", "face.size": "0x1bc", "face.texture": "0x14",
+        "solid.vtable": "0x24a624", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c", "face.size": "0x1bc", "face.texture": "0x14",
         "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x243bcc", "view3d.camera": "0x68", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
