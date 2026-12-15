@@ -13,6 +13,8 @@ All notable changes to Hammer-MCP. Versions follow [SemVer](https://semver.org/)
 - `list_live_brushes` and `get_live_brush_faces` are no longer marked read-only: they drive Hammer's Export dialog (the map itself is not changed), and their descriptions say so.
 - Prop placement refuses NaN / infinite coordinates and angles, and a malformed model (MDL / VVD / VTX) gives a refusal instead of an error.
 - Stock Portal 2 Hammer (2023-04-25): live selection returned typeless objects with garbage bounds. Its selection list is a block vector, as in Hammer++ 8846–8849; checked live through the Portal 2 Authoring Tools. Same fix for Insurgency (2018), checked live.
+- The same block-vector selection for Alien Swarm (2020), Reactive Drop (2017), CS:GO 745, Portal Stories: Mel, Portal: Forbidden Testing Tracks and the psycho-a ASW / CS:GO / Portal 2 builds (found statically; Alien Swarm and Reactive Drop checked live).
+- Live selection of brushes in L4D1, Insurgency, Source 2007 and Source 2009 Hammer had no faces or textures: the face fields of their layouts were wrong (L4D1 and Insurgency checked live).
 
 ## [0.9.0] - 2026-12-13
 
