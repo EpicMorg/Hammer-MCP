@@ -36,12 +36,15 @@ keep the selection in a block vector, now read as such (static fix, waiting for 
 ² Live-checked on 3.129; the other releases share its layouts by static analysis.
 ³ Nuclear Dawn is checked live (all five). Portal 2 (through its Authoring Tools) is checked
 live: shell, adapter, selection, camera, wheel; its selection list is a block vector, like Hammer++ 8846–8849.
-Insurgency (2018) is checked live too, with the same block-vector selection fix. L4D1 is checked live
-(adapter, selection, camera, wheel); its title shows only the file name, so shell edits find the map only in a game
-config's map folder. L4D2 is conditional: it starts, the shell and adapter connect, but Hammer then hangs with two
-threads spinning in a `tier0` mutex (seen with and without the adapter), so its selection and camera are unconfirmed.
-L4D1 and L4D2 Hammer fail on CPUs with many logical cores ("Out of thread ids … MAX_THREADS_SUPPORTED", or a start that
-never ends): limit the Authoring Tools launcher to 4 cores (Task Manager → Set affinity) before starting Hammer. The Episode One SDK Hammer (2007) crashes on start outside the old SDK Launcher
+Insurgency (2018), L4D1, L4D2,
+Alien Swarm and Reactive Drop are checked live too (shell, adapter, selection with faces, camera, wheel); Portal 2,
+Insurgency, Alien Swarm and Reactive Drop keep the selection in a block vector. L4D1's title shows only the file name,
+so shell edits find the map only in a game config's map folder.
+On CPUs with many logical cores (32 here) the L4D-branch Hammers (L4D1, L4D2, Alien Swarm, Reactive Drop) fail with
+"Out of thread ids … MAX_THREADS_SUPPORTED" or hang: `tier0` has 31 thread slots and the engine starts one pool thread
+per logical CPU. `-threads N` does not help; limiting the launcher's affinity helps only L4D1/L4D2 and not reliably.
+What works is a `tier0.dll` that reports fewer CPUs (we checked with a local, temporary patch to 16, restored
+afterwards; a modified `tier0.dll` must never be used to play online). The Episode One SDK Hammer (2007) crashes on start outside the old SDK Launcher
 (stack overflow in its Steam file system), so it is not checked live.
 ⁴ Source 2: maps are read from `.vmap` files, and the unsaved state of the open map through the game's developer
 console (VConsole2). Live-checked on CS2.
