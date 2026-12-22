@@ -1,0 +1,11 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vgui="using:EpicMorg.VGUI.Avalonia"
+             x:Class="HammerMcp.App.App"
+             Name="Hammer-MCP"
+             RequestedThemeVariant="Dark">
+    <Application.Styles>
+        <!-- the interface is English only: so are the theme's own strings (OK, Cancel, Copy...) -->
+        <vgui:VguiTheme Language="en" />
+    </Application.Styles>
+</Application>

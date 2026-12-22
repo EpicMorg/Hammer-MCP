@@ -1,26 +1,23 @@
 using System.Diagnostics;
 using System.Reflection;
+using EpicMorg.VGUI.Avalonia.Controls;
 
-namespace HammerMcp.App;
+namespace HammerMcp.App.Views;
 
-public partial class FormAbout : Form
+public partial class AboutWindow : VguiWindow
 {
-    private const string SourcesUrl = "https://github.com/EpicMorg/Hammer-MCP";
-    private const string AuthorUrl = "https://epicm.org";
     private const int FirstYear = 2026;
 
-    public FormAbout()
+    public AboutWindow()
     {
         InitializeComponent();
-
         labelVersion.Text = $"Version {AppVersion}";
         var year = DateTime.Now.Year;
         labelLicense.Text = year > FirstYear ? $"(c) {FirstYear}-{year}, MIT" : $"(c) {FirstYear}, MIT";
-        AcceptButton = buttonOK;
-        CancelButton = buttonOK;
-        buttonOK.DialogResult = DialogResult.OK;
-        linkLabelSources.LinkClicked += (_, _) => OpenUrl(SourcesUrl);
-        linkLabelSiteAuthor.LinkClicked += (_, _) => OpenUrl(AuthorUrl);
+        labelInfo.Text = "MCP server that connects AI agents to Valve Hammer Editor.\n\n"
+                         + "EpicMorg and Hammer MCP Server are NOT affiliated with Valve Corporation.\n\n"
+                         + "This program is free and open-source under the MIT license. Feel free to support the author.";
+        buttonOK.Click += (_, _) => Close();
     }
 
     /// <summary>
@@ -33,13 +30,9 @@ public partial class FormAbout : Form
         {
             var file = Environment.ProcessPath is { } exe && File.Exists(exe) ? FileVersionInfo.GetVersionInfo(exe).ProductVersion : null;
             var version = !string.IsNullOrWhiteSpace(file) ? file
-                : typeof(FormAbout).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
-                  ?? Application.ProductVersion;
+                : typeof(AboutWindow).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "";
             var plus = version.IndexOf('+');
             return plus < 0 ? version : version[..plus];
         }
     }
-
-    private static void OpenUrl(string url) =>
-        Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
 }

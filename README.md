@@ -232,7 +232,7 @@ src/src/HammerMcp.Core      formats (VMF with outputs, RMF/MAP via Sledge, toler
 src/src/HammerMcp.Shell     menu commands (WM_COMMAND), process discovery; the shell channel (WM_COPYDATA, sessions)
                             comes from the EpicMorg.HammerShell.Client package (github.com/EpicMorg/HammerShell)
 src/src/HammerMcp.Server    MCP server (Streamable HTTP, Bearer token) and tools
-src/src/HammerMcp.App       hammer-mcp.exe — WinForms window + tray
+src/src/HammerMcp.App       hammer-mcp.exe — Avalonia window (VGUI theme) + tray
 src/src/HammerMcp.Cli       hammer-mcp-cli.exe — the server without the tray app (stdio / HTTP)
 src/tests/HammerMcp.Tests   unit tests
 src/registry/hammers.json   known Hammer builds

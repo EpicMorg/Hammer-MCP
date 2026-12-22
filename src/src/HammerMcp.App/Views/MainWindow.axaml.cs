@@ -1,3 +1,15 @@
+using System.Collections.ObjectModel;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Input;
+using Avalonia.Input.Platform;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform.Storage;
+using Avalonia.Threading;
+using EpicMorg.VGUI.Avalonia;
+using EpicMorg.VGUI.Avalonia.Controls;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Security.Cryptography;
@@ -10,11 +22,11 @@ using HammerMcp.Server.Tools;
 using HammerMcp.Shell;
 using Microsoft.AspNetCore.Builder;
 
-namespace HammerMcp.App;
+namespace HammerMcp.App.Views;
 
-public partial class FormMain : Form
+public partial class MainWindow : VguiWindow
 {
-    private const int MaxLogChars = 200_000;
+    private const int MaxLogLines = 5000;
 
     private static readonly Dictionary<McpMode, string> ModeHelp = new()
     {
@@ -39,40 +51,46 @@ public partial class FormMain : Form
     private readonly ActivityLog _log = new();
     private readonly AdapterLink _adapter;
     private readonly LogFile _logFile = new();
-    private readonly ToolTip _toolTip = new();
     private HammerBuild? _attachedBuild;
     private bool _adapterBusy;
     private readonly HammerRegistry _registry = LoadRegistry();
-    private readonly System.Windows.Forms.Timer _refreshTimer = new() { Interval = 2000 };
-    private readonly NotifyIcon _tray;
-    private readonly ToolStripMenuItem _trayStartStop;
-    private readonly Icon _iconStarted = LoadIcon("hammer-mcp-started.ico");
-    private readonly Icon _iconStopped = LoadIcon("hammer-mcp-stopped.ico");
+    private readonly DispatcherTimer _refreshTimer = new() { Interval = TimeSpan.FromSeconds(2) };
+    private readonly TrayIcon _tray;
+    private readonly NativeMenuItem _trayStartStop;
+    private readonly WindowIcon _iconStarted = Assets.Icon("hammer-mcp-started.ico");
+    private readonly WindowIcon _iconStopped = Assets.Icon("hammer-mcp-stopped.ico");
+    private readonly ObservableCollection<MetaRow> _metaRows = [];
+    private readonly ObservableCollection<string> _logLines = [];
 
     private readonly VmfSummaryCache _mapCache = new();
-    private (int Pid, Image? Icon)? _processIcon;
+    private (int Pid, IImage? Icon)? _processIcon;
 
     private AppSettings _settings = AppSettings.Load();
     private WebApplication? _server;
     private bool _exiting;
 
-    public FormMain()
+    public MainWindow()
     {
         InitializeComponent();
-        Text = $"Hammer MCP Server {FormAbout.AppVersion}";
+        Icon = _iconStopped;
+        Title = $"Hammer MCP Server {AboutWindow.AppVersion}";
 
-        _trayStartStop = new ToolStripMenuItem("Start server", null, async (_, _) => await ToggleServerAsync());
-        var trayMenu = new ContextMenuStrip();
-        trayMenu.Items.Add("Show", null, (_, _) => ShowFromTray());
-        trayMenu.Items.Add(_trayStartStop);
-        var copyConfig = new ToolStripMenuItem("Copy client config");
+        listMetaInfo.ItemsSource = _metaRows;
+        listLogs.ItemsSource = _logLines;
+
+        _trayStartStop = MenuItem("Start server", () => _ = ToggleServerAsync());
+        var copyConfig = new NativeMenuItem("Copy client config") { Menu = new NativeMenu() };
         foreach (var (client, text) in ClientConfigs.All)
-            copyConfig.DropDownItems.Add(client, null, (_, _) => CopyText(text(_settings.ToServerOptions()), $"{client} config"));
+            copyConfig.Menu.Items.Add(MenuItem(client, () => CopyText(text(_settings.ToServerOptions()), $"{client} config")));
+        var trayMenu = new NativeMenu();
+        trayMenu.Items.Add(MenuItem("Show", ShowFromTray));
+        trayMenu.Items.Add(_trayStartStop);
         trayMenu.Items.Add(copyConfig);
-        trayMenu.Items.Add(new ToolStripSeparator());
-        trayMenu.Items.Add("Exit", null, async (_, _) => await ExitAsync());
-        _tray = new NotifyIcon { Icon = _iconStopped, Text = "Hammer-MCP (stopped)", ContextMenuStrip = trayMenu, Visible = true };
-        _tray.DoubleClick += (_, _) => ShowFromTray();
+        trayMenu.Items.Add(new NativeMenuItemSeparator());
+        trayMenu.Items.Add(MenuItem("Exit", () => _ = ExitAsync()));
+        _tray = new TrayIcon { Icon = _iconStopped, ToolTipText = "Hammer-MCP (stopped)", Menu = trayMenu, IsVisible = true };
+        _tray.Clicked += (_, _) => ShowFromTray();
+        TrayIcon.SetIcons(Application.Current!, [_tray]);
 
         _log.Line += AppendLog;
         _log.Line += _logFile.Write;
@@ -81,34 +99,28 @@ public partial class FormMain : Form
         _log.Line += _target.Control.Remember;
         _adapter = new AdapterLink(_target, _log, _registry) { Mode = _settings.Mode };
         _target.Adapter = _adapter;
-        _adapter.Changed += () => BeginInvoke(RefreshAttached);
+        _adapter.Changed += () => Dispatcher.UIThread.Post(RefreshAttached);
         _target.Control.Changed += () => _ = _adapter.PushStateAsync();
         _target.Changes.Changed += () =>
         {
             _ = _adapter.PushStateAsync();
-            if (IsHandleCreated)
-                BeginInvoke(UpdatePendingUi);
+            Dispatcher.UIThread.Post(UpdatePendingUi);
         };
         _target.Changes.Arrived += change =>
         {
             _log.Write($"waiting for your approval: {change.Id} {change.Text}");
             _ = _adapter.NotifyAsync($"the agent wants to: {change.Text} - MCP > Pending changes, or the Hammer-MCP window");
-            if (IsHandleCreated)
-                BeginInvoke(() =>
-                {
-                    ShowPending();
-                    _tray.ShowBalloonTip(3000, "Hammer-MCP: approve a change", change.Text, ToolTipIcon.Info);
-                });
+            Dispatcher.UIThread.Post(ShowPending); // comes up on top of Hammer
         };
         _target.Changes.Decided += change =>
             _log.Write($"{change.State.ToString().ToLowerInvariant()}: {change.Id} {change.Text}{(string.IsNullOrEmpty(change.Result) ? "" : $" -> {change.Result}")}");
         WireEvents();
         InitOpenCodeTab();
-        AddGridCopyMenu(dataGridViewMetaInfoFromHammer);
+        FillThemeMenu();
         FillAddresses();
-        comboBoxMCPMode.DataSource = Enum.GetValues<McpMode>();
+        comboBoxMCPMode.ItemsSource = Enum.GetValues<McpMode>();
         ShowSettings(_settings);
-        checkBoxAskEdits.Checked = _settings.AskBeforeEdits;
+        checkBoxAskEdits.IsChecked = _settings.AskBeforeEdits;
         UpdateApplyButton();
         RefreshProcessList();
         UpdateAttachUi();
@@ -118,84 +130,104 @@ public partial class FormMain : Form
                        + (_settings.LostSecrets.Contains("the server token") ? " (Settings tab: Generate, then copy the client config again); beyond localhost the server will not start without a token" : ""));
     }
 
-    /// <summary>Right-click menu on a read-only grid: Copy (cell), Copy row ("key: value"), Copy all. Right-click selects the cell first.</summary>
-    private static void AddGridCopyMenu(DataGridView grid)
+    private static NativeMenuItem MenuItem(string text, Action click)
     {
-        static string Cell(DataGridViewCell? c) => c?.Value?.ToString() ?? "";
-        static string Row(DataGridViewRow r) => string.Join(": ", r.Cells.Cast<DataGridViewCell>().Select(Cell));
-        static void Put(string text)
-        {
-            if (text.Length > 0)
-                Clipboard.SetText(text);
-        }
-
-        var menu = new ContextMenuStrip();
-        var copy = new ToolStripMenuItem("Copy", null, (_, _) => Put(Cell(grid.CurrentCell))) { ShortcutKeyDisplayString = "Ctrl+C" };
-        var copyRow = new ToolStripMenuItem("Copy row", null, (_, _) =>
-        {
-            if (grid.CurrentCell is { RowIndex: >= 0 } c)
-                Put(Row(grid.Rows[c.RowIndex]));
-        });
-        var copyAll = new ToolStripMenuItem("Copy all", null, (_, _) =>
-            Put(string.Join(Environment.NewLine, grid.Rows.Cast<DataGridViewRow>().Where(r => !r.IsNewRow).Select(Row))));
-        menu.Items.AddRange([copy, copyRow, new ToolStripSeparator(), copyAll]);
-        menu.Opening += (_, e) =>
-        {
-            var any = grid.Rows.Count > 0;
-            copy.Enabled = copyRow.Enabled = any && grid.CurrentCell is not null;
-            copyAll.Enabled = any;
-        };
-        grid.ContextMenuStrip = menu;
-        // select the cell under the mouse before the menu opens
-        grid.CellMouseDown += (_, e) =>
-        {
-            if (e.Button == MouseButtons.Right && e.RowIndex >= 0 && e.ColumnIndex >= 0)
-                grid.CurrentCell = grid.Rows[e.RowIndex].Cells[e.ColumnIndex];
-        };
+        var item = new NativeMenuItem(text);
+        item.Click += (_, _) => click();
+        return item;
     }
+
+    /// <summary>View > Theme: the VGUI schemes; applied and saved right away.</summary>
+    private void FillThemeMenu()
+    {
+        App.ApplyScheme(_settings.VguiScheme);
+        foreach (var scheme in Enum.GetValues<VguiScheme>())
+        {
+            var item = new MenuItem
+            {
+                Header = scheme.ToString(), ToggleType = MenuItemToggleType.Radio, GroupName = "theme",
+                IsChecked = scheme == _settings.VguiScheme,
+            };
+            item.Click += (_, _) =>
+            {
+                item.IsChecked = true;
+                App.ApplyScheme(scheme);
+                if (_settings.VguiScheme == scheme)
+                    return;
+                _settings = _settings with { Theme = scheme.ToString() };
+                _settings.Save();
+            };
+            menuTheme.Items.Add(item);
+        }
+    }
+
+    private Task<VguiMessageBoxResult> MessageAsync(string text, string title, VguiMessageBoxButtons buttons = VguiMessageBoxButtons.Ok) =>
+        VguiMessageBox.ShowAsync(IsVisible ? this : null, text, title, buttons); // a window hidden in the tray cannot own a dialog
 
     private void WireEvents()
     {
         buttonServerStartStop.Click += async (_, _) => await ToggleServerAsync();
         buttonAttachOrDetach.Click += (_, _) => ToggleAttach();
         buttonAdapter.Click += async (_, _) => await ToggleAdapterAsync();
-        checkBoxAskEdits.CheckedChanged += (_, _) =>
+        checkBoxAskEdits.IsCheckedChanged += (_, _) =>
         {
-            _target.Changes.AskUser = checkBoxAskEdits.Checked;
-            if (_settings.AskBeforeEdits != checkBoxAskEdits.Checked)
+            _target.Changes.AskUser = AskEdits;
+            if (_settings.AskBeforeEdits != AskEdits)
             {
-                _settings = _settings with { AskBeforeEdits = checkBoxAskEdits.Checked };
+                _settings = _settings with { AskBeforeEdits = AskEdits };
                 _settings.Save(); // a runtime switch, not a Settings-tab field: saved right away, no Apply
             }
-            _log.Write(checkBoxAskEdits.Checked
+            _log.Write(AskEdits
                 ? "approval mode on: the agent's edits wait for you (Pending changes)"
                 : "approval mode off: the agent's edits run right away");
         };
         buttonPending.Click += (_, _) => ShowPending();
-        checkBoxShowProcess.CheckedChanged += (_, _) => RefreshProcessList();
-        comboBoxProcessList.DropDown += (_, _) => RefreshProcessList();
-        comboBoxMCPMode.SelectedIndexChanged += (_, _) =>
-            textBoxMCPModeHelpText.Text = comboBoxMCPMode.SelectedItem is McpMode m ? ModeHelp[m] : "";
+        checkBoxShowProcess.IsCheckedChanged += (_, _) => RefreshProcessList();
+        comboBoxProcessList.DropDownOpened += (_, _) => RefreshProcessList();
+        comboBoxMCPMode.SelectionChanged += (_, _) =>
+            labelModeHelp.Text = comboBoxMCPMode.SelectedItem is McpMode m ? ModeHelp[m] : "";
         buttonGenerateSecurityToken.Click += (_, _) => textBoxSecurityToken.Text = NewToken();
         buttonCopySecurityToken.Click += (_, _) => CopyText(textBoxSecurityToken.Text, "token");
         buttonApply.Click += async (_, _) => await ApplySettingsAsync();
-        button1.Click += (_, _) => ShowSettings(new AppSettings());
-        comboBoxMCPMode.SelectedIndexChanged += (_, _) => UpdateApplyButton();
-        comboBoxAdaptersAndAdresses.SelectedIndexChanged += (_, _) => UpdateApplyButton();
+        buttonReset.Click += (_, _) => ShowSettings(new AppSettings());
+        comboBoxMCPMode.SelectionChanged += (_, _) => UpdateApplyButton();
+        comboBoxAdaptersAndAdresses.SelectionChanged += (_, _) => UpdateApplyButton();
         textBoxPort.TextChanged += (_, _) => UpdateApplyButton();
         textBoxSecurityToken.TextChanged += (_, _) => UpdateApplyButton();
-        checkBoxSaveLogs.CheckedChanged += (_, _) => UpdateApplyButton();
+        checkBoxSaveLogs.IsCheckedChanged += (_, _) => UpdateApplyButton();
         textBoxLogFolder.TextChanged += (_, _) => UpdateApplyButton();
-        buttonBrowseLogFolder.Click += (_, _) => BrowseLogFolder();
-        buttonOpenLogFolder.Click += (_, _) => OpenLogFolder();
-        exitToolStripMenuItem.Click += async (_, _) => await ExitAsync();
-        aboutToolStripMenuItem.Click += (_, _) =>
-        {
-            using var about = new FormAbout();
-            about.ShowDialog(this);
-        };
+        buttonBrowseLogFolder.Click += async (_, _) => _ = BrowseLogFolderAsync();
+        buttonOpenLogFolder.Click += async (_, _) => await OpenLogFolderAsync();
+        menuExit.Click += async (_, _) => await ExitAsync();
+        menuAbout.Click += async (_, _) => await new AboutWindow { Icon = Icon }.ShowDialog(this);
+        menuCopyValue.Click += (_, _) => CopyRows(r => r.Value, selectedOnly: true);
+        menuCopyRow.Click += (_, _) => CopyRows(r => $"{r.Key}: {r.Value}", selectedOnly: true);
+        menuCopyAll.Click += (_, _) => CopyRows(r => $"{r.Key}: {r.Value}", selectedOnly: false);
+        listMetaInfo.KeyDown += (_, e) => OnCopyKey(e, () => CopyRows(r => r.Value, selectedOnly: true));
+        menuCopyLog.Click += (_, _) => CopyLog(selectedOnly: true);
+        menuCopyLogAll.Click += (_, _) => CopyLog(selectedOnly: false);
+        listLogs.KeyDown += (_, e) => OnCopyKey(e, () => CopyLog(selectedOnly: true));
+        tabControl.SelectionChanged += (_, _) => Dispatcher.UIThread.Post(ScrollLog, DispatcherPriority.Background);
         _refreshTimer.Tick += (_, _) => RefreshAttached();
-        FormClosing += OnFormClosing;
+    }
+
+    private bool AskEdits => checkBoxAskEdits.IsChecked == true;
+
+    private static void OnCopyKey(KeyEventArgs e, Action copy)
+    {
+        if (e.Key != Key.C || e.KeyModifiers != KeyModifiers.Control)
+            return;
+        copy();
+        e.Handled = true;
+    }
+
+    private void CopyRows(Func<MetaRow, string> text, bool selectedOnly) =>
+        SetClipboard(string.Join(Environment.NewLine, _metaRows.Where(r => !selectedOnly || r == listMetaInfo.SelectedItem).Select(text)));
+
+    private void CopyLog(bool selectedOnly)
+    {
+        var selected = listLogs.Selection.SelectedIndexes.ToHashSet(); // by index: equal lines are different lines
+        SetClipboard(string.Join(Environment.NewLine, _logLines.Where((_, i) => !selectedOnly || selected.Contains(i))));
     }
 
     // ---- process / attach ------------------------------------------------------------------------------------
@@ -209,12 +241,9 @@ public partial class FormMain : Form
     private void RefreshProcessList()
     {
         var selectedPid = (comboBoxProcessList.SelectedItem as ProcessItem)?.Process.ProcessId ?? _target.AttachedPid;
-        var items = HammerProcess.List(checkBoxShowProcess.Checked).Select(p => new ProcessItem(p)).ToArray();
-        comboBoxProcessList.BeginUpdate();
-        comboBoxProcessList.Items.Clear();
-        comboBoxProcessList.Items.AddRange(items);
+        var items = HammerProcess.List(checkBoxShowProcess.IsChecked == true).Select(p => new ProcessItem(p)).ToArray();
+        comboBoxProcessList.ItemsSource = items;
         comboBoxProcessList.SelectedItem = items.FirstOrDefault(i => i.Process.ProcessId == selectedPid) ?? items.FirstOrDefault();
-        comboBoxProcessList.EndUpdate();
     }
 
     private void ToggleAttach()
@@ -255,11 +284,11 @@ public partial class FormMain : Form
     private void UpdateAttachUi()
     {
         var attached = _target.AttachedPid is not null;
-        buttonAttachOrDetach.Text = attached ? "Detach" : "Attach";
-        comboBoxProcessList.Enabled = !attached;
-        checkBoxShowProcess.Enabled = !attached;
-        groupBoxMetaInfoFromHammer.Enabled = attached;
-        _refreshTimer.Enabled = attached;
+        buttonAttachOrDetach.Content = attached ? "Detach" : "Attach";
+        comboBoxProcessList.IsEnabled = !attached;
+        checkBoxShowProcess.IsEnabled = !attached;
+        groupBoxMetaInfo.IsEnabled = attached;
+        _refreshTimer.IsEnabled = attached;
         UpdateStartButton();
         RefreshAttached();
     }
@@ -272,8 +301,8 @@ public partial class FormMain : Form
             _attachedBuild = null;
             UpdateAdapterButton(null);
             UpdateProcessImage(null);
-            dataGridViewMetaInfoFromHammer.Rows.Clear();
-            SetStatus("Process not selected", Properties.Resources.warning_circle_16);
+            _metaRows.Clear();
+            SetStatus("Process not selected", Assets.Warning);
             return;
         }
 
@@ -283,7 +312,7 @@ public partial class FormMain : Form
             _log.Write($"process {pid} exited - detached");
             _target.Detach();
             UpdateAttachUi();
-            SetStatus($"Process {pid} exited", Properties.Resources.deny_circle_16);
+            SetStatus($"Process {pid} exited", Assets.Deny);
             return;
         }
 
@@ -302,41 +331,41 @@ public partial class FormMain : Form
             if (_target.Control.Paused)
                 parts.Add("agent PAUSED");
             SetStatus($"Attached to {who}: {string.Join(", ", parts)}",
-                _target.Control.Paused ? Properties.Resources.warning_circle_16 : Properties.Resources.check_circle_16);
+                _target.Control.Paused ? Assets.Warning : Assets.Ok);
         }
         else if (process.HasShellChannel)
-            SetStatus($"Attached to {who}, shell channel OK", Properties.Resources.check_circle_16);
+            SetStatus($"Attached to {who}, shell channel OK", Assets.Ok);
         else if (process.IsSource2)
             SetStatus($"Attached to {who}: Source 2 Hammer - open maps, select entities, read the map; no edits",
-                Properties.Resources.warning_circle_16);
+                Assets.Warning);
         else if (dll is not null || process.IsKnownEditorName)
         {
             string adapterHint = "";
             if (build is { Memory.Count: > 0, InjectAdapter: not null })
                 adapterHint = build.Memory.ContainsKey("doc.views") ? "; adapter: live selection, camera" : "; adapter: live selection";
-            SetStatus($"Attached to {who}: no shell channel - read-only + menu{adapterHint}", Properties.Resources.warning_circle_16);
+            SetStatus($"Attached to {who}: no shell channel - read-only + menu{adapterHint}", Assets.Warning);
         }
         else
-            SetStatus($"Attached to {who}: not a Hammer editor", Properties.Resources.deny_circle_16);
+            SetStatus($"Attached to {who}: not a Hammer editor", Assets.Deny);
         ShowMetaInfo(process, build, dll);
         UpdateAdapterButton(process);
     }
 
     // ---- approval mode -----------------------------------------------------------------------------------------
 
-    private FormPending? _pendingForm;
+    private PendingWindow? _pendingForm;
 
     private void ShowPending()
     {
-        _pendingForm ??= new FormPending(_target.Changes, _iconStarted);
+        _pendingForm ??= new PendingWindow(_target.Changes) { Icon = _iconStarted };
         _pendingForm.Popup();
     }
 
     private void UpdatePendingUi()
     {
         var n = _target.Changes.Count;
-        buttonPending.Text = $"Pending changes ({n})...";
-        buttonPending.Font = new Font(buttonPending.Font, n > 0 ? FontStyle.Bold : FontStyle.Regular);
+        buttonPending.Content = $"Pending changes ({n})...";
+        buttonPending.FontWeight = n > 0 ? FontWeight.Bold : FontWeight.Normal;
     }
 
     // ---- adapter (Advanced) ----------------------------------------------------------------------------------
@@ -351,9 +380,9 @@ public partial class FormMain : Form
     {
         var connected = _adapter.Connected;
         var blocked = connected ? null : AdapterBlocked(process);
-        buttonAdapter.Text = connected ? "Disconnect adapter" : "Connect adapter";
-        buttonAdapter.Enabled = !_adapterBusy && (connected || blocked is null);
-        _toolTip.SetToolTip(buttonAdapter, connected
+        buttonAdapter.Content = connected ? "Disconnect adapter" : "Connect adapter";
+        buttonAdapter.IsEnabled = !_adapterBusy && (connected || blocked is null);
+        ToolTip.SetTip(buttonAdapter, connected
             ? "Unload the adapter from Hammer (its MCP menu disappears; Hammer keeps running)"
             : blocked ?? "Inject the Hammer-MCP adapter into this Hammer: adds an MCP menu (pause the agent, chat with the agent, activity log, pending changes)");
     }
@@ -361,7 +390,7 @@ public partial class FormMain : Form
     private async Task ToggleAdapterAsync()
     {
         _adapterBusy = true;
-        buttonAdapter.Enabled = false;
+        buttonAdapter.IsEnabled = false;
         try
         {
             if (_adapter.Connected)
@@ -371,12 +400,12 @@ public partial class FormMain : Form
             }
             var result = await _adapter.ConnectAsync(_attachedBuild);
             if (!_adapter.Connected)
-                MessageBox.Show(this, result, "Hammer-MCP: adapter", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                await MessageAsync(result, "Hammer-MCP: adapter");
         }
         catch (Exception e) when (e is IOException or TimeoutException or InvalidOperationException or UnauthorizedAccessException)
         {
             _log.Write($"adapter: {e.Message}");
-            MessageBox.Show(this, e.Message, "Hammer-MCP: adapter", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            await MessageAsync(e.Message, "Hammer-MCP: adapter");
         }
         finally
         {
@@ -391,17 +420,23 @@ public partial class FormMain : Form
         if (process is not null && _processIcon?.Pid != process.ProcessId)
             _processIcon = (process.ProcessId, ExtractExeIcon(process.ExePath));
         var image = process is not null ? _processIcon?.Icon : null;
-        image ??= _server is not null ? Properties.Resources.hammer_mcp_green_48 : Properties.Resources.hammer_mcp_red_48;
-        if (!ReferenceEquals(pictureBoxProcessImage.Image, image))
-            pictureBoxProcessImage.Image = image;
+        image ??= _server is not null ? Assets.Green : Assets.Red;
+        if (!ReferenceEquals(imageProcess.Source, image))
+            imageProcess.Source = image;
     }
 
-    private static Image? ExtractExeIcon(string exePath)
+    private static IImage? ExtractExeIcon(string exePath)
     {
         try
         {
-            using var icon = Icon.ExtractIcon(exePath, 0, 48);
-            return icon?.ToBitmap();
+            using var icon = System.Drawing.Icon.ExtractIcon(exePath, 0, 48);
+            if (icon is null)
+                return null;
+            using var bitmap = icon.ToBitmap();
+            using var png = new MemoryStream();
+            bitmap.Save(png, System.Drawing.Imaging.ImageFormat.Png);
+            png.Position = 0;
+            return new Bitmap(png);
         }
         catch (Exception e) when (e is IOException or ArgumentException or UnauthorizedAccessException)
         {
@@ -429,18 +464,17 @@ public partial class FormMain : Form
         };
         AddMapRows(rows, process.OpenMapPath);
 
-        var grid = dataGridViewMetaInfoFromHammer;
-        if (grid.Rows.Count != rows.Count)
+        if (_metaRows.Count != rows.Count)
         {
-            grid.Rows.Clear();
+            _metaRows.Clear();
             foreach (var (key, value) in rows)
-                grid.Rows.Add(key, value ?? "-");
+                _metaRows.Add(new MetaRow { Key = key, Value = value ?? "-" });
             return;
         }
-        for (var i = 0; i < rows.Count; i++)
+        for (var i = 0; i < rows.Count; i++) // in place: keeps the selected row
         {
-            grid.Rows[i].Cells[0].Value = rows[i].Key;
-            grid.Rows[i].Cells[1].Value = rows[i].Value ?? "-";
+            _metaRows[i].Key = rows[i].Key;
+            _metaRows[i].Value = rows[i].Value ?? "-";
         }
     }
 
@@ -472,11 +506,11 @@ public partial class FormMain : Form
         rows.Add(("Map: visgroups / hidden", $"{map.Visgroups} / {map.HiddenObjects}"));
     }
 
-    private void SetStatus(string text, Image icon)
+    private void SetStatus(string text, IImage icon)
     {
-        toolStripStatusAttaching.Text = text;
-        toolStripStatusAttaching.ToolTipText = text; // the label is clipped to the window width
-        toolStripStatusAttaching.Image = icon;
+        labelStatus.Text = text;
+        ToolTip.SetTip(labelStatus, text); // the label is clipped to the window width
+        imageStatus.Source = icon;
     }
 
     // ---- server ----------------------------------------------------------------------------------------------
@@ -485,8 +519,8 @@ public partial class FormMain : Form
     private void UpdateStartButton()
     {
         var canToggle = _server is not null || _target.AttachedPid is not null;
-        buttonServerStartStop.Enabled = canToggle;
-        _trayStartStop.Enabled = canToggle;
+        buttonServerStartStop.IsEnabled = canToggle;
+        _trayStartStop.IsEnabled = canToggle;
     }
 
     private bool _toggling;
@@ -500,8 +534,8 @@ public partial class FormMain : Form
         if (_toggling || (_server is null && _target.AttachedPid is null))
             return;
         _toggling = true;
-        buttonServerStartStop.Enabled = false;
-        _trayStartStop.Enabled = false;
+        buttonServerStartStop.IsEnabled = false;
+        _trayStartStop.IsEnabled = false;
         try
         {
             if (_server is null)
@@ -528,7 +562,7 @@ public partial class FormMain : Form
         {
             _server = null;
             _log.Write($"server failed to start: {e.Message}");
-            MessageBox.Show(this, e.Message, "Hammer-MCP: server failed to start", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            await MessageAsync(e.Message, "Hammer-MCP: server failed to start");
             return;
         }
         _log.Write($"server started: {options.Url} (mode {options.Mode}{(string.IsNullOrEmpty(options.Token) ? ", no token" : ", token required")})");
@@ -549,12 +583,13 @@ public partial class FormMain : Form
     private void UpdateServerUi(HammerMcpServerOptions? running)
     {
         var started = running is not null;
-        buttonServerStartStop.Text = started ? "Stop" : "Start";
-        _trayStartStop.Text = started ? "Stop server" : "Start server";
+        buttonServerStartStop.Content = started ? "Stop" : "Start";
+        _trayStartStop.Header = started ? "Stop server" : "Start server";
         _tray.Icon = started ? _iconStarted : _iconStopped;
+        ClearValue(TitleIconProperty); // VguiWindow copies Icon to the title bar only while this is unset
         Icon = started ? _iconStarted : _iconStopped;
         var text = started ? $"Hammer-MCP {running!.Url}" : "Hammer-MCP (stopped)";
-        _tray.Text = text.Length > 63 ? text[..63] : text; // NotifyIcon limit
+        _tray.ToolTipText = text;
         RefreshAttached(); // the process image falls back to green/red by server state
         UpdateStartButton();
     }
@@ -582,7 +617,8 @@ public partial class FormMain : Form
             }
         }
         comboBoxAdaptersAndAdresses.Items.Clear();
-        comboBoxAdaptersAndAdresses.Items.AddRange([.. items]);
+        foreach (var item in items)
+            comboBoxAdaptersAndAdresses.Items.Add(item);
     }
 
     private void ShowSettings(AppSettings settings)
@@ -597,7 +633,7 @@ public partial class FormMain : Form
         comboBoxAdaptersAndAdresses.SelectedItem = address;
         textBoxPort.Text = settings.Port.ToString();
         textBoxSecurityToken.Text = settings.Token;
-        checkBoxSaveLogs.Checked = settings.SaveLogs;
+        checkBoxSaveLogs.IsChecked = settings.SaveLogs;
         textBoxLogFolder.PlaceholderText = AppSettings.DefaultLogFolder;
         textBoxLogFolder.Text = settings.LogFolder;
     }
@@ -606,19 +642,18 @@ public partial class FormMain : Form
     private string FormLogFolder() =>
         string.IsNullOrWhiteSpace(textBoxLogFolder.Text) ? AppSettings.DefaultLogFolder : textBoxLogFolder.Text.Trim();
 
-    private void BrowseLogFolder()
+    private async Task BrowseLogFolderAsync()
     {
-        using var dialog = new FolderBrowserDialog
+        var folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
         {
-            Description = "Folder for Hammer-MCP log files",
-            UseDescriptionForTitle = true,
-            InitialDirectory = Directory.Exists(FormLogFolder()) ? FormLogFolder() : "",
-        };
-        if (dialog.ShowDialog(this) == DialogResult.OK)
-            textBoxLogFolder.Text = dialog.SelectedPath;
+            Title = "Folder for Hammer-MCP log files",
+            SuggestedStartLocation = Directory.Exists(FormLogFolder()) ? await StorageProvider.TryGetFolderFromPathAsync(FormLogFolder()) : null,
+        });
+        if (folders.FirstOrDefault()?.TryGetLocalPath() is { } path)
+            textBoxLogFolder.Text = path;
     }
 
-    private void OpenLogFolder()
+    private async Task OpenLogFolderAsync()
     {
         var folder = FormLogFolder();
         try
@@ -628,61 +663,40 @@ public partial class FormMain : Form
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or System.ComponentModel.Win32Exception)
         {
-            MessageBox.Show(this, $"Cannot open {folder}: {e.Message}", "Hammer-MCP", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            await MessageAsync($"Cannot open {folder}: {e.Message}", "Hammer-MCP");
         }
     }
 
-    /// <summary>Settings as currently shown on the Settings tab (token trimmed; port 0 if not a number).</summary>
-    private AppSettings SettingsFromForm() => KeepOpenCode(new()
+    /// <summary>The saved settings with what the Settings tab shows now (port 0 if not a number); the other tabs save themselves.</summary>
+    private AppSettings SettingsFromForm() => _settings with
     {
         Mode = comboBoxMCPMode.SelectedItem is McpMode m ? m : McpMode.Auto,
         BindAddress = (comboBoxAdaptersAndAdresses.SelectedItem as AddressItem)?.Address ?? "127.0.0.1",
         Port = int.TryParse(textBoxPort.Text, out var port) ? port : 0,
-        Token = textBoxSecurityToken.Text.Trim(),
-        SaveLogs = checkBoxSaveLogs.Checked,
-        LogFolder = textBoxLogFolder.Text.Trim(),
-        AskBeforeEdits = _settings.AskBeforeEdits,
-    });
-
-    /// <summary>The OpenCode tab saves itself: the Settings tab keeps what is saved there.</summary>
-    private AppSettings KeepOpenCode(AppSettings s) => s with
-    {
-        OpenCodeEnabled = _settings.OpenCodeEnabled,
-        OpenCodeUrl = _settings.OpenCodeUrl,
-        OpenCodeUsername = _settings.OpenCodeUsername,
-        OpenCodePassword = _settings.OpenCodePassword,
-        OpenCodeSession = _settings.OpenCodeSession,
+        Token = (textBoxSecurityToken.Text ?? "").Trim(),
+        SaveLogs = checkBoxSaveLogs.IsChecked == true,
+        LogFolder = (textBoxLogFolder.Text ?? "").Trim(),
     };
 
     /// <summary>Apply is enabled only when the form differs from the saved settings.</summary>
-    private void UpdateApplyButton() => buttonApply.Enabled = SettingsFromForm() != _settings;
+    private void UpdateApplyButton() => buttonApply.IsEnabled = SettingsFromForm() != _settings;
 
     private async Task ApplySettingsAsync()
     {
         if (!int.TryParse(textBoxPort.Text, out var port) || port is < 1 or > 65535)
         {
-            MessageBox.Show(this, "Port must be a number 1-65535.", "Hammer-MCP", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            await MessageAsync("Port must be a number 1-65535.", "Hammer-MCP");
             return;
         }
-        var address = (comboBoxAdaptersAndAdresses.SelectedItem as AddressItem)?.Address ?? "127.0.0.1";
-        var token = textBoxSecurityToken.Text.Trim();
-        if (address != "127.0.0.1" && token.Length == 0)
+        var settings = SettingsFromForm();
+        if (settings.BindAddress != "127.0.0.1" && settings.Token.Length == 0)
         {
-            token = NewToken();
-            textBoxSecurityToken.Text = token;
+            settings = settings with { Token = NewToken() };
+            textBoxSecurityToken.Text = settings.Token;
             _log.Write("a security token was generated: it is required when listening beyond localhost");
         }
 
-        _settings = KeepOpenCode(new AppSettings
-        {
-            Mode = comboBoxMCPMode.SelectedItem is McpMode m ? m : McpMode.Auto,
-            BindAddress = address,
-            Port = port,
-            Token = token,
-            SaveLogs = checkBoxSaveLogs.Checked,
-            LogFolder = textBoxLogFolder.Text.Trim(),
-            AskBeforeEdits = _settings.AskBeforeEdits,
-        });
+        _settings = settings;
         _settings.Save();
         _logFile.Configure(_settings.SaveLogs ? _settings.EffectiveLogFolder : null);
         if (_settings.SaveLogs)
@@ -690,7 +704,7 @@ public partial class FormMain : Form
         _adapter.Mode = _settings.Mode;
         _ = _adapter.PushStateAsync();
         UpdateApplyButton();
-        _log.Write($"settings saved: {address}:{port}, mode {_settings.Mode}");
+        _log.Write($"settings saved: {_settings.BindAddress}:{_settings.Port}, mode {_settings.Mode}");
 
         if (_server is not null)
         {
@@ -706,57 +720,74 @@ public partial class FormMain : Form
 
     private void AppendLog(string line)
     {
-        if (InvokeRequired)
+        if (!Dispatcher.UIThread.CheckAccess())
         {
-            BeginInvoke(() => AppendLog(line));
+            Dispatcher.UIThread.Post(() => AppendLog(line));
             return;
         }
-        if (textBoxLiveLogs.TextLength > MaxLogChars)
-            textBoxLiveLogs.Text = textBoxLiveLogs.Text[(MaxLogChars / 2)..];
-        textBoxLiveLogs.AppendText(line + Environment.NewLine);
+        while (_logLines.Count >= MaxLogLines)
+            _logLines.RemoveAt(0);
+        _logLines.Add(line);
+        ScrollLog();
     }
 
-    private void CopyText(string text, string what)
+    /// <summary>Follow the log, unless the user has selected something in it.</summary>
+    private void ScrollLog()
+    {
+        if (_logLines.Count > 0 && listLogs.SelectedIndex < 0)
+            listLogs.ScrollIntoView(_logLines.Count - 1);
+    }
+
+    private void CopyText(string? text, string what)
     {
         if (string.IsNullOrEmpty(text))
             return;
-        Clipboard.SetText(text);
+        SetClipboard(text);
         _log.Write($"{what} copied to clipboard");
+    }
+
+    private async void SetClipboard(string text)
+    {
+        try
+        {
+            if (text.Length > 0 && Clipboard is { } clipboard)
+                await clipboard.SetTextAsync(text);
+        }
+        catch (Exception e) // another program holds the clipboard
+        {
+            _log.Write($"clipboard: {e.Message}");
+        }
     }
 
     private void ShowFromTray()
     {
         Show();
-        WindowState = FormWindowState.Normal;
+        WindowState = WindowState.Normal;
         Activate();
     }
 
-    private void OnFormClosing(object? sender, FormClosingEventArgs e)
+    protected override void OnClosing(WindowClosingEventArgs e)
     {
-        if (_exiting || e.CloseReason != CloseReason.UserClosing)
+        base.OnClosing(e);
+        if (_exiting || e.CloseReason != WindowCloseReason.WindowClosing)
             return;
         e.Cancel = true; // the close button hides to tray; File > Exit or the tray menu quits
         Hide();
-        _tray.ShowBalloonTip(2000, "Hammer-MCP", "Still running in the tray.", ToolTipIcon.Info);
+        _log.Write("window closed: still running in the tray (File > Exit quits)");
     }
 
     private async Task ExitAsync()
     {
+        if (_exiting)
+            return;
         _exiting = true;
         await _adapter.DisconnectAsync();
         await StopServerAsync();
-        _tray.Visible = false;
+        _tray.IsVisible = false;
         _tray.Dispose();
-        Close();
+        (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown();
     }
 
     private static HammerRegistry LoadRegistry() =>
         HammerRegistry.LoadDefault(Path.Combine(AppContext.BaseDirectory, "registry", "hammers.json"));
-
-    private static Icon LoadIcon(string name)
-    {
-        using var stream = typeof(FormMain).Assembly.GetManifestResourceStream(name)
-                           ?? throw new InvalidOperationException($"embedded icon {name} not found");
-        return new Icon(stream);
-    }
 }
