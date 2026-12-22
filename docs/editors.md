@@ -34,11 +34,21 @@ Hammer-MCP recognises the editor by the hash of its exe/DLL and looks it up in t
 ¹ Live-checked on 8862 x86. On 8846 the camera works; its first selection check failed because 8846–8849
 keep the selection in a block vector, now read as such (static fix, waiting for a live re-check).
 ² Live-checked on 3.129; the other releases share its layouts by static analysis.
-³ Nuclear Dawn is checked live (all five). L4D2 and Portal 2 Hammer start only through Steam as the Authoring Tools,
-so their live check is still to do. The Episode One SDK Hammer (2007) crashes on start outside the old SDK Launcher
+³ Nuclear Dawn is checked live (all five). Portal 2 (through its Authoring Tools) is checked
+live: shell, adapter, selection, camera, wheel; its selection list is a block vector, like Hammer++ 8846–8849.
+Insurgency (2018), L4D1, L4D2,
+Alien Swarm and Reactive Drop are checked live too (shell, adapter, selection with faces, camera, wheel); Portal 2,
+Insurgency, Alien Swarm and Reactive Drop keep the selection in a block vector. L4D1's title shows only the file name,
+so shell edits find the map only in a game config's map folder.
+On CPUs with many logical cores (32 here) the L4D-branch Hammers (L4D1, L4D2, Alien Swarm, Reactive Drop) fail with
+"Out of thread ids … MAX_THREADS_SUPPORTED" or hang: `tier0` has 31 thread slots and the engine starts one pool thread
+per logical CPU. `-threads N` does not help; limiting the launcher's affinity helps only L4D1/L4D2 and not reliably.
+What works is a `tier0.dll` that reports fewer CPUs (we checked with a local, temporary patch to 16, restored
+afterwards; a modified `tier0.dll` must never be used to play online). The Episode One SDK Hammer (2007) crashes on start outside the old SDK Launcher
 (stack overflow in its Steam file system), so it is not checked live.
 ⁴ Source 2: maps are read from `.vmap` files, and the unsaved state of the open map through the game's developer
-console (VConsole2). Live-checked on CS2.
+console (VConsole2). Opening a map, selecting an entity by id and reading the selection work without injection.
+Live-checked on CS2 and Dota 2; an unfocused Dota 2 answers slowly (5–8 s per call).
 ⁵ The adapter, selection and camera exist for Worldcraft 3.3 only; it is checked live, Select All included. For
 1.1–2.1 only the menu ids are found statically. Worldcraft 3.3 needs its own .rmf test map: it reads neither
 .vmf nor the Valve 220 .map written by newer editors.

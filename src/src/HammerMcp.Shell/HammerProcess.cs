@@ -37,17 +37,16 @@ public sealed record HammerProcess(int ProcessId, string Name, string ExePath, n
         || ((name.StartsWith("hammer", StringComparison.OrdinalIgnoreCase) || name.StartsWith("worldcraft", StringComparison.OrdinalIgnoreCase))
             && !name.StartsWith("hammer-mcp", StringComparison.OrdinalIgnoreCase));
 
+    /// <summary>Stock Source 1 Hammer or Hammer++ as a standalone exe, decided by the editor DLL it has loaded, never by
+    /// the exe name: GoldSrc Valve Hammer 3.4 / 3.5 is also "hammer.exe", and the same menu ids do other things there
+    /// (32900 is "Export to .MAP"). Renamed copies are recognised the same way.</summary>
     internal bool TryGetStandaloneSource1(out bool hammerPlusPlus)
     {
         hammerPlusPlus = false;
         if (IsSource2)
             return false;
-        if (Name.Equals("hammer", StringComparison.OrdinalIgnoreCase))
-            return true;
-        if (Name.Equals("hammerplusplus", StringComparison.OrdinalIgnoreCase))
-            return hammerPlusPlus = true;
 
-        // Include WOW64 modules when MCP is x64 and the renamed editor is x86.
+        // Include WOW64 modules when MCP is x64 and the editor is x86.
         // Inspect loaded modules: stock Hammer and Hammer++ can share the same install.
         const uint modules = 0x08, modules32 = 0x10;
         using var snapshot = CreateToolhelp32Snapshot(modules | modules32, (uint)ProcessId);
@@ -232,6 +231,18 @@ public sealed record HammerProcess(int ProcessId, string Name, string ExePath, n
         {
             NativeMethods.CloseHandle(process);
         }
+    }
+
+    /// <summary>Visible titled top-level windows of a process (editor windows and message boxes).</summary>
+    /// <param name="pid">Process id.</param>
+    /// <param name="classPrefix">Window class prefix, e.g. "Qt": the game's own window does not answer UI Automation for 10 s.</param>
+    public static IReadOnlyList<(nint Hwnd, string Title)> TopWindows(int pid, string classPrefix) =>
+        [.. VisibleWindows((uint)pid).Where(w => ClassName(w.Hwnd).StartsWith(classPrefix, StringComparison.Ordinal))];
+
+    private static unsafe string ClassName(nint hwnd)
+    {
+        var buffer = stackalloc char[128];
+        return new string(buffer, 0, NativeMethods.GetClassName(hwnd, buffer, 128));
     }
 
     private static unsafe List<(nint Hwnd, string Title)> VisibleWindows(uint pid)

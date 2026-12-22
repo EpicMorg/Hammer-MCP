@@ -20,8 +20,8 @@ public partial class FormMain : Form
     {
         [McpMode.Auto] = "Best available for the attached Hammer: the adapter when you connected it (Connect adapter - Auto "
                          + "never injects by itself; it reads the live selection and camera where the build's memory layout is known), live edits through the shell channel and menu commands "
-                         + "where a shell channel exists, otherwise read-only. Source 2 (CS2, Dota 2, HL:A): read-only "
-                         + "from the .vmap and game files - its Hammer has no shell channel and no Win32 menus.",
+                         + "where a shell channel exists, otherwise read-only. Source 2 (CS2, Dota 2, HL:A): opens maps, selects entities and reads the map "
+                         + "(.vmap and game files), never edits it and never injects - start the game with -tools -vconsole.",
         [McpMode.Basic] = "Read-only: the agent sees Hammer status and map files, but cannot change anything in Hammer "
                           + "(not even with a connected adapter: its MCP menu - pause, chat, log - still works). "
                           + "Works the same for Source 1, Source 2 (.vmap) and GoldSrc maps.",
@@ -230,7 +230,7 @@ public partial class FormMain : Form
             _target.Attach(item.Process.ProcessId);
             _log.Write($"attached to {item.Process.Name} ({item.Process.ProcessId}) {item.Process.ExePath}"
                        + (item.Process.HasShellChannel ? ""
-                           : item.Process.IsSource2 ? " - Source 2 Hammer: read-only from map and game files"
+                           : item.Process.IsSource2 ? " - Source 2 Hammer: maps are read, opened and entities selected, never edited"
                            : " - no shell channel: read-only + menu commands"));
             if (_settings.Mode is McpMode.Auto or McpMode.Advanced)
                 _ = ConnectLoadedAdapterAsync();
@@ -307,7 +307,7 @@ public partial class FormMain : Form
         else if (process.HasShellChannel)
             SetStatus($"Attached to {who}, shell channel OK", Properties.Resources.check_circle_16);
         else if (process.IsSource2)
-            SetStatus($"Attached to {who}: Source 2 Hammer - read-only (maps and game files; live channel via VConsole planned)",
+            SetStatus($"Attached to {who}: Source 2 Hammer - open maps, select entities, read the map; no edits",
                 Properties.Resources.warning_circle_16);
         else if (dll is not null || process.IsKnownEditorName)
         {

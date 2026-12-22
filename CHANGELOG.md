@@ -4,6 +4,23 @@
 
 All notable changes to Hammer-MCP. Versions follow [SemVer](https://semver.org/); `-alpha` releases are pre-releases.
 
+## [Unreleased]
+
+## [0.9.1] - 2026-12-23
+
+### Added
+- Source 2 Hammer (CS2, Dota 2), without injection: `source2_open_map` opens a `.vmap`, `source2_select` selects and shows an entity by id and confirms what Hammer selected, `source2_ui` reads the selected entity, undo history and message windows, `source2_close_message` closes a message window that has a single button (CS2 itself crashes when "Error opening file" is closed, so the tool asks for an autosave first and reports whether the game survived). Requests go through the developer console, or through the tools' shared memory channel when the console is busy; the state is read with Windows UI Automation. Checked live in Dota 2 (build 27607508) and CS2 (build 27459479).
+
+### Fixed
+- Live brush tools, viewport capture and prop placement took any `hammer.exe` for stock Source Hammer, including GoldSrc Valve Hammer 3.4 / 3.5, where the same menu ids do other things (32900 is "Export to .MAP"). The editor is now recognised only by the editor DLL it has loaded (`hammer_dll.dll`, `hammerplusplus_dll.dll`), renamed copies included.
+- When a command opens a different dialog than expected, that dialog is cancelled (if it has a Cancel button) and named in the refusal, instead of being left open in Hammer.
+- VMF export for live brush tools waits up to 5 minutes for a big map instead of 15 seconds, so the temporary file is not deleted while Hammer is still writing it; a temp file Hammer still holds no longer fails a read that already succeeded.
+- `list_live_brushes` and `get_live_brush_faces` are no longer marked read-only: they drive Hammer's Export dialog (the map itself is not changed), and their descriptions say so.
+- Prop placement refuses NaN / infinite coordinates and angles, and a malformed model (MDL / VVD / VTX) gives a refusal instead of an error.
+- Stock Portal 2 Hammer (2023-04-25): live selection returned typeless objects with garbage bounds. Its selection list is a block vector, as in Hammer++ 8846–8849; checked live through the Portal 2 Authoring Tools. Same fix for Insurgency (2018), checked live.
+- The same block-vector selection for Alien Swarm (2020), Reactive Drop (2017), CS:GO 745, Portal Stories: Mel, Portal: Forbidden Testing Tracks and the psycho-a ASW / CS:GO / Portal 2 builds (found statically; Alien Swarm and Reactive Drop checked live).
+- Live selection of brushes in L4D1, Insurgency, Source 2007 and Source 2009 Hammer had no faces or textures: the face fields of their layouts were wrong (L4D1 and Insurgency checked live).
+
 ## [0.9.0] - 2026-12-13
 
 ### Added
@@ -183,6 +200,7 @@ First public pre-release.
 - Reading the saved map: `hammer_status`, `map_summary`, `list_entities`.
 - Embedded build registry (`registry/hammers.json`, overridable by a file next to the exe).
 
+[0.9.1]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.6.0...v0.7.0

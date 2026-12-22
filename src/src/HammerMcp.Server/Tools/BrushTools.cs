@@ -13,8 +13,8 @@ public sealed class BrushTools(HammerTarget target, ActivityLog log)
 {
     private readonly object _gate = new();
 
-    [McpServerTool(Name = "list_live_brushes", ReadOnly = true)]
-    [Description("List brush IDs, materials and plane-point bounds from the open Source 1 Hammer map, including unsaved edits. Use a unique visible ID with move_brush, scale_brush or delete_brush. Uses Hammer's VMF Export to a temporary file; it does not save or reload the open map.")]
+    [McpServerTool(Name = "list_live_brushes", ReadOnly = false, Destructive = false, Idempotent = true)]
+    [Description("List brush IDs, materials and plane-point bounds from the open Source 1 Hammer map, including unsaved edits. Use a unique visible ID with move_brush, scale_brush or delete_brush. Uses Hammer's VMF Export to a temporary file: it does not save or reload the open map, but it drives Hammer's Export dialog (Hammer is busy meanwhile, a big map takes longer) and may change the folder Hammer's file dialogs open in.")]
     public LiveBrushList ListLiveBrushes(int offset = 0, int limit = 100,
         [Description("Case-insensitive material substring (optional).")] string? material = null)
     {
@@ -48,8 +48,8 @@ public sealed class BrushTools(HammerTarget target, ActivityLog log)
         }
     }
 
-    [McpServerTool(Name = "get_live_brush_faces", ReadOnly = true)]
-    [Description("Read face planes, materials and VMF uaxis/vaxis (direction, shift and scale for each axis) of one live brush. Find a neighboring brush with list_live_brushes and choose a touching coplanar face with the same material as a UV reference. This tool does not apply textures.")]
+    [McpServerTool(Name = "get_live_brush_faces", ReadOnly = false, Destructive = false, Idempotent = true)]
+    [Description("Read face planes, materials and VMF uaxis/vaxis (direction, shift and scale for each axis) of one live brush. Find a neighboring brush with list_live_brushes and choose a touching coplanar face with the same material as a UV reference. This tool does not apply textures. Like list_live_brushes it drives Hammer's VMF Export dialog to a temporary file; the open map is not changed.")]
     public LiveBrushFaces GetLiveBrushFaces(int brushId)
     {
         lock (_gate)
