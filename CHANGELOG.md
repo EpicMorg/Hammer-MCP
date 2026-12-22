@@ -6,6 +6,9 @@ All notable changes to Hammer-MCP. Versions follow [SemVer](https://semver.org/)
 
 ## [Unreleased]
 
+### Added
+- Source 2 Hammer (CS2, Dota 2), without injection: `source2_open_map` opens a `.vmap`, `source2_select` selects and shows an entity by id and confirms what Hammer selected, `source2_ui` reads the selected entity, undo history and message windows, `source2_close_message` closes a message window that has a single button (CS2 itself crashes when "Error opening file" is closed, so the tool asks for an autosave first and reports whether the game survived). Requests go through the developer console, or through the tools' shared memory channel when the console is busy; the state is read with Windows UI Automation. Checked live in Dota 2 (build 27607508) and CS2 (build 27459479).
+
 ### Fixed
 - Live brush tools, viewport capture and prop placement took any `hammer.exe` for stock Source Hammer, including GoldSrc Valve Hammer 3.4 / 3.5, where the same menu ids do other things (32900 is "Export to .MAP"). The editor is now recognised only by the editor DLL it has loaded (`hammer_dll.dll`, `hammerplusplus_dll.dll`), renamed copies included.
 - When a command opens a different dialog than expected, that dialog is cancelled (if it has a Cancel button) and named in the refusal, instead of being left open in Hammer.

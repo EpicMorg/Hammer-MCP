@@ -76,11 +76,13 @@ internal static class AgentInstructions
         SAVED map (ask the user first), compile_log / leak_trace explain the result, bsp_entities shows what ended up
         in the compiled .bsp.
 
-        Source 2 Hammer (CS2, Dota 2, HL: Alyx; runs inside the game process): read-only. Map tools read the saved
+        Source 2 Hammer (CS2, Dota 2, HL: Alyx; runs inside the game process): maps are never edited. Map tools read the saved
         .vmap (entities, keyvalues, outputs, validation); there is no shell channel and no menu commands, so ask the user
         to make changes in Hammer and save (Ctrl+S) before you read again. source2_console talks to the game's developer
         console: hammer_map_files lists the open maps. Read tools with fromAutosave=true force an autosave and read it, so
-        you see the user's unsaved edits without asking them to save.
+        you see the user's unsaved edits without asking them to save. source2_select selects and shows an entity by id,
+        source2_open_map opens a .vmap, source2_ui reads the selection, undo history and message windows. Hammer does not
+        re-read a map that changed on disk: never tell the user an outside change is visible until they reopen the map.
 
         The user can steer you from Hammer when the adapter is connected (MCP menu in Hammer's main menu bar):
         - hammer_status.agentPaused = true: the user pressed the stop button. Every edit is refused until they resume;

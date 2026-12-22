@@ -132,6 +132,8 @@ The release also has `hammer-mcp-cli.exe` - the same server for MCP clients that
 | `bsp_entities` | Entities as vbsp wrote them into the compiled .bsp (entity lump), outputs included |
 | `bsp_visibility` · `bsp_compare` | Offline Source 1 BSP audit: rank visibility hotspots or compare two builds at identical world coordinates |
 | `source2_console` | Source 2 only: allowlisted developer console commands over VConsole2 (open maps, force autosave, help) |
+| `source2_open_map`, `source2_select` | Source 2 only: open a `.vmap`, select and show an entity by id (no map edits) |
+| `source2_ui`, `source2_close_message` | Source 2 only: read the selection, undo history and message windows; close a message with a single button |
 | `run_compile` | Runs one of those sequences (vbsp / vvis / vrad, copy .bsp); edit modes only |
 | `create_entity` | Point entity at x y z, with keyvalues |
 | `set_keyvalue` · `rotate_entity` · `delete_entity` | Edit the entity of a class at an origin |
@@ -204,8 +206,10 @@ Hammer-MCP is meant to be safe to run next to games with Valve Anti-Cheat.
   Run Map is never touched.
 - **Source 2 (CS2, Dota 2, HL: Alyx):** Hammer runs *inside* the game process (`cs2.exe`, …). Hammer-MCP only does what
   Task Manager or OBS do with it — reads the exe path, window titles and command line (`OpenProcess` with
-  query-only rights) — and reads map and game files from disk (`.vmap`, FGD). It never writes to the game's memory,
-  hooks or injects anything.
+  query-only rights) — and reads map and game files from disk (`.vmap`, FGD). Requests (open a map, select an
+  entity) go through channels the game itself offers in Workshop Tools mode: the developer console, or the tools'
+  shared memory message block; window contents are read with Windows UI Automation. It never opens the game process for
+  writing, hooks or injects anything.
 - **Injection** (the adapter) happens only when you press **Connect adapter**, and is limited by code (the app's policy
   and again in the native injector) to standalone Hammer executables of a known build — never game processes, never
   Source 2, never unknown builds. Without the button nothing is injected.
