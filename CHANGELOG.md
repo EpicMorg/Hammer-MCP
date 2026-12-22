@@ -6,6 +6,8 @@ All notable changes to Hammer-MCP. Versions follow [SemVer](https://semver.org/)
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-23
+
 ### Changed
 - The window is now built with Avalonia and the VGUI theme (`EpicMorg.VGUI.Avalonia`), the look of Universal Valve Toolbox, instead of WinForms. Same tabs, settings file and tray; the server itself is unchanged.
 - The Logs tab is a list: select lines and copy them. Meta info rows are copied from the right-click menu or with Ctrl+C, as before.
@@ -211,6 +213,7 @@ First public pre-release.
 - Reading the saved map: `hammer_status`, `map_summary`, `list_entities`.
 - Embedded build registry (`registry/hammers.json`, overridable by a file next to the exe).
 
+[1.0.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.9.1...v1.0.0
 [0.9.1]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.7.0...v0.8.0

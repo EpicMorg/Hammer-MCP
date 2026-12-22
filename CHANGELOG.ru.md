@@ -6,6 +6,8 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-23
+
 ### Изменено
 - Окно теперь сделано на Avalonia с темой VGUI (`EpicMorg.VGUI.Avalonia`), в стиле Universal Valve Toolbox, вместо WinForms. Вкладки, файл настроек и трей прежние, сам сервер не изменился.
 - Вкладка Logs стала списком: строки можно выделить и скопировать. Строки Meta info копируются, как раньше, через правый клик или Ctrl+C.
@@ -212,6 +214,7 @@ Source 2: несохранённое состояние Hammer через кон
 - Чтение сохранённой карты: `hammer_status`, `map_summary`, `list_entities`.
 - Встроенный реестр сборок (`registry/hammers.json`, переопределяется файлом рядом с exe).
 
+[1.0.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.9.1...v1.0.0
 [0.9.1]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.7.0...v0.8.0
