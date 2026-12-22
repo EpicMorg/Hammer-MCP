@@ -9,9 +9,9 @@
   </ItemGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <!-- System.Windows.Automation: reads Source 2 Hammer's Qt windows -->
-    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WPF" />
     <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.0" />
+    <!-- COM interop of Windows UI Automation: reads Source 2 Hammer's Qt windows -->
+    <PackageReference Include="Interop.UIAutomationClient" Version="10.19041.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\HammerMcp.Core\HammerMcp.Core.csproj" />

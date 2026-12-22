@@ -1,13 +1,15 @@
+using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
-using System.Windows.Automation;
 using HammerMcp.Shell;
+using Interop.UIAutomationClient;
 
 namespace HammerMcp.Server;
 
 /// <summary>
 /// Source 2 Hammer (Qt) read through Windows UI Automation - the fallback channel: what is selected, the undo list and
 /// message windows. Reads only, except closing a message window that has a single button. Elements are found by Qt class
-/// name, never by caption: captions follow the user's language.
+/// name, never by caption: captions follow the user's language. Uses the UI Automation COM API that is part of Windows
+/// (System.Windows.Automation would add the whole WPF runtime, about 60 MB, to the release).
 /// </summary>
 [SupportedOSPlatform("windows")]
 public static class Source2Ui
@@ -19,9 +21,21 @@ public static class Source2Ui
 
     public sealed record State(Selection? Selected, IReadOnlyList<string> UndoHistory, IReadOnlyList<Message> Messages, string? Problem);
 
-    private static PropertyCondition Class(string name) => new(AutomationElement.ClassNameProperty, name);
+    // UIAutomationClient.h
+    private const int ControlTypeProperty = 30003, ClassNameProperty = 30012;
+    private const int InvokePattern = 10000, ValuePattern = 10002;
+    private const int Button = 50000, Text = 50020, DataItem = 50029;
 
-    private static PropertyCondition Type(ControlType type) => new(AutomationElement.ControlTypeProperty, type);
+    private static readonly IUIAutomation Uia = new CUIAutomation();
+
+    private static IUIAutomationElement? First(IUIAutomationElement parent, TreeScope scope, string className) =>
+        parent.FindFirst(scope, Uia.CreatePropertyCondition(ClassNameProperty, className));
+
+    private static List<IUIAutomationElement> All(IUIAutomationElement parent, TreeScope scope, int controlType)
+    {
+        var found = parent.FindAll(scope, Uia.CreatePropertyCondition(ControlTypeProperty, controlType));
+        return [.. Enumerable.Range(0, found?.Length ?? 0).Select(i => found!.GetElement(i))];
+    }
 
     /// <summary>
     /// Selection, undo history and message windows. An unfocused game sleeps between frames and answers about one element
@@ -37,18 +51,17 @@ public static class Source2Ui
         {
             try
             {
-                var window = AutomationElement.FromHandle(hwnd);
+                var window = Uia.ElementFromHandle(hwnd);
                 if (AsMessage(window, title) is { } message)
                 {
                     messages.Add(message.Info);
                     continue;
                 }
-                if (window.FindFirst(TreeScope.Children, Class("CQHammerObjectPropertyDockWidget")) is { } dock)
+                if (First(window, TreeScope.TreeScope_Children, "CQHammerObjectPropertyDockWidget") is { } dock)
                     selected = ReadSelection(dock);
-                if (undoHistory && window.FindFirst(TreeScope.Children, Class("CQHammerUndoHistoryDockWidget")) is { } undoDock &&
-                    undoDock.FindFirst(TreeScope.Descendants, Class("CQUndoListWidget")) is { } list)
-                    undo = [.. list.FindAll(TreeScope.Children, Type(ControlType.DataItem)).Cast<AutomationElement>()
-                        .Select(e => e.Current.Name).Where(n => n.Length > 0)];
+                if (undoHistory && First(window, TreeScope.TreeScope_Children, "CQHammerUndoHistoryDockWidget") is { } undoDock &&
+                    First(undoDock, TreeScope.TreeScope_Descendants, "CQUndoListWidget") is { } list)
+                    undo = Names(All(list, TreeScope.TreeScope_Children, DataItem));
             }
             catch (Exception e) when (IsUiaFailure(e))
             {
@@ -65,10 +78,10 @@ public static class Source2Ui
         {
             try
             {
-                if (AsMessage(AutomationElement.FromHandle(hwnd), title) is { Info.Closable: true } message &&
-                    message.Buttons[0].TryGetCurrentPattern(InvokePattern.Pattern, out var invoke))
+                if (AsMessage(Uia.ElementFromHandle(hwnd), title) is { Info.Closable: true } message &&
+                    message.Buttons[0].GetCurrentPattern(InvokePattern) is IUIAutomationInvokePattern invoke)
                 {
-                    ((InvokePattern)invoke).Invoke();
+                    invoke.Invoke();
                     return message.Info;
                 }
             }
@@ -81,28 +94,28 @@ public static class Source2Ui
     }
 
     /// <summary>A Qt message box: a button box directly in the window. Editor windows keep theirs deeper, if any.</summary>
-    private static (Message Info, List<AutomationElement> Buttons)? AsMessage(AutomationElement window, string title)
+    private static (Message Info, List<IUIAutomationElement> Buttons)? AsMessage(IUIAutomationElement window, string title)
     {
-        if (window.FindFirst(TreeScope.Children, Class("QDialogButtonBox")) is not { } box)
+        if (First(window, TreeScope.TreeScope_Children, "QDialogButtonBox") is not { } box)
             return null;
-        var buttons = box.FindAll(TreeScope.Children, Type(ControlType.Button)).Cast<AutomationElement>().ToList();
-        var text = string.Join("\n", window.FindAll(TreeScope.Children, Type(ControlType.Text)).Cast<AutomationElement>()
-            .Select(e => e.Current.Name).Where(n => n.Length > 0));
-        return (new(title, text, [.. buttons.Select(b => b.Current.Name)], buttons.Count == 1), buttons);
+        var buttons = All(box, TreeScope.TreeScope_Children, Button);
+        var text = string.Join("\n", Names(All(window, TreeScope.TreeScope_Children, Text)));
+        return (new(title, text, [.. buttons.Select(b => b.CurrentName ?? "")], buttons.Count == 1), buttons);
     }
 
-    private static Selection? ReadSelection(AutomationElement dock)
+    private static Selection? ReadSelection(IUIAutomationElement dock)
     {
         var name = Value(dock, "CQEntityClassComboBox");
         return string.IsNullOrEmpty(name) ? null : new(name, Value(dock, "CQEntityNameCombo") ?? "");
     }
 
-    private static string? Value(AutomationElement parent, string className) =>
-        parent.FindFirst(TreeScope.Descendants, Class(className)) is { } e && e.TryGetCurrentPattern(ValuePattern.Pattern, out var p)
-            ? ((ValuePattern)p).Current.Value
-            : null;
+    private static string? Value(IUIAutomationElement parent, string className) =>
+        (First(parent, TreeScope.TreeScope_Descendants, className)?.GetCurrentPattern(ValuePattern) as IUIAutomationValuePattern)?.CurrentValue;
 
+    private static List<string> Names(IEnumerable<IUIAutomationElement> elements) =>
+        [.. elements.Select(e => e.CurrentName).Where(n => !string.IsNullOrEmpty(n))];
+
+    /// <summary>COM errors, some of which .NET maps to other types (time-out, element gone).</summary>
     private static bool IsUiaFailure(Exception e) =>
-        e is ElementNotAvailableException or ElementNotEnabledException or InvalidOperationException or TimeoutException
-            or System.Runtime.InteropServices.COMException;
+        e is COMException or TimeoutException or InvalidOperationException or UnauthorizedAccessException or ArgumentException;
 }
