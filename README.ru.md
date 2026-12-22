@@ -236,7 +236,7 @@ src/src/HammerMcp.Core      форматы (VMF с outputs, RMF/MAP через S
 src/src/HammerMcp.Shell     команды меню (WM_COMMAND), поиск процессов; shell-канал (WM_COPYDATA, сессии)
                             берётся из пакета EpicMorg.HammerShell.Client (github.com/EpicMorg/HammerShell)
 src/src/HammerMcp.Server    MCP-сервер (Streamable HTTP, Bearer-токен) и инструменты
-src/src/HammerMcp.App       hammer-mcp.exe — окно WinForms + трей
+src/src/HammerMcp.App       hammer-mcp.exe — окно на Avalonia (тема VGUI) + трей
 src/src/HammerMcp.Cli       hammer-mcp-cli.exe — сервер без приложения в трее (stdio / HTTP)
 src/tests/HammerMcp.Tests   модульные тесты
 src/registry/hammers.json   известные сборки Hammer

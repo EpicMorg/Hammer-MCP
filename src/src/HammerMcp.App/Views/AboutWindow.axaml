@@ -1,0 +1,25 @@
+<vgui:VguiWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls"
+                 x:Class="HammerMcp.App.Views.AboutWindow"
+                 Title="About"
+                 Width="400" SizeToContent="Height" CanResize="False"
+                 ShowMinimizeButton="False" ShowMaximizeButton="False" ShowInTaskbar="False"
+                 WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="4,4,4,2" Spacing="8">
+        <DockPanel>
+            <Image DockPanel.Dock="Left" Source="/Resources/hammer-mcp-red-48.png" Width="48" Height="48" VerticalAlignment="Top" Margin="0,0,12,0" />
+            <StackPanel Spacing="2">
+                <TextBlock Text="Hammer MCP Server" FontWeight="Bold" />
+                <TextBlock x:Name="labelVersion" />
+                <TextBlock x:Name="labelLicense" />
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <HyperlinkButton Content="Sources" NavigateUri="https://github.com/EpicMorg/Hammer-MCP" />
+                    <HyperlinkButton Content="EpicMorg" NavigateUri="https://epicm.org" />
+                </StackPanel>
+            </StackPanel>
+        </DockPanel>
+        <TextBlock x:Name="labelInfo" TextWrapping="Wrap" />
+        <Button x:Name="buttonOK" Content="OK" IsDefault="True" IsCancel="True" HorizontalAlignment="Right" />
+    </StackPanel>
+</vgui:VguiWindow>

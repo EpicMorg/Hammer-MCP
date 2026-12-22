@@ -1,0 +1,150 @@
+<vgui:VguiWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls"
+                 xmlns:local="using:HammerMcp.App.Views"
+                 x:Class="HammerMcp.App.Views.MainWindow"
+                 Title="Hammer MCP Server"
+                 WindowStartupLocation="CenterScreen"
+                 Width="700" Height="540" MinWidth="560" MinHeight="440">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top" Margin="0,0,0,6">
+            <MenuItem Header="_File">
+                <MenuItem x:Name="menuExit" Header="E_xit" />
+            </MenuItem>
+            <MenuItem Header="_View">
+                <MenuItem x:Name="menuTheme" Header="_Theme" />
+            </MenuItem>
+            <MenuItem Header="_Help">
+                <MenuItem x:Name="menuAbout" Header="_About" />
+            </MenuItem>
+        </Menu>
+
+        <vgui:StatusBar DockPanel.Dock="Bottom" Margin="0,6,0,0">
+            <DockPanel>
+                <Image x:Name="imageStatus" DockPanel.Dock="Left" Width="16" Height="16" Margin="0,0,4,0" />
+                <TextBlock x:Name="labelStatus" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+            </DockPanel>
+        </vgui:StatusBar>
+
+        <TabControl x:Name="tabControl">
+            <TabItem Header="Main">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                        <Button x:Name="buttonServerStartStop" DockPanel.Dock="Right" Content="Start" MinWidth="80" />
+                        <CheckBox x:Name="checkBoxAskEdits" DockPanel.Dock="Left" Content="Ask me before agent edits" Margin="0,0,12,0" />
+                        <Button x:Name="buttonPending" HorizontalAlignment="Left" Content="Pending changes (0)..." MinWidth="160" />
+                    </DockPanel>
+                    <vgui:GroupBox Header="Process:">
+                        <DockPanel>
+                            <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,10,*" RowDefinitions="Auto,6,Auto,6,Auto">
+                                <Image x:Name="imageProcess" Grid.RowSpan="3" Width="48" Height="48" VerticalAlignment="Top" />
+                                <TextBlock x:Name="labelProcessName" Grid.Column="2" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                <ComboBox x:Name="comboBoxProcessList" Grid.Row="2" Grid.Column="2" HorizontalAlignment="Stretch" />
+                                <DockPanel Grid.Row="4" Grid.ColumnSpan="3">
+                                    <Button x:Name="buttonAttachOrDetach" DockPanel.Dock="Right" Content="Attach" MinWidth="80" />
+                                    <Button x:Name="buttonAdapter" DockPanel.Dock="Right" Content="Connect adapter" MinWidth="130"
+                                            Margin="0,0,6,0" ToolTip.ShowOnDisabled="True" />
+                                    <CheckBox x:Name="checkBoxShowProcess" Content="Show all processes" />
+                                </DockPanel>
+                            </Grid>
+                            <vgui:GroupBox x:Name="groupBoxMetaInfo" Header="Meta info:" Margin="0,6,0,0">
+                                <ListBox x:Name="listMetaInfo">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate x:DataType="local:MetaRow">
+                                            <Grid ColumnDefinitions="150,8,*" ToolTip.Tip="{Binding Value}">
+                                                <TextBlock Text="{Binding Key}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Value}" TextTrimming="CharacterEllipsis" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                    <ListBox.ContextFlyout>
+                                        <MenuFlyout>
+                                            <MenuItem x:Name="menuCopyValue" Header="Copy" InputGesture="Ctrl+C" />
+                                            <MenuItem x:Name="menuCopyRow" Header="Copy row" />
+                                            <Separator />
+                                            <MenuItem x:Name="menuCopyAll" Header="Copy all" />
+                                        </MenuFlyout>
+                                    </ListBox.ContextFlyout>
+                                </ListBox>
+                            </vgui:GroupBox>
+                        </DockPanel>
+                    </vgui:GroupBox>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem x:Name="tabPageSettings" Header="Settings">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0" LastChildFill="False">
+                        <Button x:Name="buttonReset" DockPanel.Dock="Left" Content="Reset" MinWidth="80" />
+                        <Button x:Name="buttonApply" DockPanel.Dock="Right" Content="Apply" MinWidth="80" />
+                    </DockPanel>
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Spacing="6">
+                            <vgui:GroupBox Header="MCP mode:">
+                                <Grid ColumnDefinitions="150,10,*">
+                                    <ComboBox x:Name="comboBoxMCPMode" HorizontalAlignment="Stretch" VerticalAlignment="Top" />
+                                    <TextBlock x:Name="labelModeHelp" Grid.Column="2" TextWrapping="Wrap" MinHeight="96" />
+                                </Grid>
+                            </vgui:GroupBox>
+                            <vgui:GroupBox Header="Network settings:">
+                                <Grid ColumnDefinitions="*,6,90,6,90" RowDefinitions="Auto,3,Auto,8,Auto,3,Auto">
+                                    <TextBlock Text="Address:" />
+                                    <TextBlock Grid.Column="4" Text="Port:" />
+                                    <ComboBox x:Name="comboBoxAdaptersAndAdresses" Grid.Row="2" Grid.ColumnSpan="3" HorizontalAlignment="Stretch" />
+                                    <TextBox x:Name="textBoxPort" Grid.Row="2" Grid.Column="4" PlaceholderText="47800" />
+                                    <TextBlock Grid.Row="4" Text="Security token:" />
+                                    <TextBox x:Name="textBoxSecurityToken" Grid.Row="6" />
+                                    <Button x:Name="buttonCopySecurityToken" Grid.Row="6" Grid.Column="2" Content="Copy" HorizontalAlignment="Stretch" />
+                                    <Button x:Name="buttonGenerateSecurityToken" Grid.Row="6" Grid.Column="4" Content="Generate" HorizontalAlignment="Stretch" />
+                                </Grid>
+                            </vgui:GroupBox>
+                            <vgui:GroupBox Header="Logs:">
+                                <Grid ColumnDefinitions="Auto,8,*,6,90,6,90">
+                                    <CheckBox x:Name="checkBoxSaveLogs" Content="Save logs to file:" />
+                                    <TextBox x:Name="textBoxLogFolder" Grid.Column="2" />
+                                    <Button x:Name="buttonBrowseLogFolder" Grid.Column="4" Content="Browse..." HorizontalAlignment="Stretch" />
+                                    <Button x:Name="buttonOpenLogFolder" Grid.Column="6" Content="Open folder" HorizontalAlignment="Stretch" />
+                                </Grid>
+                            </vgui:GroupBox>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="OpenCode">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Spacing="8">
+                        <CheckBox x:Name="checkBoxOpenCode" Content="Send my Hammer chat lines to OpenCode" />
+                        <Grid ColumnDefinitions="Auto,10,*" RowDefinitions="Auto,6,Auto,6,Auto,6,Auto">
+                            <TextBlock Text="Server URL" VerticalAlignment="Center" />
+                            <TextBox x:Name="textBoxOpenCodeUrl" Grid.Column="2" PlaceholderText="http://127.0.0.1:4096" />
+                            <TextBlock Grid.Row="2" Text="Username" VerticalAlignment="Center" />
+                            <TextBox x:Name="textBoxOpenCodeUser" Grid.Row="2" Grid.Column="2" PlaceholderText="opencode" />
+                            <TextBlock Grid.Row="4" Text="Password" VerticalAlignment="Center" />
+                            <TextBox x:Name="textBoxOpenCodePassword" Grid.Row="4" Grid.Column="2" PasswordChar="*" PlaceholderText="empty = no password" />
+                            <TextBlock Grid.Row="6" Text="Session id" VerticalAlignment="Center" />
+                            <TextBox x:Name="textBoxOpenCodeSession" Grid.Row="6" Grid.Column="2" PlaceholderText="empty = the most recently used session" />
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Button x:Name="buttonOpenCodeTest" Content="Test" MinWidth="80" />
+                            <Button x:Name="buttonOpenCodeSave" Content="Save" MinWidth="80" />
+                        </StackPanel>
+                        <TextBlock x:Name="labelOpenCodeResult" TextWrapping="Wrap" />
+                        <TextBlock x:Name="labelOpenCodeHelp" TextWrapping="Wrap" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Logs">
+                <ListBox x:Name="listLogs" SelectionMode="Multiple" ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                    <ListBox.ContextFlyout>
+                        <MenuFlyout>
+                            <MenuItem x:Name="menuCopyLog" Header="Copy selected" InputGesture="Ctrl+C" />
+                            <MenuItem x:Name="menuCopyLogAll" Header="Copy all" />
+                        </MenuFlyout>
+                    </ListBox.ContextFlyout>
+                </ListBox>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</vgui:VguiWindow>

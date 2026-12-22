@@ -10,7 +10,7 @@
     <Copyright>Copyright (c) 2026 EpicMorg</Copyright>
     <!-- release builds override this from the tag (-p:Version=...) -->
     <Version>0.9.1</Version>
-    <!-- allow building the WinForms app on Linux CI / dev boxes -->
+    <!-- allow building the net10.0-windows projects on Linux CI / dev boxes -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
 </Project>

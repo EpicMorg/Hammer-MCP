@@ -52,6 +52,14 @@ internal sealed record AppSettings
     /// <summary>Folder for log files; empty = <see cref="DefaultLogFolder"/>.</summary>
     public string LogFolder { get; init; } = "";
 
+    /// <summary>VGUI colour scheme of the window (View > Theme); saved as soon as it is picked.</summary>
+    public string Theme { get; init; } = nameof(EpicMorg.VGUI.Avalonia.VguiScheme.GoldSrc);
+
+    /// <summary><see cref="Theme"/>, or GoldSrc when the file names an unknown one.</summary>
+    [JsonIgnore]
+    public EpicMorg.VGUI.Avalonia.VguiScheme VguiScheme =>
+        Enum.TryParse<EpicMorg.VGUI.Avalonia.VguiScheme>(Theme, ignoreCase: true, out var scheme) && Enum.IsDefined(scheme) ? scheme : default;
+
     public static string DefaultLogFolder => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "EpicMorg", "Hammer-MCP", "logs");
 

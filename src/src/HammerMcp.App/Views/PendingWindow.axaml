@@ -1,0 +1,31 @@
+<vgui:VguiWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls"
+                 xmlns:local="using:HammerMcp.App.Views"
+                 x:Class="HammerMcp.App.Views.PendingWindow"
+                 Title="Hammer-MCP: pending changes"
+                 WindowStartupLocation="CenterScreen"
+                 Width="640" Height="340" MinWidth="460" MinHeight="240">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Margin="2,2,2,8" TextWrapping="Wrap"
+                   Text="The agent wants to make these changes. Nothing happens in Hammer until you apply them." />
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6" Margin="0,8,0,0">
+            <Button x:Name="buttonApplySelected" Content="Apply selected" />
+            <Button x:Name="buttonApplyAll" Content="Apply all" />
+            <Button x:Name="buttonRejectAll" Content="Reject all" />
+            <Button x:Name="buttonClose" Content="Close" />
+        </StackPanel>
+        <ListBox x:Name="listChanges">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="local:PendingRow">
+                    <Grid ColumnDefinitions="Auto,8,44,60,*" ToolTip.Tip="{Binding Text}">
+                        <CheckBox IsChecked="{Binding Ticked, Mode=TwoWay}" />
+                        <TextBlock Grid.Column="2" Text="{Binding Id}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="3" Text="{Binding Asked}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="4" Text="{Binding Text}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</vgui:VguiWindow>

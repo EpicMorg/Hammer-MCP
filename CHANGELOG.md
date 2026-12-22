@@ -6,6 +6,17 @@ All notable changes to Hammer-MCP. Versions follow [SemVer](https://semver.org/)
 
 ## [Unreleased]
 
+### Changed
+- The window is now built with Avalonia and the VGUI theme (`EpicMorg.VGUI.Avalonia`), the look of Universal Valve Toolbox, instead of WinForms. Same tabs, settings file and tray; the server itself is unchanged.
+- The Logs tab is a list: select lines and copy them. Meta info rows are copied from the right-click menu or with Ctrl+C, as before.
+- A change waiting for your approval and closing to the tray no longer show a tray balloon: the pending changes window comes up on its own, and closing is noted in the log.
+
+### Added
+- View > Theme: five VGUI colour schemes (GoldSrc, Steam, Bloodlines, CsmTheme, CsmBlack), saved right away.
+
+### Fixed
+- Settings > Apply was always enabled, even when nothing had changed.
+
 ## [0.9.1] - 2026-12-23
 
 ### Added
