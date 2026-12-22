@@ -47,7 +47,8 @@ What works is a `tier0.dll` that reports fewer CPUs (we checked with a local, te
 afterwards; a modified `tier0.dll` must never be used to play online). The Episode One SDK Hammer (2007) crashes on start outside the old SDK Launcher
 (stack overflow in its Steam file system), so it is not checked live.
 ⁴ Source 2: maps are read from `.vmap` files, and the unsaved state of the open map through the game's developer
-console (VConsole2). Live-checked on CS2.
+console (VConsole2). Opening a map, selecting an entity by id and reading the selection work without injection.
+Live-checked on CS2 and Dota 2; an unfocused Dota 2 answers slowly (5–8 s per call).
 ⁵ The adapter, selection and camera exist for Worldcraft 3.3 only; it is checked live, Select All included. For
 1.1–2.1 only the menu ids are found statically. Worldcraft 3.3 needs its own .rmf test map: it reads neither
 .vmf nor the Valve 220 .map written by newer editors.

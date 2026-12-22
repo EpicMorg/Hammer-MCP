@@ -233,6 +233,18 @@ public sealed record HammerProcess(int ProcessId, string Name, string ExePath, n
         }
     }
 
+    /// <summary>Visible titled top-level windows of a process (editor windows and message boxes).</summary>
+    /// <param name="pid">Process id.</param>
+    /// <param name="classPrefix">Window class prefix, e.g. "Qt": the game's own window does not answer UI Automation for 10 s.</param>
+    public static IReadOnlyList<(nint Hwnd, string Title)> TopWindows(int pid, string classPrefix) =>
+        [.. VisibleWindows((uint)pid).Where(w => ClassName(w.Hwnd).StartsWith(classPrefix, StringComparison.Ordinal))];
+
+    private static unsafe string ClassName(nint hwnd)
+    {
+        var buffer = stackalloc char[128];
+        return new string(buffer, 0, NativeMethods.GetClassName(hwnd, buffer, 128));
+    }
+
     private static unsafe List<(nint Hwnd, string Title)> VisibleWindows(uint pid)
     {
         var windows = new List<(nint, string)>();
