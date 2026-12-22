@@ -6,6 +6,8 @@
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-23
+
 ### Добавлено
 - Hammer для Source 2 (CS2, Dota 2), без инжекта: `source2_open_map` открывает `.vmap`, `source2_select` выделяет и показывает сущность по id и проверяет, что Hammer её выделил, `source2_ui` читает выделенную сущность, историю Undo и окна сообщений, `source2_close_message` закрывает окно сообщения с одной кнопкой (CS2 сама падает при закрытии «Error opening file», поэтому инструмент сначала просит автосейв и сообщает, пережила ли это игра). Запросы идут через консоль разработчика, а если она занята — через канал инструментов в общей памяти; состояние читается через Windows UI Automation. Проверено вживую в Dota 2 (сборка 27607508) и CS2 (сборка 27459479).
 
@@ -199,6 +201,7 @@ Source 2: несохранённое состояние Hammer через кон
 - Чтение сохранённой карты: `hammer_status`, `map_summary`, `list_entities`.
 - Встроенный реестр сборок (`registry/hammers.json`, переопределяется файлом рядом с exe).
 
+[0.9.1]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.6.0...v0.7.0

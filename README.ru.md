@@ -84,8 +84,8 @@ Shell-канал есть во **всех стоковых Source-Hammer с 2006
 ² Раскладка памяти выведена из бинарников, живая проверка впереди.
 
 Вживую пока проверены Hammer++ 8873 (x64 и x86), 8862, 8849 и 8846; стоковый Hammer из TF2 x64, HL2, Garry's Mod x86 / x64,
-CS:S x64 и Nuclear Dawn; Source Level Editor 3.129; Valve Hammer Editor 3.4 и 3.5; Worldcraft 3.3;
-CS2; остальное — статический анализ бинарников. Подробно по сборкам, что проверено вживую, а что нет:
+CS:S x64, Nuclear Dawn, Portal 2, L4D, L4D2, Alien Swarm, Reactive Drop и Insurgency; Source Level Editor 3.129; Valve Hammer Editor 3.4 и 3.5; Worldcraft 3.3;
+CS2 и Dota 2; остальное — статический анализ бинарников. Подробно по сборкам, что проверено вживую, а что нет:
 **[таблица поддержки редакторов](docs/editors.ru.md)**. Отчёты по другим сборкам очень приветствуются.
 
 ## Быстрый старт

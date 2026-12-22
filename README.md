@@ -84,8 +84,8 @@ adapter also reads the live selection and 3D camera on builds with a known memor
 ² Memory layout derived from the binaries; live check pending.
 
 Checked live so far: Hammer++ 8873 (x64 and x86), 8862, 8849 and 8846; stock Hammer of TF2 x64, HL2, Garry's Mod x86 / x64,
-CS:S x64 and Nuclear Dawn; Source Level Editor 3.129; Valve Hammer Editor 3.4 and 3.5; Worldcraft 3.3;
-CS2; the rest comes from static analysis of the binaries. Per-build details, what is live-checked and what is not:
+CS:S x64, Nuclear Dawn, Portal 2, L4D, L4D2, Alien Swarm, Reactive Drop and Insurgency; Source Level Editor 3.129; Valve Hammer Editor 3.4 and 3.5; Worldcraft 3.3;
+CS2 and Dota 2; the rest comes from static analysis of the binaries. Per-build details, what is live-checked and what is not:
 **[editor support matrix](docs/editors.md)**. Reports for other builds are very welcome.
 
 ## Quick start

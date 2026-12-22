@@ -6,6 +6,8 @@ All notable changes to Hammer-MCP. Versions follow [SemVer](https://semver.org/)
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-23
+
 ### Added
 - Source 2 Hammer (CS2, Dota 2), without injection: `source2_open_map` opens a `.vmap`, `source2_select` selects and shows an entity by id and confirms what Hammer selected, `source2_ui` reads the selected entity, undo history and message windows, `source2_close_message` closes a message window that has a single button (CS2 itself crashes when "Error opening file" is closed, so the tool asks for an autosave first and reports whether the game survived). Requests go through the developer console, or through the tools' shared memory channel when the console is busy; the state is read with Windows UI Automation. Checked live in Dota 2 (build 27607508) and CS2 (build 27459479).
 
@@ -198,6 +200,7 @@ First public pre-release.
 - Reading the saved map: `hammer_status`, `map_summary`, `list_entities`.
 - Embedded build registry (`registry/hammers.json`, overridable by a file next to the exe).
 
+[0.9.1]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/EpicMorg/Hammer-MCP/compare/v0.6.0...v0.7.0
