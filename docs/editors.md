@@ -8,9 +8,9 @@ Hammer-MCP recognises the editor by the hash of its exe/DLL and looks it up in t
 - **Shell edits**: create / change / delete entities through Hammer's [shell channel](https://github.com/EpicMorg/HammerShell/blob/master/docs/shell-channel.md).
 - **Menu commands**: Save, Undo, Redo, Run Map, Check for Problems as `WM_COMMAND` messages to the main window.
 - **Adapter**: the optional DLL loaded into Hammer on *Connect adapter* (never into a game, Source 2 or an unknown
-  build). It adds the *MCP* menu (pause, pending changes, chat) and reads the live selection and 3D camera.
+  build). It adds the *MCP* menu (pause, pending changes, chat) and reads the live selection and 3D camera; on Source 1 it can also move the camera.
 - **Selection / Camera**: what is selected right now, and where the 3D view looks (needs the adapter and a memory
-  layout for the exact build). Ships with Hammer-MCP 0.9.
+  layout for the exact build).
 - **Map files**: reading the saved map, Hammer's autosaves, game configs, FGDs and compile logs. This works for every
   editor below.
 
@@ -20,7 +20,7 @@ Hammer-MCP recognises the editor by the hash of its exe/DLL and looks it up in t
 | --- | ---: | :---: | :---: | :---: | :---: | :---: |
 | Hammer++ 8867–8873, x86 and x64 | 41 | ● | ● | ● | ● | ● |
 | Hammer++ 8846–8866, x86 and x64 | 78 | — | ● | ● | ● ¹ | ● |
-| Source Level Editor 2.104–3.129 (all GitHub releases) | 8 | ● | ● | ● | ● | ● ² |
+| Source Level Editor 2.104–3.129 (all GitHub releases) | 8 | ● ² | ● ² | ● ² | ● ² | ● ² |
 | Stock Hammer, 2013 branch and newer: SDK 2013 SP / MP, HL2, TF2, CS:S, HL1 Source, GMod, ZPS, Portal Prelude RTX, dedicated server; x86 and x64, December 2026 updates included | 22 | ● | ● | ● | ● | ● |
 | Stock Hammer, older branches: Episode One, Orange Box, Source 2007 / 2009, L4D, L4D2, Alien Swarm, Portal 2, CS:GO, Insurgency, Nuclear Dawn, PVKII, Kayf-Life and others | 18 | ○ ³ | ○ ³ | ○ ³ | ○ ³ | ○ ³ |
 | Psycho-A's SDK repack (old SDK Hammers) | 8 | ○ | ○ | ○ | ○ | ○ |
@@ -33,10 +33,9 @@ Hammer-MCP recognises the editor by the hash of its exe/DLL and looks it up in t
 | GoldSrc: Worldcraft 1.1–3.3 | 7 | — | ○ ⁵ | ● ⁵ | ● ⁵ | ● ⁵ |
 | J.A.C.K. / Jackhammer, x64 | 2 | — | — | — | — | — |
 
-¹ Live-checked on 8862 x86. On 8846 the camera works; its first selection check failed because 8846–8849
-keep the selection in a block vector, now read as such (static fix, waiting for a live re-check).
-² Live-checked on 3.129; the other releases share its layouts by static analysis.
-³ Nuclear Dawn is checked live (all five). Portal 2 (through its Authoring Tools) is checked
+¹ Live-checked on 8862, 8849 and 8846 x86 (8846–8849 keep the selection in a block vector).
+² Live-checked on 3.129; the other releases share its layouts by static analysis, and the adapter is off for them.
+³ Nuclear Dawn is checked live (all five); in Kayf-Life the adapter, selection and camera are. Portal 2 (through its Authoring Tools) is checked
 live: shell, adapter, selection, camera, wheel; its selection list is a block vector, like Hammer++ 8846–8849.
 Insurgency (2018), L4D1, L4D2,
 Alien Swarm and Reactive Drop are checked live too (shell, adapter, selection with faces, camera, wheel); Portal 2,
@@ -55,15 +54,16 @@ Live-checked on CS2 and Dota 2; an unfocused Dota 2 answers slowly (5–8 s per 
 1.1–2.1 only the menu ids are found statically. Worldcraft 3.3 needs its own .rmf test map: it reads neither
 .vmf nor the Valve 220 .map written by newer editors.
 
-Live checks so far (0.9 development builds; each one covers shell edits where the build has the channel, the adapter,
+Live checks so far (each one covers shell edits where the build has the channel, the adapter,
 the selection with entities and a brush, the camera and a mouse-wheel step):
 
 - Hammer++: 8873 TF2 x64, 8862, 8849 and 8846 x86 (no shell channel).
 - Stock Hammer: TF2 x64, HL2 (2024) x86, Garry's Mod x86 and x64, Counter-Strike: Source x64, Nuclear Dawn; the December 2026
   updates of TF2, Source SDK Base 2013 MP and Garry's Mod, x86 and x64 each; Kayf-Life.
+- Older branches: Portal 2, L4D1, L4D2, Alien Swarm, Reactive Drop, Insurgency.
 - Black Mesa (November 2026). Portal 2: Community Edition: shell edits only.
 - Moving the camera (`look_around`, `hammer_look_at`): Hammer++ 8846, HL2, Black Mesa and the December 2026 builds above.
-- Source Level Editor 3.129; Valve Hammer Editor 3.4 and 3.5; Worldcraft 3.3; CS2 (map reading incl. unsaved state).
+- Source Level Editor 3.129; Valve Hammer Editor 3.4 and 3.5; Worldcraft 3.3; CS2 and Dota 2 (unsaved state, opening a map, selection by id).
 
 Static rows become live ones as they are checked; the registry records the details per build.
 

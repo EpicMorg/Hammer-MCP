@@ -12,8 +12,8 @@
 <p align="center"><b>English</b> · <a href="README.ru.md">Русский</a></p>
 
 <p align="center">
-  <img alt="status" src="https://img.shields.io/badge/status-beta-yellow">
-  <img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D6">
+  <a href="https://github.com/EpicMorg/Hammer-MCP/releases"><img alt="release" src="https://img.shields.io/github/v/release/EpicMorg/Hammer-MCP"></a>
+  <img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6">
   <img alt=".NET" src="https://img.shields.io/badge/.NET-10-512BD4">
   <img alt="MCP" src="https://img.shields.io/badge/MCP-Streamable%20HTTP-6f42c1">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-green">
@@ -45,19 +45,22 @@ appear in the Hammer you already have open. No plugins, no patched editor: Hamme
 
 ## What works today
 
-Verified live on **[Hammer++](https://github.com/ficool2/HammerPlusPlus-Website) 8873** x64 ([TF2 Classified](https://store.steampowered.com/app/3545060/)) and x86 (Source SDK 2013 SP mod), from an agent on another machine over the LAN:
+Checked live in Hammer++, stock Hammer of many games, Source Level Editor, GoldSrc Hammer and the Source 2 tools ([what exactly](#supported-editors)), also from an agent on another machine over the LAN:
 
 | | |
 |---|---|
 | ✅ Create point entities with keyvalues (`light`, `info_target`, `prop_dynamic` with a model, …) | ✅ Rotate entities (a spinning locker at ~28 edits/s, Hammer stays responsive) |
 | ✅ Set keyvalues, delete entities | ✅ Edits land in Hammer's **undo** history — Ctrl+Z works |
 | ✅ Save / undo / redo / Run Map / Check for Problems via menu commands | ✅ Map summary from the saved `.vmf` (entities, brushes, classes, skybox…) |
-| ✅ Recognises the running Hammer build by hash (registry of 183 known builds) | ✅ Token auth, localhost by default |
+| ✅ Recognises the running Hammer build by hash (registry of 199 known builds) | ✅ Token auth, localhost by default |
 | ✅ Map knowledge: entities, outputs, I/O graph, validation against the game's FGD | ✅ Compile with Hammer's own Run Map sequences, parsed log, leak trace, compiled `.bsp` entities |
+| ✅ With the adapter: live selection, 3D camera, chat and an approval list inside Hammer | ✅ Pictures of the viewports; the agent can look at a place from several sides |
+| ✅ Map checks: props in walls, terrain and each other, brush overlaps, cubemaps | ✅ Live brush edits; props placed on surfaces and on other props |
+| ✅ Source 2 (CS2, Dota 2): read `.vmap`, open maps, select entities, without injection | ✅ GoldSrc: maps, WADs, compile logs; selection and camera |
 
 ### Screenshots
 
-| Pick a Hammer process | Attached: build, shell channel | Live log of the demo |
+| Pick a Hammer process | Attached: build, adapter, shell channel | Live log |
 |---|---|---|
 | <img src="docs/media/screenshot-1.png" width="260"> | <img src="docs/media/screenshot-2.png" width="260"> | <img src="docs/media/screenshot-3.png" width="260"> |
 
@@ -65,26 +68,30 @@ Verified live on **[Hammer++](https://github.com/ficool2/HammerPlusPlus-Website)
 
 The shell channel exists in **every stock Source Hammer since 2006** and in **Hammer++ since build 8867**;
 menu command ids are identical across **all 152 Source Hammer builds** we analysed. Since 0.9 the
-adapter also reads the live selection and 3D camera on builds with a known memory layout.
+adapter also reads the live selection and 3D camera on builds with a known memory layout; since 1.0 it can move the camera (Source 1).
 
 | Editor | Live edits (shell) | Menu commands | Selection & camera (adapter, 0.9) | Map files |
 |---|:---:|:---:|:---:|:---:|
 | [Hammer++](https://github.com/ficool2/HammerPlusPlus-Website) 8867+ (all games, x86 & x64) | ✅ | ✅ | ✅ | ✅ |
 | Hammer++ ≤ 8866 | — | ✅ | ✅ | ✅ |
-| [Source Level Editor](https://developer.valvesoftware.com/wiki/Source_Level_Editor_(SLE)) 3.129 | ✅ | ✅ | ✅ | ✅ |
-| Stock Hammer, 2013 branch and newer — SDK 2013 SP/MP, HL2, TF2, CS:S, HL1, GMod, … (x86 & x64) | ✅ | ✅ | ✅ ² | ✅ |
-| Stock Hammer, older branches — Orange Box, L4D/L4D2, Portal 2, Alien Swarm, CS:GO, … (EP1: selection in progress) | ✅ | ✅ | ✅ ² | ✅ |
-| [Slammin' Hammer 5.2](https://developer.valvesoftware.com/wiki/Slammin'_Source_Map_Tools), Black Mesa, Nuclear Dawn | ✅ | ✅ | ✅ ¹ ² | ✅ |
-| [Strata](https://github.com/StrataSource) Hammer (Portal: Revolution, P2CE, …) | — | ✅ | — | ✅ |
-| Source 2 Hammer (CS2, Dota 2, …) — recognised, `.vmap` and FGD read, unsaved state via VConsole2 | — | — | — | ✅ read |
+| [Source Level Editor](https://developer.valvesoftware.com/wiki/Source_Level_Editor_(SLE)) 2.104–3.129 | ✅ | ✅ | ✅ ¹ | ✅ |
+| Stock Hammer, 2013 branch and newer — SDK 2013 SP/MP, HL2, TF2, CS:S, HL1, GMod, … (x86 & x64) | ✅ | ✅ | ✅ | ✅ |
+| Stock Hammer, older branches — Orange Box, L4D/L4D2, Portal 2, Alien Swarm, Insurgency, Kayf-Life, CS:GO, Episode One, … | ✅ | ✅ | ✅ ² | ✅ |
+| [Slammin' Hammer 5.2](https://developer.valvesoftware.com/wiki/Slammin'_Source_Map_Tools), Black Mesa, Nuclear Dawn | ✅ | ✅ | ✅ ² | ✅ |
+| [Strata](https://github.com/StrataSource) Hammer (Portal 2: Community Edition, Portal: Revolution) | ✅ ³ | ✅ | — | ✅ |
+| Source 2 Hammer (CS2, Dota 2, …) — no injection: `.vmap` and FGD read, unsaved state, open a map, select by id | — | — | — ⁴ | ✅ read |
 | GoldSrc: Hammer 3.4 / 3.5 and its mods (Neon, Neo, CSM) | — | ✅ | ✅ | RMF / MAP read |
-| GoldSrc: Worldcraft 1.1–3.3; [J.A.C.K.](https://store.steampowered.com/app/496450/) | — | partly | — | RMF / MAP read |
+| GoldSrc: Worldcraft 3.3 | — | ✅ | ✅ | RMF / MAP read |
+| GoldSrc: Worldcraft 1.1–2.1; [J.A.C.K.](https://store.steampowered.com/app/496450/) | — | partly | — | RMF / MAP read |
 
-¹ Nuclear Dawn included.
-² Memory layout derived from the binaries; live check pending.
+¹ The adapter is on for 3.129 only.<br>
+² Most are checked live; for some (Orange Box, CS:GO, Slammin', the 2025 Black Mesa build and others) the memory layout is
+derived from the binaries only. The Episode One Hammer does not start outside its old SDK Launcher.<br>
+³ Portal 2: Community Edition; Portal: Revolution has no shell channel.<br>
+⁴ The selection is read with Windows UI Automation (`source2_ui`), without the adapter.
 
 Checked live so far: Hammer++ 8873 (x64 and x86), 8862, 8849 and 8846; stock Hammer of TF2 x64, HL2, Garry's Mod x86 / x64,
-CS:S x64, Nuclear Dawn, Portal 2, L4D, L4D2, Alien Swarm, Reactive Drop, Insurgency, Black Mesa and Source SDK Base 2013 MP; Strata Hammer of Portal 2: Community Edition (shell edits); Source Level Editor 3.129; Valve Hammer Editor 3.4 and 3.5; Worldcraft 3.3;
+CS:S x64, Nuclear Dawn, Portal 2, L4D, L4D2, Alien Swarm, Reactive Drop, Insurgency, Kayf-Life, Black Mesa and Source SDK Base 2013 MP; Strata Hammer of Portal 2: Community Edition (shell edits); Source Level Editor 3.129; Valve Hammer Editor 3.4 and 3.5; Worldcraft 3.3;
 CS2 and Dota 2; the rest comes from static analysis of the binaries. Per-build details, what is live-checked and what is not:
 **[editor support matrix](docs/editors.md)**. Reports for other builds are very welcome.
 
@@ -137,8 +144,12 @@ The release also has `hammer-mcp-cli.exe` - the same server for MCP clients that
 | `run_compile` | Runs one of those sequences (vbsp / vvis / vrad, copy .bsp); edit modes only |
 | `create_entity` | Point entity at x y z, with keyvalues |
 | `set_keyvalue` · `rotate_entity` · `delete_entity` | Edit the entity of a class at an origin |
-| `list_live_brushes` | Unsaved Source 1 geometry: brush IDs, owning entities, materials, and plane-point bounds |
+| `list_live_brushes` · `get_live_brush_faces` | Unsaved Source 1 geometry: brush IDs, owning entities, materials and plane-point bounds; the faces of one brush with their texture axes |
 | `move_brush` · `scale_brush` · `delete_brush` | Edit one brush by live VMF ID or the current selection |
+| `place_prop_on_surface` · `place_prop_on_prop` | Put a `prop_static` on a brush, a displacement or another prop |
+| `preview_generated_section` · `save_generated_section` · `insert_brush_section` | Brush sections written by the agent: inspect, save next to the map, insert into the open map (Hammer++; replaces the clipboard, only when explicitly allowed) |
+| `check_brush_clearance` | Is a straight passage free of brushes for a player (Hammer++, unsaved map) |
+| `focus_3d_on_selection` | Center the 3D views on the selection |
 | `save_map` · `undo` · `redo` | Hammer menu commands |
 | `open_run_map_dialog` · `open_check_for_problems` | Open those Hammer dialogs for the user |
 | `find_assets` | Find models, materials, textures, sounds, sound script names, sprites, particles by name in the game's files and VPKs (GoldSrc: files and WAD textures / decals); returns what to write in the entity |
@@ -146,7 +157,7 @@ The release also has `hammer-mcp-cli.exe` - the same server for MCP clients that
 | `pending_changes` | Approval mode: what is waiting for the user and what they decided |
 | `hammer_selection` · `hammer_camera` (0.9) | With the adapter: what is selected in Hammer right now (entities with keyvalues, brushes with faces and textures) and where the 3D view looks |
 | `hammer_ui` (0.9) | What is known about the attached Hammer's UI: menu and dialog ids, verified step-by-step recipes |
-| `check_model_clipping` (1.0) | Saved Source 1 map: props that go into brushes, displacements or each other, measured on the model's own triangles and its collision model: buried, through, sunk, how deep |
+| `check_model_clipping` (1.0) | Saved Source 1 map: props that go into brushes, displacements or each other, measured on the model's own triangles and its collision model: buried, through, sunk, hidden in the ground, how deep |
 | `check_brush_overlaps` (1.0) | Saved Source 1 map: duplicate brushes, brushes inside others, overlaps with their depth |
 | `check_cubemaps` (1.0) | `env_cubemap`: inside a wall, two at one place, lost faces, and parallax correction all three ways: `boxmin` / `boxmax` (Black Mesa), `parallax_obb` (Mapbase, Strata) and `comp_cubemap_parallax` (HammerAddons, Reactive Drop) |
 | `look_around` · `hammer_look_at` (1.0) | With the adapter: pictures of a place from several sides, the camera is put back afterwards; or move the camera there for the user |
@@ -161,8 +172,18 @@ distinct world-model faces in the PVS, not props, brush entities, or FPS. Neithe
 
 For visual inspection in OMP or another image-capable client, call `viewport_capture` (for example with
 `{"views":"all","maxSize":1024}`). It shows unsaved changes from the current camera without changing the camera,
-map, or render mode. Keep Hammer restored; if stock Hammer shows no 3D frame, bring it to the foreground and aim
-at the map. Requires Windows 10 version 1607 or newer. The tool does not capture the desktop and is not available in Advanced mode.
+map, or render mode. Hammer may stay in the background, but not minimized. Requires Windows 10 version 1607 or newer. The tool does not capture the desktop and is not available in Advanced mode.
+
+### Checking a map (1.0)
+
+`check_model_clipping`, `check_brush_overlaps` and `check_cubemaps` read the saved `.vmf` and the game's models; they need no
+adapter. A usual round: run a check, look at a hit with `look_around` (give the middle of its `min` / `max`; this one needs the
+adapter), then fix it or show it to the user with `hammer_look_at`.
+
+- Kinds of `check_model_clipping`, worst first: `buried`, `through`, `sunk` (brushes), `prop` (two props), `terrain` (goes into a
+  displacement), `under` (hidden just below one), `collision` (only the collision models meet), `box` (the model could not be read).
+- Rocks and trees usually stand in the ground on purpose, so an outdoor map has many `terrain` hits.
+- Models are taken in the first frame of their first animation; another `DefaultAnim` is not considered.
 
 ### Live brushes (Valve Hammer and Hammer++)
 
@@ -184,7 +205,7 @@ agent, **chat with the agent**, live **activity log**, **pending changes** with 
 agent's step, status, disconnect. Working in OpenCode? The app's **OpenCode** tab sends your chat lines into the
 OpenCode session, so the agent there wakes up and answers. **Disconnect** unloads it; Hammer keeps running. From 0.9, on builds
 with a known memory layout the adapter also reads the **live selection** and the **3D camera** (`hammer_selection`,
-`hammer_camera`) — see the [editor support matrix](docs/editors.md). The `native` folder of the zip must stay next to `hammer-mcp.exe`.
+`hammer_camera`), and from 1.0 it can move the camera (`look_around`, `hammer_look_at`) — see the [editor support matrix](docs/editors.md). The `native` folder of the zip must stay next to `hammer-mcp.exe`.
 
 ### Limits of the shell channel
 
@@ -227,7 +248,7 @@ cd src
 dotnet build HammerMcp.sln
 dotnet test --solution HammerMcp.sln
 ```
-.NET 10 SDK. App and server target `net10.0-windows` (they build on Linux via `EnableWindowsTargeting`, run on Windows 10/11 x64).
+.NET 10 SDK. App and server target `net10.0-windows` (they build on Linux via `EnableWindowsTargeting`, run on Windows 10/11).
 
 ```
 src/src/HammerMcp.Core      formats (VMF with outputs, RMF/MAP via Sledge, tolerant FGD parser incl. Hammer++/GMod
@@ -247,12 +268,14 @@ src/native/                 C++ injector and adapter (CMake; MSVC or clang-cl), 
 - [x] Shell channel: entities, keyvalues, rotation, deletion · menu commands · build registry · tray app · LAN + token
 - [x] Map reading: entities, outputs, I/O graph; FGD reference from Hammer's own game config; map validation; ambiguity checks before edits
 - [x] Compile pipeline: Hammer's Run Map sequences, run_compile, parsed logs, leak tracing; asset checks via gameinfo.txt + VPK
-- [x] Releases 0.1 – 0.8: single-file `win-x64` and `win-x86` builds — see [CHANGELOG.md](CHANGELOG.md)
+- [x] Releases since 0.1: single-file `win-x64` and `win-x86` builds — see [CHANGELOG.md](CHANGELOG.md)
 - [x] Adapter, layer 1 (0.7): MCP menu in Hammer, chat, live activity log, approval list
 - [x] Adapter, layer 2 (0.9): live read of the selection and the 3D camera (per-build memory layouts; Hammer++, stock Source Hammer of every branch since Orange Box, SLE, GoldSrc 3.4 / 3.5)
-- [ ] Layer 2 for Episode One; live checks of the static layouts; docked panels in Hammer
-- [ ] Viewport images, live brush edits, BSP visibility audit (from the [HammerOMP-MCP fork](https://github.com/EpicMorg/Hammer-MCP/issues/1))
-- [x] Cubemap, model clipping and brush overlap checks with a look through the camera
+- [x] Viewport images, live brush edits, BSP visibility audit (from the [HammerOMP-MCP fork](https://github.com/EpicMorg/Hammer-MCP/issues/1))
+- [x] Source 2 without injection (0.9.1): open a map, select, read the selection and messages
+- [x] Cubemap, model clipping and brush overlap checks with a look through the camera (1.0)
+- [x] New window with the VGUI theme (1.0)
+- [ ] Live checks of the layouts found statically; docked panels in Hammer
 
 ## Releases
 
