@@ -75,6 +75,9 @@ public class SoundScriptTests : IDisposable
         Write("mod/sound/ambient/drone.wav", "loose");
         var l4d = new AssetResolver(GameInfoWith("Game |gameinfo_path|."));
         Assert.Single(l4d.Vpks);
+        File.WriteAllBytes(Path.Combine(_root, "mod", "pak02_dir.vpk"), dir); // Reactive Drop ships two; the numbers have no gaps
+        File.WriteAllBytes(Path.Combine(_root, "mod", "pak04_dir.vpk"), dir);
+        Assert.Equal(2, new AssetResolver(GameInfoWith("Game |gameinfo_path|.")).Vpks.Count);
         Assert.Equal([1, 2, 3], l4d.Read("sound/ambient/drone.wav")!.Value.Data);
         Assert.EndsWith("pak01_dir.vpk", l4d.Locate("sound/ambient/drone.wav"));
 

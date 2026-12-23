@@ -32,7 +32,7 @@ internal sealed record MapSolid(VmfBrush Brush, ConvexSolid Body)
         return (solids, displacements, broken);
     }
 
-    private static bool IsStructure(VmfBrush brush)
+    internal static bool IsStructure(VmfBrush brush)
     {
         if (brush.EntityId is not null && !(brush.ClassName.StartsWith("func_", StringComparison.OrdinalIgnoreCase)
                                             && !brush.ClassName.StartsWith("func_areaportal", StringComparison.OrdinalIgnoreCase)

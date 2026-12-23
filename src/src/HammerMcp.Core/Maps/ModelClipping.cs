@@ -10,14 +10,14 @@ public static class ModelClipping
 {
     /// <summary>One overlap. Depths are in units; a null depth could not be measured.</summary>
     /// <param name="Kind">
-    /// buried (the whole model is inside one brush), through (it comes out on the other side), sunk (it goes in), prop (two props), collision (only the collision models meet, nothing shows), box
+    /// buried (the whole model is inside one brush), through (it comes out on the other side), sunk (it goes in), prop (two props), terrain (it goes into a displacement), under (wholly behind a displacement, just below its surface), collision (only the collision models meet, nothing shows), box
     /// (only the bounding boxes are known to overlap: the mesh could not be read).
     /// </param>
     public sealed record Hit(string Kind, int PropId, string Model, int? BrushId, string? BrushOwner, int? OtherPropId, string? OtherModel,
         float? Depth, float? CollisionDepth, int? InsidePercent, float[] Min, float[] Max);
 
-    public sealed record Report(int Total, int Props, IReadOnlyDictionary<string, int> Kinds, IReadOnlyList<Hit> Hits, int CheckedProps, int CheckedBrushes,
-        IReadOnlyList<int> SkippedPropIds, IReadOnlyList<int> BoxOnlyPropIds, IReadOnlyList<int> DisplacementBrushIds, IReadOnlyList<int> BrokenBrushIds, string? Incomplete);
+    public sealed record Report(int Total, int Props, IReadOnlyDictionary<string, int> Kinds, IReadOnlyList<Hit> Hits, int CheckedProps, int CheckedBrushes, int CheckedDisplacements,
+        IReadOnlyList<int> SkippedPropIds, IReadOnlyList<int> BoxOnlyPropIds, IReadOnlyList<int> BrokenBrushIds, string? Incomplete);
 
     /// <summary>A model as the game loads it: triangles, area and collision pieces in model space.</summary>
     private sealed record Shape(Vector3 Min, Vector3 Max, Vector3[]? Mesh, IReadOnlyList<Vector3[]>? Collision);
@@ -29,7 +29,13 @@ public static class ModelClipping
         VmfBrushSnapshot map;
         using (var reader = new StreamReader(path))
             map = VmfBrushSnapshot.Parse(reader);
-        var (solids, displacements, broken) = MapSolid.Read(map);
+        var (solids, _, broken) = MapSolid.Read(map);
+        var sheets = new List<DisplacementSheet>();
+        foreach (var brush in map.Brushes.Where(b => !b.Hidden && MapSolid.IsStructure(b) && b.Faces.Any(f => f.HasDisplacement)))
+            if (DisplacementSheet.FromBrush(brush) is { } faces)
+                sheets.AddRange(faces);
+            else
+                broken.Add(brush.Id);
         var clock = Stopwatch.StartNew();
         var most = timeLimit ?? TimeSpan.FromSeconds(45);
         var shapes = new Dictionary<string, Shape?>(StringComparer.OrdinalIgnoreCase);
@@ -54,15 +60,17 @@ public static class ModelClipping
             foreach (var solid in solids)
                 if (solid.Body.BoxOverlaps(prop.Min, prop.Max) && AgainstBrush(prop, solid, minDepth) is { } hit)
                     hits.Add(hit);
+            if (AgainstTerrain(prop, sheets, minDepth) is { } ground)
+                hits.Add(ground);
             foreach (var other in props)
                 if (Overlaps(prop, other) && AgainstProp(prop, other, minDepth) is { } hit)
                     hits.Add(hit);
             props.Add(prop);
         }
-        var order = new[] { "buried", "through", "sunk", "prop", "collision", "box" };
+        var order = new[] { "buried", "through", "sunk", "prop", "terrain", "under", "collision", "box" };
         var sorted = hits.OrderBy(h => Array.IndexOf(order, h.Kind)).ThenByDescending(h => MathF.Max(h.Depth ?? 0, h.CollisionDepth ?? 0)).ToList();
-        return new(hits.Count, hits.SelectMany(h => new[] { h.PropId, h.OtherPropId ?? h.PropId }).Distinct().Count(), hits.GroupBy(h => h.Kind).ToDictionary(g => g.Key, g => g.Count()), sorted.Take(limit).ToList(), props.Count, solids.Count,
-            skipped, props.Where(p => p.Mesh is null).Select(p => p.Id).ToList(), displacements, broken, incomplete);
+        return new(hits.Count, hits.SelectMany(h => new[] { h.PropId, h.OtherPropId ?? h.PropId }).Distinct().Count(), hits.GroupBy(h => h.Kind).ToDictionary(g => g.Key, g => g.Count()), sorted.Take(limit).ToList(), props.Count, solids.Count, sheets.Count,
+            skipped, props.Where(p => p.Mesh is null).Select(p => p.Id).ToList(), broken, incomplete);
     }
 
     private static Hit? AgainstBrush(Prop prop, MapSolid solid, float minDepth)
@@ -77,6 +85,49 @@ public static class ModelClipping
         var kind = (seen?.Depth ?? 0) < minDepth ? "collision" : inside >= 99 ? "buried" : seen is { Through: true } ? "through" : "sunk";
         return new(kind, prop.Id, prop.Model, solid.Brush.Id, solid.Owner, null, null, Round(seen?.Depth ?? 0), Round(solidHit), inside,
             XYZ(seen?.Min ?? prop.Min), XYZ(seen?.Max ?? prop.Max));
+    }
+
+    /// <summary>
+    /// One hit per prop for all displacements it meets. A displacement is only a surface and what is below it may be a room, so a
+    /// prop wholly behind it is told only when it hides right below the surface.
+    /// </summary>
+    internal static Hit? AgainstTerrain(Prop prop, IReadOnlyList<DisplacementSheet> sheets, float minDepth)
+    {
+        const float cover = 16;
+        if (prop.Mesh is not { } mesh)
+            return null;
+        // not every surface above it: that may be the next floor
+        var near = sheets.Where(s => Box(s.Min, s.Max)).ToList();
+        var crosses = near.Any(s => TriangleCrossing.Find(mesh, s.Mesh) is not null);
+        if (!crosses)
+            near = sheets.Where(s => Box(s.Min - new Vector3(cover), s.Max + new Vector3(cover))).ToList();
+        if (near.Count == 0)
+            return null;
+        Vector3 min = new(float.PositiveInfinity), max = new(float.NegativeInfinity);
+        float below = 0, deepest = 0, shallowest = float.PositiveInfinity;
+        DisplacementSheet? owner = null;
+        for (var i = 0; i + 2 < mesh.Length; i += 3)
+        {
+            for (var k = 0; k < 3; k++)
+                foreach (var s in near)
+                    if (s.DepthOf(mesh[i + k]) is { } d)
+                    {
+                        (min, max) = (Vector3.Min(min, mesh[i + k]), Vector3.Max(max, mesh[i + k]));
+                        shallowest = MathF.Min(shallowest, d);
+                        if (d > deepest)
+                            (deepest, owner) = (d, s);
+                    }
+            var centre = (mesh[i] + mesh[i + 1] + mesh[i + 2]) / 3;
+            if (near.Any(s => s.DepthOf(centre) is not null))
+                below += Vector3.Cross(mesh[i + 1] - mesh[i], mesh[i + 2] - mesh[i]).Length() / 2;
+        }
+        var percent = prop.Area > 0 ? (int)MathF.Round(MathF.Min(1, below / prop.Area) * 100) : 0;
+        if (owner is null || deepest < minDepth || !crosses && (percent < 99 || shallowest > cover))
+            return null;
+        float? collision = prop.CollisionMesh is { } c ? c.Max(p => near.Max(s => s.DepthOf(p) ?? 0)) : null;
+        return new(crosses ? "terrain" : "under", prop.Id, prop.Model, owner.Brush.Id, "displacement", null, null, Round(deepest), Round(collision), percent, XYZ(min), XYZ(max));
+
+        bool Box(Vector3 lo, Vector3 hi) => lo.X <= prop.Max.X && hi.X >= prop.Min.X && lo.Y <= prop.Max.Y && hi.Y >= prop.Min.Y && lo.Z <= prop.Max.Z && hi.Z >= prop.Min.Z;
     }
 
     internal static Hit? AgainstProp(Prop a, Prop b, float minDepth)
@@ -183,7 +234,7 @@ public static class ModelClipping
             }
         if (mesh is null && box is null)
             return null;
-        var collision = assets.Read(stem + ".phy")?.Data is { } phy ? PhyModel.Read(phy, mdl) : null;
+        var collision = assets.Read(stem + ".phy")?.Data is { } phy ? PhyModel.Read(phy) : null;
         return new(box?.Min ?? default, box?.Max ?? default, mesh, collision);
     }
 

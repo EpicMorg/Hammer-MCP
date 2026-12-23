@@ -85,7 +85,7 @@ public sealed class MapTools(HammerTarget target, GameData gameData)
     }
 
     [McpServerTool(Name = "check_model_clipping", ReadOnly = true)]
-    [Description("Props of the saved Source 1 map that go into brushes or into each other, measured on the model's own triangles and on its collision model (.phy). Kinds, worst first: buried (the whole model is inside one brush; sunk into several at once it gives a hit for each), through (it comes out on the other side of the brush), sunk (goes in), prop (two props), collision (only the collision models meet, nothing shows), box (model geometry unreadable: only the boxes overlap). depth = how deep the visible model goes, collisionDepth = the same for its collision model (less certain for models that are not static props); units. A lamp set 2 units into a wall is normal: judge by kind, depth and place, and look before calling it a mistake. Triggers, clips and other invisible volumes are ignored; displacements are not checked (listed).")]
+    [Description("Props of the saved Source 1 map that go into brushes or into each other, measured on the model's own triangles (in the first frame of its first sequence, as Hammer draws it) and on its collision model (.phy). Kinds, worst first: buried (the whole model is inside one brush; sunk into several brushes at once it gives a hit for each), through (it comes out on the other side of the brush), sunk (goes in), prop (two props), terrain (it goes into a displacement: normal for rocks and trees, one hit per prop with the deepest place), under (wholly behind a displacement, less than 16 units below its surface: lost in the ground, or it hangs in a room below), collision (only the collision models meet, nothing shows), box (model geometry unreadable: only the boxes overlap). depth = how deep the visible model goes, collisionDepth = the same for its collision model; units. A lamp set 2 units into a wall is normal: judge by kind, depth and place, and look before calling it a mistake. Triggers, clips and other invisible volumes are ignored.")]
     public object CheckModelClipping(string? configName = null,
         [Description("Ignore anything shallower, in units")] float minDepth = 1, int limit = 50)
     {
@@ -126,7 +126,7 @@ public sealed class MapTools(HammerTarget target, GameData gameData)
     private static float Depth(float v) => float.IsFinite(v) ? Math.Clamp(v, 0.1f, 1024) : 1;
 
     [McpServerTool(Name = "check_cubemaps", ReadOnly = true)]
-    [Description("env_cubemap entities of the map: placement (inside a wall, two at one place, assigned to faces that no longer exist) and parallax correction in the way the game does it - Black Mesa: parallax with boxmin / boxmax on the cubemap; Mapbase, Strata and other custom VBSPs: a parallax_obb brush named in parallaxobb (missing, ambiguous, not a box, cubemap outside it, volumes nobody uses). correction = on, off or broken. Off is not an error: outdoors it is right, in a box-shaped room with reflective floors the reflections will drift.")]
+    [Description("env_cubemap entities of the map: placement (inside a wall, two at one place, assigned to faces that no longer exist) and parallax correction in the way the game does it - Black Mesa: parallax with boxmin / boxmax on the cubemap; Mapbase, Strata and other custom VBSPs: a parallax_obb brush named in parallaxobb (missing, ambiguous, not a box, cubemap outside it, volumes nobody uses); HammerAddons post-compiler (Reactive Drop): comp_cubemap_parallax, the nearest one whose radius reaches the cubemap (none in reach, cubemap outside its box). correction = on, off or broken. Off is not an error: outdoors it is right, in a box-shaped room with reflective floors the reflections will drift.")]
     public object CheckCubemaps(bool fromAutosave = false, string? configName = null)
     {
         var (path, source) = target.MapSource(fromAutosave);
@@ -145,9 +145,11 @@ public sealed class MapTools(HammerTarget target, GameData gameData)
                 note = $"brush geometry not checked: {e.Message}";
             }
         CubemapCheck.Scheme? scheme = null;
-        if (LoadFgd(configName).Fgd?.Resolve("env_cubemap") is { } cls)
+        var fgd = LoadFgd(configName).Fgd;
+        if (fgd?.Resolve("env_cubemap") is { } cls)
             scheme = cls.Properties.Any(p => p.Name.Equals("parallaxobb", StringComparison.OrdinalIgnoreCase)) ? CubemapCheck.Scheme.Brush
                 : cls.Properties.Any(p => p.Name.Equals("boxmin", StringComparison.OrdinalIgnoreCase)) ? CubemapCheck.Scheme.Box
+                : fgd.Resolve("comp_cubemap_parallax") is not null ? CubemapCheck.Scheme.Room
                 : null; // a stock FGD: the map may still carry the keys of a custom compiler
         return new { source, note, result = CubemapCheck.Check(MapEntities.Read(path), brushes, scheme) };
     }
