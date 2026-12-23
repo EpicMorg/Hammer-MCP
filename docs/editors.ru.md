@@ -3,7 +3,7 @@
 [English version](editors.md) · [Shell-канал](https://github.com/EpicMorg/HammerShell/blob/master/docs/shell-channel.ru.md)
 
 Hammer-MCP узнаёт редактор по хешу его exe/DLL и ищет его в [реестре сборок](../src/registry/hammers.json)
-(190 сборок). Что он умеет дальше, зависит от редактора:
+(199 сборок). Что он умеет дальше, зависит от редактора:
 
 - **Правки через канал**: создание, изменение и удаление сущностей через [shell-канал](https://github.com/EpicMorg/HammerShell/blob/master/docs/shell-channel.ru.md) Hammer.
 - **Команды меню**: Save, Undo, Redo, Run Map, Check for Problems как сообщения `WM_COMMAND` главному окну.
@@ -21,12 +21,13 @@ Hammer-MCP узнаёт редактор по хешу его exe/DLL и ище�
 | Hammer++ 8867–8873, x86 и x64 | 41 | ● | ● | ● | ● | ● |
 | Hammer++ 8846–8866, x86 и x64 | 78 | — | ● | ● | ● ¹ | ● |
 | Source Level Editor 2.104–3.129 (все релизы с GitHub) | 8 | ● | ● | ● | ● | ● ² |
-| Стоковый Hammer, ветка 2013 и новее: SDK 2013 SP / MP, HL2, TF2, CS:S, HL1 Source, GMod, ZPS, Portal Prelude RTX, выделенный сервер; x86 и x64 | 16 | ● | ● | ● | ● | ● |
-| Стоковый Hammer, старые ветки: Episode One, Orange Box, Source 2007 / 2009, L4D, L4D2, Alien Swarm, Portal 2, CS:GO, Insurgency, Nuclear Dawn, PVKII и другие | 17 | ○ ³ | ○ ³ | ○ ³ | ○ ³ | ○ ³ |
+| Стоковый Hammer, ветка 2013 и новее: SDK 2013 SP / MP, HL2, TF2, CS:S, HL1 Source, GMod, ZPS, Portal Prelude RTX, выделенный сервер; x86 и x64, с декабрьскими обновлениями 2026 года | 22 | ● | ● | ● | ● | ● |
+| Стоковый Hammer, старые ветки: Episode One, Orange Box, Source 2007 / 2009, L4D, L4D2, Alien Swarm, Portal 2, CS:GO, Insurgency, Nuclear Dawn, PVKII, Kayf-Life и другие | 18 | ○ ³ | ○ ³ | ○ ³ | ○ ³ | ○ ³ |
 | Репак SDK от Psycho-A (старые SDK-Hammer) | 8 | ○ | ○ | ○ | ○ | ○ |
-| Slammin' Hammer 5.2, Hammer из Black Mesa (2025 и ноябрь 2026) | 3 | ○ | ○ | ○ | ○ | ○ |
+| Slammin' Hammer 5.2, Hammer из Black Mesa (2025) | 2 | ○ | ○ | ○ | ○ | ○ |
+| Hammer из Black Mesa (ноябрь 2026) | 1 | ● | ● | ● | ● | ● |
 | Strata Hammer (Portal: Revolution), x64 | 1 | — | ○ | — | — | — |
-| Strata Hammer (Portal 2: Community Edition), x64 | 1 | ○ | ○ | — | — | — |
+| Strata Hammer (Portal 2: Community Edition), x64 | 1 | ● | ● | — | — | — |
 | Hammer для Source 2 (CS2, Dota 2) | 3 | — | — | — | — | — ⁴ |
 | GoldSrc: Valve Hammer Editor 3.4 / 3.5 и его моды (CSM, Neo, Neon) | 7 | — | ● | ● | ● | ● |
 | GoldSrc: Worldcraft 1.1–3.3 | 7 | — | ○ ⁵ | ● ⁵ | ● ⁵ | ● ⁵ |
@@ -57,7 +58,10 @@ SDK Launcher (переполнение стека в его файловой с�
 выделение с сущностями и брашем, камера и шаг колесом мыши):
 
 - Hammer++: 8873 TF2 x64, 8862, 8849 и 8846 x86 (без shell-канала).
-- Стоковый Hammer: TF2 x64, HL2 (2024) x86, Garry's Mod x86 и x64, Counter-Strike: Source x64, Nuclear Dawn.
+- Стоковый Hammer: TF2 x64, HL2 (2024) x86, Garry's Mod x86 и x64, Counter-Strike: Source x64, Nuclear Dawn; декабрьские
+  обновления 2026 года для TF2, Source SDK Base 2013 MP и Garry's Mod, каждое x86 и x64.
+- Black Mesa (ноябрь 2026). Portal 2: Community Edition: только правки через shell-канал.
+- Перемещение камеры (`look_around`, `hammer_look_at`): Hammer++ 8846, HL2, Black Mesa и декабрьские сборки 2026 года выше.
 - Source Level Editor 3.129; Valve Hammer Editor 3.4 и 3.5; Worldcraft 3.3; CS2 (чтение карты, в том числе несохранённой).
 
 Строки «○» переходят в «●» по мере проверок; подробности по каждой сборке — в реестре.
@@ -68,8 +72,8 @@ SDK Launcher (переполнение стека в его файловой с�
 - У **стокового Hammer** и всех его форков (Hammer++, Slammin', Black Mesa, Strata, …) одинаковые id ключевых пунктов
   меню, поэтому команды меню одинаково работают на 152 сборках Source 1.
 - У **Strata Hammer** интерфейс на Qt, адаптер в него никогда не загружается. В сборке Portal: Revolution нет
-  shell-канала, в сборке Portal 2: Community Edition он есть, стоковый (найдено статическим анализом, вживую не
-  проверено). Hammer-MCP читает карты, конфиги и последовательности Run Map.
+  shell-канала, в сборке Portal 2: Community Edition он есть, стоковый (проверено вживую: создание, правка и
+  удаление сущностей). Hammer-MCP читает карты, конфиги и последовательности Run Map.
 - В **редакторах GoldSrc** shell-канала нет вообще, он появился вместе с Hammer 4.x для Source. Hammer-MCP читает карты
   `.rmf` / `.map`, списки WAD и логи компиляции ZHLT / VHLT.
 - **J.A.C.K.** и Jackhammer — отдельные редакторы (не код Valve); Hammer-MCP читает их конфиги игр, карты и настройки

@@ -17,9 +17,12 @@ All notable changes to Hammer-MCP. Versions follow [SemVer](https://semver.org/)
 - `check_brush_overlaps`: duplicate brushes, brushes inside others and overlaps, with the depth.
 - `look_around`: pictures of one place from several sides; sides hidden by brushes are avoided and the camera is put back. `hammer_look_at` moves the camera for the user. Both need the adapter and a build whose layout has `doc.setCamera`.
 - `check_cubemaps` knows both kinds of parallax correction (`boxmin` / `boxmax` of Black Mesa, `parallax_obb` of Mapbase and Strata) and checks placement: inside a wall, two at one place, lost faces, outside the box, unused volumes.
+- Editors: Black Mesa (November 2026) and the December 2026 updates of TF2, Source SDK Base 2013 MP (also CS:S, HL2:DM) and Garry's Mod, x86 and x64; Portal 2: Community Edition (Strata) with shell edits. Kayf-Life is known, its adapter stays off until checked live.
 - View > Theme: five VGUI colour schemes (GoldSrc, Steam, Bloodlines, CsmTheme, CsmBlack), saved right away.
 
 ### Fixed
+- Hammer++ could crash when the adapter was asked for something while a map was loading. Such requests are now refused, and one that arrives too late is dropped.
+- The window: an unexpected error in a button no longer ends the program, Exit works even when disconnecting fails, Esc in the Logs tab clears the selection so the log follows again.
 - `check_model_clipping` compared bounding boxes only and took triggers for walls. It now measures the model's triangles and its `.phy` collision against the brushes and names brush ids, kind and depth.
 - `viewport_capture` could not show the 3D view while Hammer was in the background; it now can, without taking the focus.
 - Messages to Source 2 tools were sometimes lost: the text had no terminating zero.

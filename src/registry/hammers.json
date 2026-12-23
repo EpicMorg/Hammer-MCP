@@ -2165,6 +2165,7 @@
     },
     {
       "id": "valve-tf2-2026-12-15-x86",
+      "injectAdapter": "menu",
       "family": "valve", "branch": "tf2", "arch": "x86",
       "match": { "dll": "hammer_dll.dll", "sha256": "585c156a2371b6c031f6945b58e1adc769f71b1e7aa4d52b58504928942511d8", "linked": "2026-12-15" },
       "shell": { "present": true },
@@ -2179,7 +2180,7 @@
         "doc.views": "0x2c", "view3d.vtable": "0x3cdda0", "view3d.camera": "0x98", "doc.setCamera": "0xa8230", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt",
-      "notes": "Team Fortress 2, update of 2026-12-18. Layout found statically; adapter off until a live check."
+      "notes": "Team Fortress 2, update of 2026-12-18. Checked live 2026-12-23: adapter, selection, camera."
     },
     {
       "id": "valve-tf2-2026-x64",
@@ -2201,6 +2202,7 @@
     },
     {
       "id": "valve-tf2-2026-12-15-x64",
+      "injectAdapter": "menu",
       "family": "valve", "branch": "tf2", "arch": "x64",
       "match": { "dll": "hammer_dll.dll", "sha256": "549e83693e0c38b953ac12bafa5d70f443de7a1e87e6efc7e1f2d31a47696d66", "linked": "2026-12-15" },
       "shell": { "present": true },
@@ -2215,7 +2217,7 @@
         "doc.views": "0x58", "view3d.vtable": "0x448e30", "view3d.camera": "0x110", "doc.setCamera": "0x86e30", "camera.position": "0x48", "camera.matrix": "0x8", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/GameConfig.txt",
-      "notes": "Team Fortress 2, update of 2026-12-18. Layout found statically; adapter off until a live check."
+      "notes": "Team Fortress 2, update of 2026-12-18. Checked live 2026-12-23: adapter, selection, camera."
     },
     {
       "id": "slammin-5.2",
@@ -2290,7 +2292,7 @@
         "doc.views": "0x2c", "view3d.vtable": "0x55b410", "view3d.camera": "0x8c", "doc.setCamera": "0xb7070", "camera.position": "0x40", "camera.matrix": "0x0", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt",
-      "notes": "Black Mesa, update of November 2026. Layout found statically; adapter off until a live check."
+      "notes": "Black Mesa, update of November 2026. Checked live 2026-12-23: adapter, selection, camera."
     },
     {
       "id": "valve-counter-strike-global-offensive-745-2023-02-02-x86",
@@ -2490,6 +2492,7 @@
     },
     {
       "id": "valve-sdk2013mp-2026-12-15-x86",
+      "injectAdapter": "menu",
       "family": "valve", "branch": "sdk2013mp", "arch": "x86",
       "match": { "dll": "hammer_dll.dll", "sha256": "df7884c4c8df85d1c16acef88cb806beb6700cce073618bb8c837da170c11a1a", "linked": "2026-12-15" },
       "shell": { "present": true },
@@ -2504,7 +2507,7 @@
         "doc.views": "0x2c", "view3d.vtable": "0x3cdda0", "view3d.camera": "0x98", "doc.setCamera": "0xa8230", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt",
-      "notes": "Source SDK Base 2013 MP and dedicated server, CS:S, HL2:DM, HL1 Source DM; update of 2026-12-18. Layout found statically; adapter off until a live check."
+      "notes": "Source SDK Base 2013 MP and dedicated server, CS:S, HL2:DM, HL1 Source DM; update of 2026-12-18. Checked live 2026-12-23: adapter, selection, camera."
     },
     {
       "id": "valve-css-2026-09-07-x64",
@@ -2527,6 +2530,7 @@
     },
     {
       "id": "valve-sdk2013mp-2026-12-15-x64",
+      "injectAdapter": "menu",
       "family": "valve", "branch": "sdk2013mp", "arch": "x64",
       "match": { "dll": "hammer_dll.dll", "sha256": "2b63d59175ae8470820b6c975e95261c12cb39c260e2db639d3cd73dada432e8", "linked": "2026-12-15" },
       "shell": { "present": true },
@@ -2541,7 +2545,7 @@
         "doc.views": "0x58", "view3d.vtable": "0x448e30", "view3d.camera": "0x110", "doc.setCamera": "0x86e30", "camera.position": "0x48", "camera.matrix": "0x8", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/GameConfig.txt",
-      "notes": "Source SDK Base 2013 MP and dedicated server, CS:S, HL2:DM, HL1 Source DM; update of 2026-12-18. Layout found statically; adapter off until a live check."
+      "notes": "Source SDK Base 2013 MP and dedicated server, CS:S, HL2:DM, HL1 Source DM; update of 2026-12-18. Checked live 2026-12-23: adapter, selection, camera."
     },
     {
       "id": "source2-dota2-2017-10-31-x64",
@@ -2588,6 +2592,7 @@
     },
     {
       "id": "valve-gmod-2026-12-03-x86",
+      "injectAdapter": "menu",
       "family": "valve", "branch": "gmod", "arch": "x86",
       "match": { "dll": "hammer_dll.dll", "sha256": "a90450f8ef040d09cdbc9fc6b15001a0c7a5a027e57599cf447d0a455f4ddd70", "linked": "2026-12-03" },
       "shell": { "present": true },
@@ -2602,7 +2607,7 @@
         "doc.views": "0x2c", "view3d.vtable": "0x553184", "view3d.camera": "0x98", "doc.setCamera": "0xb1a80", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt",
-      "notes": "Garry's Mod, update of 2026-12-05. Layout found statically; adapter off until a live check."
+      "notes": "Garry's Mod, update of 2026-12-05. Checked live 2026-12-23: adapter, selection, camera."
     },
     {
       "id": "valve-gmod-2026-09-17-x64",
@@ -2625,6 +2630,7 @@
     },
     {
       "id": "valve-gmod-2026-12-03-x64",
+      "injectAdapter": "menu",
       "family": "valve", "branch": "gmod", "arch": "x64",
       "match": { "dll": "hammer_dll.dll", "sha256": "c9dfc6c77d960d71a3459ba651859881a9a53d2ccc16ec0785730854f514f212", "linked": "2026-12-03" },
       "shell": { "present": true },
@@ -2639,7 +2645,7 @@
         "doc.views": "0x58", "view3d.vtable": "0x634250", "view3d.camera": "0x110", "doc.setCamera": "0x98850", "camera.position": "0x48", "camera.matrix": "0x8", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/win64/GameConfig.txt",
-      "notes": "Garry's Mod, update of 2026-12-05. Layout found statically; adapter off until a live check."
+      "notes": "Garry's Mod, update of 2026-12-05. Checked live 2026-12-23: adapter, selection, camera."
     },
     {
       "id": "valve-hl1sourcedm-2026-05-20-x86",
