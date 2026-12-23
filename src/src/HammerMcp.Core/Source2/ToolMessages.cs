@@ -9,7 +9,8 @@ namespace HammerMcp.Core.Source2;
 /// Source 2 tools message channel (VToolMessage): a named shared memory block and mutex that the game itself creates in
 /// -tools mode and polls every tools frame. Nothing is injected. Little endian; H = mapping + 4:
 /// mapping+0 u32 mapping size; H+0 i32 version (1); H+4 i32 newest client version; H+8 u64 capacity; H+16 u64 used bytes
-/// from H (starts at 0x20); H+24 u64 message count; then per message u64 index, u64 size and one KV3 text document.
+/// from H (starts at 0x20); H+24 u64 message count; then per message u64 index, u64 size and one KV3 text document,
+/// zero-terminated (the game copies "size" bytes and then looks for the end of the text itself).
 /// The game takes all messages and resets the header. There is no reply: read the console (VConsole) for the outcome.
 /// </summary>
 public static class ToolMessages
@@ -37,7 +38,7 @@ public static class ToolMessages
     /// <summary>Appends one document to the mapped block. The mutex must be held.</summary>
     public static void Append(Span<byte> mapping, string document)
     {
-        var doc = Encoding.UTF8.GetBytes(document);
+        var doc = Encoding.UTF8.GetBytes(document + "\0");
         var h = mapping[4..];
         var version = BinaryPrimitives.ReadInt32LittleEndian(h);
         if (version != Version)
