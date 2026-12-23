@@ -8,19 +8,19 @@ internal sealed class DisplacementSheet
     private const int Cells = 16;
 
     public VmfBrush Brush { get; }
-    /// <summary>The brush the face belongs to: how far down "underground" goes.</summary>
-    public ConvexSolid Body { get; }
     public Vector3[] Mesh { get; }
     public Vector3 Min { get; }
     public Vector3 Max { get; }
+
+    public Vector3 Normal => _normal;
 
     private readonly Vector3 _normal, _u, _v;
     private readonly Vector2 _lo, _step;
     private readonly List<int>?[] _grid = new List<int>?[Cells * Cells];
 
-    private DisplacementSheet(VmfBrush brush, ConvexSolid body, Vector3 normal, Vector3[] mesh)
+    private DisplacementSheet(VmfBrush brush, Vector3 normal, Vector3[] mesh)
     {
-        (Brush, Body, Mesh, _normal) = (brush, body, mesh, normal);
+        (Brush, Mesh, _normal) = (brush, mesh, normal);
         Min = mesh.Aggregate(Vector3.Min);
         Max = mesh.Aggregate(Vector3.Max);
         _u = Vector3.Normalize(Vector3.Cross(MathF.Abs(normal.Z) < 0.9f ? Vector3.UnitZ : Vector3.UnitX, normal));
@@ -47,14 +47,14 @@ internal sealed class DisplacementSheet
         for (var i = 0; i < brush.Faces.Length; i++)
             if (brush.Faces[i].HasDisplacement)
             {
-                if (Build(body.Faces[i], body.Sides[i].Normal, brush.Faces[i].Displacement ?? "") is not { } mesh)
+                if (Build(body.Faces[i], brush.Faces[i].Displacement ?? "") is not { } mesh)
                     return null;
-                sheets.Add(new(brush, body, body.Sides[i].Normal, mesh));
+                sheets.Add(new(brush, body.Sides[i].Normal, mesh));
             }
         return sheets;
     }
 
-    private static Vector3[]? Build(Vector3[] face, Vector3 normal, string data)
+    private static Vector3[]? Build(Vector3[] face, string data)
     {
         // clipping may leave a corner twice
         var corners = face.Where((p, i) => Vector3.Distance(p, face[(i + 1) % face.Length]) > 0.05f).ToArray();
@@ -80,7 +80,7 @@ internal sealed class DisplacementSheet
             for (var j = 0; j < side; j++)
             {
                 float row = (float)i / cells, column = (float)j / cells;
-                points[i * side + j] = Vector3.Lerp(Vector3.Lerp(a, b, row), Vector3.Lerp(d, c, row), column) + normal * field.Elevation + field.Moves[i * side + j];
+                points[i * side + j] = Vector3.Lerp(Vector3.Lerp(a, b, row), Vector3.Lerp(d, c, row), column) + field.Moves[i * side + j];
             }
         var mesh = new List<Vector3>(cells * cells * 6);
         for (var r = 0; r < cells; r++)
@@ -113,6 +113,31 @@ internal sealed class DisplacementSheet
                 depth = MathF.Max(depth ?? 0, above * MathF.Abs(Vector3.Dot(tilt, _normal)));
         }
         return depth;
+    }
+
+    /// <summary>Points of another mesh straight behind the surface's own grid points: finds ground that comes up through a large triangle.</summary>
+    public IEnumerable<Vector3> Behind(Vector3[] other)
+    {
+        var points = Mesh.Distinct().Select(p => (Point: p, Flat: Flat(p))).ToArray();
+        for (var i = 0; i + 2 < other.Length; i += 3)
+        {
+            Vector2 a = Flat(other[i]), b = Flat(other[i + 1]), c = Flat(other[i + 2]);
+            Vector2 lo = Vector2.Min(a, Vector2.Min(b, c)), hi = Vector2.Max(a, Vector2.Max(b, c));
+            var area = Cross(b - a, c - a);
+            if (!(MathF.Abs(area) > 1e-6f))
+                continue;
+            foreach (var (point, p) in points)
+            {
+                if (p.X < lo.X || p.Y < lo.Y || p.X > hi.X || p.Y > hi.Y)
+                    continue;
+                float v = Cross(p - a, c - a) / area, w = Cross(b - a, p - a) / area;
+                if (v < 0 || w < 0 || v + w > 1)
+                    continue;
+                var hit = other[i] + v * (other[i + 1] - other[i]) + w * (other[i + 2] - other[i]);
+                if (Vector3.Dot(point - hit, _normal) > 0)
+                    yield return hit;
+            }
+        }
     }
 
     private Vector2 Flat(Vector3 p) => new(Vector3.Dot(p, _u), Vector3.Dot(p, _v));

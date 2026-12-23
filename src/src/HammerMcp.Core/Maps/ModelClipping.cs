@@ -98,33 +98,50 @@ public static class ModelClipping
             return null;
         // not every surface above it: that may be the next floor
         var near = sheets.Where(s => Box(s.Min, s.Max)).ToList();
-        var crosses = near.Any(s => TriangleCrossing.Find(mesh, s.Mesh) is not null);
+        var crossed = near.Select(s => (Sheet: s, Region: TriangleCrossing.Find(mesh, s.Mesh))).Where(x => x.Region is not null).ToList();
+        var crosses = crossed.Count > 0;
+        // depth counts from the surfaces it crosses: a steep one next to it says nothing
+        var from = crossed.Select(x => x.Sheet).ToList();
         if (!crosses)
-            near = sheets.Where(s => Box(s.Min - new Vector3(cover), s.Max + new Vector3(cover))).ToList();
+            from = near = sheets.Where(s => Box(s.Min - new Vector3(cover), s.Max + new Vector3(cover))).ToList();
         if (near.Count == 0)
             return null;
         Vector3 min = new(float.PositiveInfinity), max = new(float.NegativeInfinity);
         float below = 0, deepest = 0, shallowest = float.PositiveInfinity;
         DisplacementSheet? owner = null;
+        void Measure(Vector3 p, DisplacementSheet s)
+        {
+            if (s.DepthOf(p) is not { } d)
+                return;
+            (min, max) = (Vector3.Min(min, p), Vector3.Max(max, p));
+            shallowest = MathF.Min(shallowest, d);
+            if (d > deepest)
+                (deepest, owner) = (d, s);
+        }
+        foreach (var (s, _) in crossed)
+            foreach (var p in s.Behind(mesh))
+                Measure(p, s);
         for (var i = 0; i + 2 < mesh.Length; i += 3)
         {
             for (var k = 0; k < 3; k++)
-                foreach (var s in near)
-                    if (s.DepthOf(mesh[i + k]) is { } d)
-                    {
-                        (min, max) = (Vector3.Min(min, mesh[i + k]), Vector3.Max(max, mesh[i + k]));
-                        shallowest = MathF.Min(shallowest, d);
-                        if (d > deepest)
-                            (deepest, owner) = (d, s);
-                    }
+                foreach (var s in from)
+                    Measure(mesh[i + k], s);
             var centre = (mesh[i] + mesh[i + 1] + mesh[i + 2]) / 3;
             if (near.Any(s => s.DepthOf(centre) is not null))
                 below += Vector3.Cross(mesh[i + 1] - mesh[i], mesh[i + 2] - mesh[i]).Length() / 2;
         }
         var percent = prop.Area > 0 ? (int)MathF.Round(MathF.Min(1, below / prop.Area) * 100) : 0;
+        if (owner is null && crosses)
+        {
+            // it does cross, but no point of either is behind the other; a region flat along the surface means it stands on it
+            var (sheet, region) = crossed.MaxBy(x => Vector3.Distance(x.Region!.Value.Min, x.Region.Value.Max));
+            var (lo, hi) = region!.Value;
+            return Vector3.Dot(hi - lo, Vector3.Abs(sheet.Normal)) < minDepth ? null
+                : new("terrain", prop.Id, prop.Model, sheet.Brush.Id, "displacement", null, null, null, null, percent, XYZ(lo), XYZ(hi));
+        }
         if (owner is null || deepest < minDepth || !crosses && (percent < 99 || shallowest > cover))
             return null;
-        float? collision = prop.CollisionMesh is { } c ? c.Max(p => near.Max(s => s.DepthOf(p) ?? 0)) : null;
+        float? collision = prop.CollisionMesh is { } c ? c.Max(p => from.Max(s => s.DepthOf(p) ?? 0)) : null;
         return new(crosses ? "terrain" : "under", prop.Id, prop.Model, owner.Brush.Id, "displacement", null, null, Round(deepest), Round(collision), percent, XYZ(min), XYZ(max));
 
         bool Box(Vector3 lo, Vector3 hi) => lo.X <= prop.Max.X && hi.X >= prop.Min.X && lo.Y <= prop.Max.Y && hi.Y >= prop.Min.Y && lo.Z <= prop.Max.Z && hi.Z >= prop.Min.Z;

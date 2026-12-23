@@ -44,7 +44,7 @@ internal static class StudioPose
             }
             return skin;
         }
-        catch (ArgumentOutOfRangeException)
+        catch (Exception e) when (e is ArgumentOutOfRangeException or IndexOutOfRangeException)
         {
             throw new InvalidDataException("Malformed bone table.");
         }
