@@ -24,7 +24,7 @@ Hammer-MCP узнаёт редактор по хешу его exe/DLL и ище�
 | Стоковый Hammer, ветка 2013 и новее: SDK 2013 SP / MP, HL2, TF2, CS:S, HL1 Source, GMod, ZPS, Portal Prelude RTX, выделенный сервер; x86 и x64 | 16 | ● | ● | ● | ● | ● |
 | Стоковый Hammer, старые ветки: Episode One, Orange Box, Source 2007 / 2009, L4D, L4D2, Alien Swarm, Portal 2, CS:GO, Insurgency, Nuclear Dawn, PVKII и другие | 17 | ○ ³ | ○ ³ | ○ ³ | ○ ³ | ○ ³ |
 | Репак SDK от Psycho-A (старые SDK-Hammer) | 8 | ○ | ○ | ○ | ○ | ○ |
-| Slammin' Hammer 5.2, Hammer из Black Mesa | 2 | ○ | ○ | ○ | ○ | ○ |
+| Slammin' Hammer 5.2, Hammer из Black Mesa (2025 и ноябрь 2026) | 3 | ○ | ○ | ○ | ○ | ○ |
 | Strata Hammer (Portal: Revolution), x64 | 1 | — | ○ | — | — | — |
 | Strata Hammer (Portal 2: Community Edition), x64 | 1 | ○ | ○ | — | — | — |
 | Hammer для Source 2 (CS2, Dota 2) | 3 | — | — | — | — | — ⁴ |
