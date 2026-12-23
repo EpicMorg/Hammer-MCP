@@ -146,6 +146,19 @@ public class MapCheckTests
         Assert.Contains("'alone'", r.MapProblems.Single());
     }
 
+    [Fact]
+    public void CameraStaysInTheRoomAndSeesThePlace()
+    {
+        // a thing in the wall between two rooms' air; the wall is 16 thick and closed at the back by a block
+        var solids = VmfBrushSnapshot.Parse(new StringReader(World(Box(2, V(0, -512, -512), V(16, 512, 512)), Box(3, V(16, -512, -512), V(512, 512, 512)))))
+            .Brushes.Select(b => ConvexSolid.FromBrush(b)!).ToList();
+        var spots = CameraSpots.Find(solids, V(-4, 0, 0), 32, 4);
+        Assert.Equal(4, spots.Count);
+        Assert.All(spots, s => Assert.True(s.X < 0));
+        Assert.Empty(CameraSpots.Find(solids, V(200, 0, 0), 32, 4)); // walled in
+        Assert.Equal(4, CameraSpots.Find([], V(0, 0, 0), 32, 4).Count);
+    }
+
     private static Vector3[] Cube(Vector3 a, Vector3 b)
     {
         Vector3 P(int i) => new((i & 1) == 0 ? a.X : b.X, (i & 2) == 0 ? a.Y : b.Y, (i & 4) == 0 ? a.Z : b.Z);

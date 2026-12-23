@@ -115,6 +115,12 @@ public partial class MainWindow : VguiWindow
         _target.Changes.Decided += change =>
             _log.Write($"{change.State.ToString().ToLowerInvariant()}: {change.Id} {change.Text}{(string.IsNullOrEmpty(change.Result) ? "" : $" -> {change.Result}")}");
         WireEvents();
+        // like WinForms: an error in one handler is reported, the program goes on
+        Dispatcher.UIThread.UnhandledException += (_, e) =>
+        {
+            _log.Write($"unexpected error: {e.Exception}");
+            e.Handled = true;
+        };
         InitOpenCodeTab();
         FillThemeMenu();
         FillAddresses();
@@ -196,7 +202,7 @@ public partial class MainWindow : VguiWindow
         textBoxSecurityToken.TextChanged += (_, _) => UpdateApplyButton();
         checkBoxSaveLogs.IsCheckedChanged += (_, _) => UpdateApplyButton();
         textBoxLogFolder.TextChanged += (_, _) => UpdateApplyButton();
-        buttonBrowseLogFolder.Click += async (_, _) => _ = BrowseLogFolderAsync();
+        buttonBrowseLogFolder.Click += async (_, _) => await BrowseLogFolderAsync();
         buttonOpenLogFolder.Click += async (_, _) => await OpenLogFolderAsync();
         menuExit.Click += async (_, _) => await ExitAsync();
         menuAbout.Click += async (_, _) => await new AboutWindow { Icon = Icon }.ShowDialog(this);
@@ -206,7 +212,16 @@ public partial class MainWindow : VguiWindow
         listMetaInfo.KeyDown += (_, e) => OnCopyKey(e, () => CopyRows(r => r.Value, selectedOnly: true));
         menuCopyLog.Click += (_, _) => CopyLog(selectedOnly: true);
         menuCopyLogAll.Click += (_, _) => CopyLog(selectedOnly: false);
-        listLogs.KeyDown += (_, e) => OnCopyKey(e, () => CopyLog(selectedOnly: true));
+        listLogs.KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Escape)
+            {
+                listLogs.Selection.Clear(); // the log follows new lines again
+                ScrollLog();
+                e.Handled = true;
+            }
+            OnCopyKey(e, () => CopyLog(selectedOnly: true));
+        };
         tabControl.SelectionChanged += (_, _) => Dispatcher.UIThread.Post(ScrollLog, DispatcherPriority.Background);
         _refreshTimer.Tick += (_, _) => RefreshAttached();
     }
@@ -781,8 +796,15 @@ public partial class MainWindow : VguiWindow
         if (_exiting)
             return;
         _exiting = true;
-        await _adapter.DisconnectAsync();
-        await StopServerAsync();
+        try
+        {
+            try { await _adapter.DisconnectAsync(); }
+            finally { await StopServerAsync(); }
+        }
+        catch (Exception e)
+        {
+            _log.Write($"exit: {e.Message}"); // a failed clean-up must not keep the program alive
+        }
         _tray.IsVisible = false;
         _tray.Dispose();
         (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown();

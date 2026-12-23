@@ -142,13 +142,31 @@ public sealed class AdapterLink
     public (JsonObject Selection, DateTime At)? SentSelection { get; private set; }
 
     /// <summary>Layer 2: asks the adapter for get_selection / get_camera and returns its answer (type selection / camera / error).</summary>
-    public async Task<JsonObject> ReadLiveAsync(string command, CancellationToken cancel = default)
+    public Task<JsonObject> ReadLiveAsync(string command, CancellationToken cancel = default) =>
+        AskLiveAsync(new JsonObject { ["cmd"] = command }, cancel);
+
+    /// <summary>The connected build can move its cameras.</summary>
+    public bool CanMoveCamera => CanReadCamera && ConnectedBuild?.Memory.ContainsKey("doc.setCamera") == true;
+
+    /// <summary>Moves the camera of all views; the answer is the new camera (type camera / error).</summary>
+    public Task<JsonObject> MoveCameraAsync(System.Numerics.Vector3 position, System.Numerics.Vector3 target, CancellationToken cancel = default)
+    {
+        if (_client is { Connected: true } && !CanMoveCamera)
+            throw new InvalidOperationException("moving the camera is not known for this Hammer build");
+        return AskLiveAsync(new JsonObject
+        {
+            ["cmd"] = "set_camera",
+            ["view"] = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{position.X:0.###} {position.Y:0.###} {position.Z:0.###} {target.X:0.###} {target.Y:0.###} {target.Z:0.###}"),
+        }, cancel);
+    }
+
+    private async Task<JsonObject> AskLiveAsync(JsonObject command, CancellationToken cancel)
     {
         if (_client is not { Connected: true } c)
             throw new InvalidOperationException("the adapter is not connected (Advanced mode: Connect adapter)");
         if (!CanReadLive)
             throw new InvalidOperationException($"live reading is not known for build {c.Hello.Build} yet");
-        return await c.RequestAsync(new JsonObject { ["cmd"] = command }, TimeSpan.FromSeconds(5), cancel);
+        return await c.RequestAsync(command, TimeSpan.FromSeconds(5), cancel);
     }
 
     private void OnSelectionSent(JsonObject selection)

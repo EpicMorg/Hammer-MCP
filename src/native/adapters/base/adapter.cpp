@@ -194,7 +194,7 @@ constexpr UINT WM_HMCP_PENDING = WM_APP + 0x1E4;
 constexpr UINT WM_HMCP_CHAT = WM_APP + 0x1E5;   // lParam 1 = a line from the agent arrived
 constexpr UINT WM_HMCP_LIVE = WM_APP + 0x1E6;   // layer 2 read on the UI thread; lParam = LiveRequest*
 
-struct LiveRequest { bool camera; std::string id, answer; };
+struct LiveRequest { bool camera; std::string id, answer; bool move = false; float view[6]{}; };
 constexpr UINT_PTR kTimerId = 0xBE5F;
 
 // command ids far above Hammer's own (its highest are around 0x8100)
@@ -818,7 +818,7 @@ LRESULT CALLBACK HookProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp, UINT_PTR, D
         // an exception must never leave Hammer's window procedure: any failure becomes an error answer
         auto r = reinterpret_cast<LiveRequest*>(lp);
         try {
-            r->answer = r->camera ? live::Camera(r->id) : live::Selection(r->id);
+            r->answer = r->move ? live::SetCamera(r->id, r->view) : r->camera ? live::Camera(r->id) : live::Selection(r->id);
         } catch (...) {
             r->answer = "{\"type\":\"error\",\"id\":\"" + JEsc(r->id) + "\",\"message\":\"the adapter failed to read it\"}";
         }
@@ -983,9 +983,15 @@ bool HandleLine(HANDLE pipe, const std::string& msg) {
             for (auto& o : JObjects(JArray(msg, "items"))) g_pendingItems.emplace_back(JStr(o, "id"), JStr(o, "text"));
         }
         PostUi(WM_HMCP_PENDING);
-    } else if (cmd == "get_selection" || cmd == "get_camera") {
+    } else if (cmd == "get_selection" || cmd == "get_camera" || cmd == "set_camera") {
         // read on Hammer's UI thread (the editor changes these structures there); a busy UI = no answer in time
         LiveRequest r{ cmd == "get_camera", JStr(msg, "id"), {} };
+        if (cmd == "set_camera") {
+            float* v = r.view;
+            r.move = true;
+            if (sscanf_s(JStr(msg, "view").c_str(), "%f %f %f %f %f %f", v, v + 1, v + 2, v + 3, v + 4, v + 5) != 6)
+                v[0] = NAN;  // refused by SetCamera
+        }
         DWORD_PTR done = 0;
         if (!g_hwnd || !SendMessageTimeoutW(g_hwnd, WM_HMCP_LIVE, 0, reinterpret_cast<LPARAM>(&r), SMTO_NORMAL, 3000, &done) || !done)
             r.answer = "{\"type\":\"error\",\"id\":\"" + JEsc(r.id) + "\",\"message\":\"Hammer is busy (no answer from its window in 3 s)\"}";

@@ -28,11 +28,21 @@ public sealed class LiveTools(HammerTarget target)
     public Task<object> Camera(CancellationToken cancellationToken = default) =>
         target.Adapter is { } adapter ? Read(adapter, "get_camera", cancellationToken) : Task.FromResult<object>(new { error = "no adapter link" });
 
-    private static async Task<object> Read(Adapter.AdapterLink adapter, string command, CancellationToken cancel)
+    [McpServerTool(Name = "hammer_look_at", Destructive = false, Idempotent = true)]
+    [Description("Moves Hammer's 3D camera to a position and turns it to a target point (Advanced mode, builds whose layout knows it). The map is not changed, but the user sees the view move and the 2D views are centred on the new position too: do it when the user asks to be shown something, not while they work. To inspect a place yourself use look_around, which puts the camera back. Returns the new camera.")]
+    public Task<object> LookAt(float x, float y, float z, float targetX, float targetY, float targetZ, CancellationToken cancellationToken = default) =>
+        target.Adapter is { } adapter
+            ? Answer(() => adapter.MoveCameraAsync(new(x, y, z), new(targetX, targetY, targetZ), cancellationToken))
+            : Task.FromResult<object>(new { error = "no adapter link" });
+
+    private static Task<object> Read(Adapter.AdapterLink adapter, string command, CancellationToken cancel) =>
+        Answer(() => adapter.ReadLiveAsync(command, cancel));
+
+    private static async Task<object> Answer(Func<Task<JsonObject>> ask)
     {
         try
         {
-            var answer = await adapter.ReadLiveAsync(command, cancel);
+            var answer = await ask();
             if ((string?)answer["type"] == "error")
                 return new { error = (string?)answer["message"] ?? "the adapter could not read it" };
             return Plain(answer);

@@ -418,6 +418,54 @@ std::string Selection(const std::string& id) {
     return s + "}";
 }
 
+namespace {
+
+// void (const Vector* position, const Vector* target, const float* zoom2d), thiscall on the document
+#ifdef _WIN64
+using SetCameraFn = void (*)(void*, const float*, const float*, const float*);
+#else
+using SetCameraFn = void(__thiscall*)(void*, const float*, const float*, const float*);
+#endif
+
+bool CallSetCamera(SetCameraFn f, void* doc, const float* position, const float* target) {
+#ifdef _MSC_VER
+    __try { f(doc, position, target, nullptr); return true; }
+    __except (EXCEPTION_EXECUTE_HANDLER) { return false; }
+#else
+    f(doc, position, target, nullptr);
+    return true;
+#endif
+}
+
+}  // namespace
+
+std::string SetCamera(const std::string& id, const float (&v)[6]) {
+    {
+        std::lock_guard l(g_lock);
+        if (!g_base || !g_camera || !Has("doc.setCamera") || !Has("doc.vtable"))
+            return Error(id, "moving the camera is not known for this Hammer build");
+        float distance = 0;
+        for (int i = 0; i < 3; ++i) {
+            if (!std::isfinite(v[i]) || !std::isfinite(v[i + 3]) || std::fabs(v[i]) > 65536 || std::fabs(v[i + 3]) > 65536)
+                return Error(id, "position and target must be inside the world");
+            distance += (v[i] - v[i + 3]) * (v[i] - v[i + 3]);
+        }
+        if (distance < 1) return Error(id, "position and target must be different points");
+        std::string why;
+        uptr doc = Document(why);
+        if (!doc) return Error(id, why);
+        // the address must be code of the editor's module
+        MEMORY_BASIC_INFORMATION mem{};
+        void* f = reinterpret_cast<void*>(Rva("doc.setCamera"));
+        if (!VirtualQuery(f, &mem, sizeof mem) || mem.AllocationBase != reinterpret_cast<void*>(g_base) ||
+            !(mem.Protect & (PAGE_EXECUTE | PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY)))
+            return Error(id, "doc.setCamera does not point to code of this Hammer build");
+        if (!CallSetCamera(reinterpret_cast<SetCameraFn>(f), reinterpret_cast<void*>(doc), v, v + 3))
+            return Error(id, "Hammer failed to move the camera");
+    }
+    return Camera(id);
+}
+
 std::string Camera(const std::string& id) {
     std::lock_guard l(g_lock);
     if (!g_base || !g_camera) return Error(id, "live reading is not available for this Hammer build");

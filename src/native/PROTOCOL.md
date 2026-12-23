@@ -112,6 +112,7 @@ thread. Other objects in the selection are reported by their RTTI class name (`g
 |---|---|---|
 | → adapter | `{"cmd":"get_selection","id":"…"}` | → `{"type":"selection","id":"…","count":N,"bounds":{"mins":[…],"maxs":[…]},"items":[…],"truncated":true?}` (first 200 items) |
 | → adapter | `{"cmd":"get_camera","id":"…"}` | → `{"type":"camera","id":"…","position":[…],"forward":[…],"yaw":°,"pitch":° (positive = down),"fov":°}` |
+| → adapter | `{"cmd":"set_camera","id":"…","view":"x y z tx ty tz"}` | moves the camera of all views to x y z, looking at tx ty tz, with Hammer's own method (`doc.setCamera`); → the new `camera`. The 2D views are centred there too |
 | adapter → | `{"type":"selection",…}` without `id` | the user chose **Send selection to agent** (enabled when the server is connected and the layout has a selection) |
 | adapter → | `{"type":"error","id":"…","message":"…"}` | no map open, layout does not match, Hammer busy (no answer from its window in 3 s) |
 
