@@ -99,6 +99,7 @@ a flat object of `"name": "0x…"`:
 | `doc.selectionBounds` | offset of the selection's mins (maxs follow) |
 | `view3d.vtable`, `view3d.camera` | the 3D view's vtable and the offset of its camera pointer |
 | `camera.position`, `camera.matrix` / `camera.forward`, `camera.fov` | camera fields; `matrix` = OpenGL modelview (forward = minus its third row) |
+| `doc.setCamera` | address (module-relative) of the document method that moves the camera of every view: `void (const Vector* position, const Vector* target, const float* zoom2d)`, thiscall on the document, any argument may be null; it rebuilds the matrices and marks the views for redraw. UI thread only |
 | `object.origin`, `.mins`, `.maxs`, `.parent` | fields of every map object |
 | `entity.vtable`, `.className`, `.classNameLength`, `.keyValues`, `.keyValueCount`, `.keyValueSize`, `.keyLength`, `.valueOffset`, `.valueLength` | entities: class name and the key/value array |
 | `solid.vtable`, `.faces`, `face.size`, `.texture`, `.textureLength` | solids: the face array (`new[]`, count right before it) and each face's texture |

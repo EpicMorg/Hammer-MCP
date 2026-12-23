@@ -26,6 +26,7 @@ Hammer-MCP recognises the editor by the hash of its exe/DLL and looks it up in t
 | Psycho-A's SDK repack (old SDK Hammers) | 8 | ○ | ○ | ○ | ○ | ○ |
 | Slammin' Hammer 5.2, Black Mesa Hammer | 2 | ○ | ○ | ○ | ○ | ○ |
 | Strata Hammer (Portal: Revolution), x64 | 1 | — | ○ | — | — | — |
+| Strata Hammer (Portal 2: Community Edition), x64 | 1 | ○ | ○ | — | — | — |
 | Source 2 Hammer (CS2, Dota 2) | 3 | — | — | — | — | — ⁴ |
 | GoldSrc: Valve Hammer Editor 3.4 / 3.5 and its mods (CSM, Neo, Neon) | 7 | — | ● | ● | ● | ● |
 | GoldSrc: Worldcraft 1.1–3.3 | 7 | — | ○ ⁵ | ● ⁵ | ● ⁵ | ● ⁵ |
@@ -68,8 +69,9 @@ Static rows become live ones as they are checked; the registry records the detai
   Hammer.
 - **Stock Hammer** and all its forks (Hammer++, Slammin', Black Mesa, Strata, …) use the same command ids for the key
   menu items, so menu commands work the same way across 152 Source 1 builds.
-- **Strata Hammer** has a Qt-based interface and no shell channel; the adapter is never loaded into it. Hammer-MCP reads
-  its maps, configs and Run Map sequences.
+- **Strata Hammer** has a Qt-based interface; the adapter is never loaded into it. The Portal: Revolution build has no
+  shell channel, the Portal 2: Community Edition build has the stock one (found by static analysis, not checked live).
+  Hammer-MCP reads its maps, configs and Run Map sequences.
 - **GoldSrc editors** have no shell channel at all; it appeared with Source Hammer 4.x. Hammer-MCP reads `.rmf` /
   `.map` maps, WAD lists and ZHLT / VHLT compile logs.
 - **J.A.C.K.** and Jackhammer are separate editors (not Valve code); Hammer-MCP reads their game configs, maps and

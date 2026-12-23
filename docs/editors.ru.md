@@ -26,6 +26,7 @@ Hammer-MCP узнаёт редактор по хешу его exe/DLL и ище�
 | Репак SDK от Psycho-A (старые SDK-Hammer) | 8 | ○ | ○ | ○ | ○ | ○ |
 | Slammin' Hammer 5.2, Hammer из Black Mesa | 2 | ○ | ○ | ○ | ○ | ○ |
 | Strata Hammer (Portal: Revolution), x64 | 1 | — | ○ | — | — | — |
+| Strata Hammer (Portal 2: Community Edition), x64 | 1 | ○ | ○ | — | — | — |
 | Hammer для Source 2 (CS2, Dota 2) | 3 | — | — | — | — | — ⁴ |
 | GoldSrc: Valve Hammer Editor 3.4 / 3.5 и его моды (CSM, Neo, Neon) | 7 | — | ● | ● | ● | ● |
 | GoldSrc: Worldcraft 1.1–3.3 | 7 | — | ○ ⁵ | ● ⁵ | ● ⁵ | ● ⁵ |
@@ -66,8 +67,9 @@ SDK Launcher (переполнение стека в его файловой с�
 - **Hammer++** получил shell-канал только в сборке 8867 (2024-07-02). Окно называется так же, как в стоковом Hammer.
 - У **стокового Hammer** и всех его форков (Hammer++, Slammin', Black Mesa, Strata, …) одинаковые id ключевых пунктов
   меню, поэтому команды меню одинаково работают на 152 сборках Source 1.
-- У **Strata Hammer** интерфейс на Qt и нет shell-канала, адаптер в него никогда не загружается. Hammer-MCP читает его
-  карты, конфиги и последовательности Run Map.
+- У **Strata Hammer** интерфейс на Qt, адаптер в него никогда не загружается. В сборке Portal: Revolution нет
+  shell-канала, в сборке Portal 2: Community Edition он есть, стоковый (найдено статическим анализом, вживую не
+  проверено). Hammer-MCP читает карты, конфиги и последовательности Run Map.
 - В **редакторах GoldSrc** shell-канала нет вообще, он появился вместе с Hammer 4.x для Source. Hammer-MCP читает карты
   `.rmf` / `.map`, списки WAD и логи компиляции ZHLT / VHLT.
 - **J.A.C.K.** и Jackhammer — отдельные редакторы (не код Valve); Hammer-MCP читает их конфиги игр, карты и настройки
