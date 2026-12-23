@@ -2301,6 +2301,13 @@
       "notes": "Seen in: Portal Revolution"
     },
     {
+      "id": "strata-p2ce-2026-04-23-x64",
+      "family": "strata", "branch": "p2ce", "arch": "x64",
+      "match": { "dll": "hammer_dll.dll", "sha256": "9f6e4b2287ffe1dd31bc2a28b1cd0ba23228748ce37ac7830e5b3b6119dc5552", "linked": "2026-04-23" },
+      "shell": { "present": true },
+      "notes": "Portal 2: Community Edition, Steam build 22918163. Shell window found statically, not checked live."
+    },
+    {
       "id": "valve-portal-stories-mel-2014-06-04-x86",
       "injectAdapter": "menu",
       "family": "valve", "branch": "portal-stories-mel", "arch": "x86",
