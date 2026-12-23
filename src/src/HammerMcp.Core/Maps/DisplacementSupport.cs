@@ -5,8 +5,10 @@ namespace HammerMcp.Core.Maps;
 
 internal static class DisplacementSupport
 {
-    // Source's full-resolution tessellation fans each 2-by-2 block around its center.
-    public static float Height(string data, (BrushPoint Min, BrushPoint Max) bounds, Vector2 min, Vector2 max)
+    /// <summary>A dispinfo block: Moves = where each point of the (2^power + 1) square grid goes, row by row.</summary>
+    internal readonly record struct Field(int Power, Vector3 Start, float Elevation, Vector3[] Moves);
+
+    internal static Field Parse(string data)
     {
         var values = new Dictionary<(string Block, string Key), string>();
         string block = "", pending = "";
@@ -23,35 +25,46 @@ internal static class DisplacementSupport
         }
         if (!int.TryParse(values.GetValueOrDefault(("", "power")), out int power) || power is < 2 or > 4)
             throw Invalid();
-        int cells = 1 << power, side = cells + 1;
+        int side = (1 << power) + 1;
         var start = Numbers(values.GetValueOrDefault(("", "startposition"))?.Trim('[', ']'), 3);
         var elevation = Numbers(values.GetValueOrDefault(("", "elevation")) ?? "0", 1)[0];
-        var lo = new Vector2(bounds.Min.X, bounds.Min.Y);
-        var hi = new Vector2(bounds.Max.X, bounds.Max.Y);
-        Vector2[] corners = [lo, new(lo.X, hi.Y), hi, new(hi.X, lo.Y)];
-        int corner = Array.IndexOf(corners, new Vector2(start[0], start[1]));
-        if (corner < 0 || start[2] != bounds.Max.Z) throw Invalid();
-        var row = (corners[(corner + 1) % 4] - corners[corner]) / cells;
-        var col = (corners[(corner + 3) % 4] - corners[corner]) / cells;
-        var vertices = new Vector3[side * side];
+        var moves = new Vector3[side * side];
         for (int i = 0; i < side; i++)
         {
             var distances = Numbers(values.GetValueOrDefault(("distances", $"row{i}")), side);
             var normals = Numbers(values.GetValueOrDefault(("normals", $"row{i}")), side * 3);
-            var offsets = values.TryGetValue(("offsets", $"row{i}"), out var text) ? Numbers(text, side * 3) : null;
+            var offsets = values.TryGetValue(("offsets", $"row{i}"), out var text) ? Numbers(text, side * 3) : new float[side * 3];
             for (int j = 0; j < side; j++)
             {
-                int k = j * 3;
-                // A sideways displacement may fold or move the patch boundary. Don't infer support from its base rectangle.
-                if (normals[k] * distances[j] + (offsets?[k] ?? 0) != 0 ||
-                    normals[k + 1] * distances[j] + (offsets?[k + 1] ?? 0) != 0)
-                    throw new InvalidDataException("The displacement moves sideways; its support footprint cannot be verified.");
-                Vector2 xy = corners[corner] + row * i + col * j;
-                float z = start[2] + elevation + normals[k + 2] * distances[j] + (offsets?[k + 2] ?? 0);
-                if (!float.IsFinite(z)) throw Invalid();
-                vertices[i * side + j] = new(xy, z);
+                var move = new Vector3(normals.AsSpan(j * 3, 3)) * distances[j] + new Vector3(offsets.AsSpan(j * 3, 3));
+                moves[i * side + j] = float.IsFinite(move.LengthSquared()) ? move : throw Invalid();
             }
         }
+        return new(power, new(start), elevation, moves);
+    }
+
+    // Source's full-resolution tessellation fans each 2-by-2 block around its center.
+    public static float Height(string data, (BrushPoint Min, BrushPoint Max) bounds, Vector2 min, Vector2 max)
+    {
+        var field = Parse(data);
+        int cells = 1 << field.Power, side = cells + 1;
+        var lo = new Vector2(bounds.Min.X, bounds.Min.Y);
+        var hi = new Vector2(bounds.Max.X, bounds.Max.Y);
+        Vector2[] corners = [lo, new(lo.X, hi.Y), hi, new(hi.X, lo.Y)];
+        int corner = Array.IndexOf(corners, new Vector2(field.Start.X, field.Start.Y));
+        if (corner < 0 || field.Start.Z != bounds.Max.Z) throw Invalid();
+        var row = (corners[(corner + 1) % 4] - corners[corner]) / cells;
+        var col = (corners[(corner + 3) % 4] - corners[corner]) / cells;
+        var vertices = new Vector3[side * side];
+        for (int i = 0; i < side; i++)
+            for (int j = 0; j < side; j++)
+            {
+                var move = field.Moves[i * side + j];
+                // A sideways displacement may fold or move the patch boundary. Don't infer support from its base rectangle.
+                if (move.X != 0 || move.Y != 0)
+                    throw new InvalidDataException("The displacement moves sideways; its support footprint cannot be verified.");
+                vertices[i * side + j] = new(corners[corner] + row * i + col * j, field.Start.Z + field.Elevation + move.Z);
+            }
         float height = float.NegativeInfinity;
         for (int r = 0; r < cells; r++)
             for (int c = 0; c < cells; c++)

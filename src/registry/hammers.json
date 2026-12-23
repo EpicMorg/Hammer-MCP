@@ -2092,6 +2092,7 @@
     },
     {
       "id": "valve-kayflife-2022-11-18-x86",
+      "injectAdapter": "menu",
       "family": "valve", "branch": "kayflife", "arch": "x86",
       "match": { "dll": "hammer_dll.dll", "sha256": "c84d827f6a2a093c5f2dc382c15da7d1a13ffa8063fda03c965bd2439a30ead9", "linked": "2022-11-18" },
       "shell": { "present": true },
@@ -2106,7 +2107,7 @@
         "doc.views": "0x2c", "view3d.vtable": "0x393a98", "view3d.camera": "0x8c", "doc.setCamera": "0xa6630", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt",
-      "notes": "Kayf-Life (Source mod), files of 2026-12-02. Layout found statically; adapter off until a live check."
+      "notes": "Kayf-Life (Source mod), files of 2026-12-02. Checked live 2026-12-23: adapter, selection, camera."
     },
     {
       "id": "valve-sdk2013sp-default-2014",

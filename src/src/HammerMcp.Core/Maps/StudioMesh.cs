@@ -3,7 +3,7 @@ using System.Numerics;
 
 namespace HammerMcp.Core.Maps;
 
-/// <summary>Source SDK 2013 studio v44–49, VVD v4 and packed DX90 VTX v7, at LOD 0.</summary>
+/// <summary>Source SDK 2013 studio v44–49, VVD v4 and packed DX90 VTX v7, at LOD 0, in the pose the game draws a prop in.</summary>
 public static class StudioMesh
 {
     private const int VertexSize = 48;
@@ -11,6 +11,22 @@ public static class StudioMesh
     public static Vector3[] Read(ReadOnlySpan<byte> mdl, ReadOnlySpan<byte> vvd, ReadOnlySpan<byte> vtx,
         Matrix4x4 transform, int body = 0, bool requireStatic = false)
     {
+        // Alien Swarm and later write 8 more bytes per strip group and strip under the same VTX version. A file with one of each
+        // reads the same both ways, any other fails the checks when read with the wrong size.
+        try
+        {
+            return Read(mdl, vvd, vtx, transform, body, requireStatic, 0);
+        }
+        catch (InvalidDataException) when (mdl.Length > 8 && BinaryPrimitives.ReadInt32LittleEndian(mdl[4..]) == 49)
+        {
+            return Read(mdl, vvd, vtx, transform, body, requireStatic, 8);
+        }
+    }
+
+    private static Vector3[] Read(ReadOnlySpan<byte> mdl, ReadOnlySpan<byte> vvd, ReadOnlySpan<byte> vtx,
+        Matrix4x4 transform, int body, bool requireStatic, int extra)
+    {
+        int groupSize = 25 + extra, stripSize = 27 + extra;
         var model = new Table(mdl);
         var vertices = new Table(vvd);
         var topology = new Table(vtx);
@@ -40,6 +56,7 @@ public static class StudioMesh
                 throw Invalid();
         }
 
+        var skin = StudioPose.Read(mdl);
         int parts = model.Int(232);
         if (parts <= 0 || parts != topology.Int(28))
             throw Invalid();
@@ -68,18 +85,18 @@ public static class StudioMesh
                 if (meshOffset < 0 || meshCount < 0 || (long)modelVertex / VertexSize + meshOffset + meshCount > vertexCount)
                     throw Invalid();
                 int groups = topology.Int(vm);
-                int group = topology.Array(vm, topology.Int(vm + 4), groups, 25);
-                for (int g = 0; g < groups; g++, group += 25)
+                int group = topology.Array(vm, topology.Int(vm + 4), groups, groupSize);
+                for (int g = 0; g < groups; g++, group += groupSize)
                 {
                     int vertexRecords = topology.Int(group), indexCount = topology.Int(group + 8), stripCount = topology.Int(group + 16);
                     int vg = topology.Array(group, topology.Int(group + 4), vertexRecords, 9);
                     int ig = topology.Array(group, topology.Int(group + 12), indexCount, 2);
-                    int sg = topology.Array(group, topology.Int(group + 20), stripCount, 27);
-                    for (int s = 0; s < stripCount; s++, sg += 27)
+                    int sg = topology.Array(group, topology.Int(group + 20), stripCount, stripSize);
+                    for (int s = 0; s < stripCount; s++, sg += stripSize)
                     {
                         int count = topology.Int(sg), first = topology.Int(sg + 4);
                         int flags = topology.Byte(sg + 18);
-                        bool list = flags == 1;
+                        bool list = flags is 0 or 1; // some compilers leave out the "triangle list" flag
                         if (first < 0 || count < 0 || count > indexCount - first ||
                             !(list ? count % 3 == 0 : flags == 2))
                             throw Invalid();
@@ -93,8 +110,8 @@ public static class StudioMesh
                             int start = modelVertex / VertexSize + meshOffset;
                             int va = Address(start + a, vertexStart, fixups), vb = Address(start + b, vertexStart, fixups),
                                 vc = Address(start + c, vertexStart, fixups);
-                            var p = vertices.Vector(va + 16); var q = vertices.Vector(vb + 16); var r = vertices.Vector(vc + 16);
-                            var normal = vertices.Vector(va + 28) + vertices.Vector(vb + 28) + vertices.Vector(vc + 28);
+                            var p = Point(vertices, va, skin, out var np); var q = Point(vertices, vb, skin, out var nq); var r = Point(vertices, vc, skin, out var nr);
+                            var normal = np + nq + nr;
                             // Render indices can be clockwise; vertex normals identify the outward side.
                             if (Vector3.Dot(Vector3.Cross(q - p, r - p), normal) < 0)
                                 (q, r) = (r, q);
@@ -121,6 +138,30 @@ public static class StudioMesh
         return Matrix4x4.CreateScale(scale) * Matrix4x4.CreateRotationX(angles.Z * radians) *
                Matrix4x4.CreateRotationY(angles.X * radians) * Matrix4x4.CreateRotationZ(angles.Y * radians) *
                Matrix4x4.CreateTranslation(origin);
+    }
+
+    /// <summary>A vertex and its normal, moved by its bones (weights at +0, bone numbers at +12, how many at +15).</summary>
+    private static Vector3 Point(Table vvd, int at, Matrix4x4[]? skin, out Vector3 normal)
+    {
+        var (p, n) = (vvd.Vector(at + 16), vvd.Vector(at + 28));
+        normal = n;
+        if (skin is null)
+            return p;
+        var weights = vvd.Vector(at);
+        int count = vvd.Byte(at + 15);
+        if (count is < 1 or > 3)
+            throw Invalid();
+        Vector3 moved = default, turned = default;
+        for (var i = 0; i < count; i++)
+        {
+            int bone = vvd.Byte(at + 12 + i);
+            if (bone >= skin.Length)
+                throw Invalid();
+            moved += weights[i] * Vector3.Transform(p, skin[bone]);
+            turned += weights[i] * Vector3.TransformNormal(n, skin[bone]);
+        }
+        normal = turned;
+        return moved;
     }
 
     private static bool Finite(Vector3 v) => float.IsFinite(v.X) && float.IsFinite(v.Y) && float.IsFinite(v.Z);

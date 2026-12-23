@@ -60,7 +60,7 @@ the selection with entities and a brush, the camera and a mouse-wheel step):
 
 - Hammer++: 8873 TF2 x64, 8862, 8849 and 8846 x86 (no shell channel).
 - Stock Hammer: TF2 x64, HL2 (2024) x86, Garry's Mod x86 and x64, Counter-Strike: Source x64, Nuclear Dawn; the December 2026
-  updates of TF2, Source SDK Base 2013 MP and Garry's Mod, x86 and x64 each.
+  updates of TF2, Source SDK Base 2013 MP and Garry's Mod, x86 and x64 each; Kayf-Life.
 - Black Mesa (November 2026). Portal 2: Community Edition: shell edits only.
 - Moving the camera (`look_around`, `hammer_look_at`): Hammer++ 8846, HL2, Black Mesa and the December 2026 builds above.
 - Source Level Editor 3.129; Valve Hammer Editor 3.4 and 3.5; Worldcraft 3.3; CS2 (map reading incl. unsaved state).

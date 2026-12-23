@@ -146,9 +146,9 @@ The release also has `hammer-mcp-cli.exe` - the same server for MCP clients that
 | `pending_changes` | Approval mode: what is waiting for the user and what they decided |
 | `hammer_selection` · `hammer_camera` (0.9) | With the adapter: what is selected in Hammer right now (entities with keyvalues, brushes with faces and textures) and where the 3D view looks |
 | `hammer_ui` (0.9) | What is known about the attached Hammer's UI: menu and dialog ids, verified step-by-step recipes |
-| `check_model_clipping` (1.0) | Saved Source 1 map: props that go into brushes or into each other, measured on the model's own triangles and its collision model: buried, through, sunk, how deep |
+| `check_model_clipping` (1.0) | Saved Source 1 map: props that go into brushes, displacements or each other, measured on the model's own triangles and its collision model: buried, through, sunk, how deep |
 | `check_brush_overlaps` (1.0) | Saved Source 1 map: duplicate brushes, brushes inside others, overlaps with their depth |
-| `check_cubemaps` (1.0) | `env_cubemap`: inside a wall, two at one place, lost faces, and parallax correction both ways: `boxmin` / `boxmax` (Black Mesa) and `parallax_obb` (Mapbase, Strata) |
+| `check_cubemaps` (1.0) | `env_cubemap`: inside a wall, two at one place, lost faces, and parallax correction all three ways: `boxmin` / `boxmax` (Black Mesa), `parallax_obb` (Mapbase, Strata) and `comp_cubemap_parallax` (HammerAddons, Reactive Drop) |
 | `look_around` · `hammer_look_at` (1.0) | With the adapter: pictures of a place from several sides, the camera is put back afterwards; or move the camera there for the user |
 
 **Modes:** *Auto* (best available: the adapter if you connected it, otherwise the shell channel, otherwise read-only) ·

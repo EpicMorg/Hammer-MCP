@@ -59,7 +59,7 @@ SDK Launcher (переполнение стека в его файловой с�
 
 - Hammer++: 8873 TF2 x64, 8862, 8849 и 8846 x86 (без shell-канала).
 - Стоковый Hammer: TF2 x64, HL2 (2024) x86, Garry's Mod x86 и x64, Counter-Strike: Source x64, Nuclear Dawn; декабрьские
-  обновления 2026 года для TF2, Source SDK Base 2013 MP и Garry's Mod, каждое x86 и x64.
+  обновления 2026 года для TF2, Source SDK Base 2013 MP и Garry's Mod, каждое x86 и x64; Kayf-Life.
 - Black Mesa (ноябрь 2026). Portal 2: Community Edition: только правки через shell-канал.
 - Перемещение камеры (`look_around`, `hammer_look_at`): Hammer++ 8846, HL2, Black Mesa и декабрьские сборки 2026 года выше.
 - Source Level Editor 3.129; Valve Hammer Editor 3.4 и 3.5; Worldcraft 3.3; CS2 (чтение карты, в том числе несохранённой).

@@ -4,7 +4,7 @@ using System.Numerics;
 namespace HammerMcp.Core.Maps;
 
 /// <summary>
-/// Collision model of a Source 1 prop (.phy): the convex pieces the game collides with, in model space and Hammer units.
+/// Collision model of a Source 1 prop (.phy): the convex pieces the game collides with, in model space (as StudioMesh gives the visible mesh) and Hammer units.
 /// Format as documented for the Source SDK's phyfile header and the IVP compact surface.
 /// </summary>
 public static class PhyModel
@@ -50,19 +50,6 @@ public static class PhyModel
         {
             return null; // truncated or damaged
         }
-    }
-
-    /// <summary>
-    /// The same in the model's own axes. $staticprop models have it there already; for the others the solid is a quarter turn
-    /// about Z away from the mesh (measured on shipped models, the boxes then match exactly).
-    /// </summary>
-    public static IReadOnlyList<Vector3[]>? Read(ReadOnlySpan<byte> file, ReadOnlySpan<byte> mdl)
-    {
-        const int staticProp = 16;
-        if (Read(file) is not { } pieces || mdl.Length < 156)
-            return null;
-        return (Int(mdl, 152) & staticProp) != 0 ? pieces
-            : pieces.Select(piece => Array.ConvertAll(piece, p => new Vector3(p.Y, -p.X, p.Z))).ToList();
     }
 
     private static Vector3[] Ledge(ReadOnlySpan<byte> surface, int at)

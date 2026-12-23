@@ -95,6 +95,6 @@ internal static class TriangleCrossing
         Vector3 min = new(float.PositiveInfinity), max = new(float.NegativeInfinity);
         foreach (var p in mesh)
             (min, max) = (Vector3.Min(min, p), Vector3.Max(max, p));
-        return (min, max);
+        return (min - new Vector3(Skin), max + new Vector3(Skin)); // a flat mesh has a box without volume
     }
 }

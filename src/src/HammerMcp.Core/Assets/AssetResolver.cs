@@ -14,7 +14,7 @@ public sealed class AssetResolver
 
     /// <summary>
     /// The "game" search paths of gameinfo.txt in their order (a VPK listed before a folder wins over its loose files).
-    /// Left 4 Dead and later (Portal 2, CS:GO, ...) list no VPKs and mount pak01_dir.vpk of each search folder, ahead of
+    /// Left 4 Dead and later (Portal 2, CS:GO, ...) list no VPKs and mount pak01_dir.vpk (Reactive Drop: pak02 too) of each search folder, ahead of
     /// the folder's loose files; Source 2013 games list their VPKs, so an unlisted pak01_dir.vpk is not mounted there.
     /// </summary>
     public AssetResolver(GameInfo info)
@@ -27,9 +27,9 @@ public sealed class AssetResolver
                 Problems.Add($"search path not resolved: {sp.Value}");
             foreach (var location in sp.Locations)
             {
-                var pak01 = Path.Combine(location, "pak01_dir.vpk");
-                if (autoPak01 && Directory.Exists(location) && File.Exists(pak01))
-                    Add(pak01);
+                if (autoPak01 && Directory.Exists(location))
+                    for (var i = 1; Path.Combine(location, $"pak{i:00}_dir.vpk") is var pak && File.Exists(pak); i++)
+                        Add(pak);
                 Add(location);
             }
         }
