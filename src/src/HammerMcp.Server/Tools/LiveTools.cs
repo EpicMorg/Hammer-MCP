@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.Versioning;
 using System.Text.Json.Nodes;
+using HammerMcp.Shell;
 using ModelContextProtocol.Server;
 
 namespace HammerMcp.Server.Tools;
@@ -28,11 +29,25 @@ public sealed class LiveTools(HammerTarget target)
     public Task<object> Camera(CancellationToken cancellationToken = default) =>
         target.Adapter is { } adapter ? Read(adapter, "get_camera", cancellationToken) : Task.FromResult<object>(new { error = "no adapter link" });
 
+    /// <summary>
+    /// Hammer++ turns the camera only when it draws the view, and it draws only while it is the active program: moved from
+    /// the background, the camera would arrive but keep looking the old way.
+    /// </summary>
+    private async Task<JsonObject> AimAsync(Adapter.AdapterLink adapter, System.Numerics.Vector3 position, System.Numerics.Vector3 lookAt, CancellationToken cancel)
+    {
+        using var drawing = OperatingSystem.IsWindowsVersionAtLeast(10, 0, 14393) && target.Current() is { } editor ? HammerViewportCapture.KeepDrawing(editor) : null;
+        var moved = await adapter.MoveCameraAsync(position, lookAt, cancel);
+        if ((string?)moved["type"] == "error")
+            return moved;
+        await Task.Delay(400, cancel); // Hammer draws the view when it is idle; the direction is right only after that
+        return await adapter.ReadLiveAsync("get_camera", cancel);
+    }
+
     [McpServerTool(Name = "hammer_look_at", Destructive = false, Idempotent = true)]
     [Description("Moves Hammer's 3D camera to a position and turns it to a target point (Advanced mode, builds whose layout knows it). The map is not changed, but the user sees the view move and the 2D views are centred on the new position too: do it when the user asks to be shown something, not while they work. To inspect a place yourself use look_around, which puts the camera back. Returns the new camera.")]
     public Task<object> LookAt(float x, float y, float z, float targetX, float targetY, float targetZ, CancellationToken cancellationToken = default) =>
         target.Adapter is { } adapter
-            ? Answer(() => adapter.MoveCameraAsync(new(x, y, z), new(targetX, targetY, targetZ), cancellationToken))
+            ? Answer(() => AimAsync(adapter, new(x, y, z), new(targetX, targetY, targetZ), cancellationToken))
             : Task.FromResult<object>(new { error = "no adapter link" });
 
     private static Task<object> Read(Adapter.AdapterLink adapter, string command, CancellationToken cancel) =>

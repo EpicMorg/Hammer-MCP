@@ -16,7 +16,7 @@ public sealed class MenuTools(HammerTarget target, ActivityLog log, HammerMcpSer
     public MenuResult SaveMap() => Post("save", MenuCommands.Save, "save the map (File > Save)");
 
     [McpServerTool(Name = "undo")]
-    [Description("Edit > Undo in Hammer. Undoes entity creation, deletion and rotation made through the shell channel; keyvalue changes (set_keyvalue) are NOT in Hammer's undo history - restore the old value with set_keyvalue instead.")]
+    [Description("Edit > Undo in Hammer. Undoes entity creation, deletion and rotation made through the shell channel; keyvalue changes (set_keyvalue) are NOT in Hammer's undo history - restore the old value with set_keyvalue instead. One undo can take back more than your last call: seen in Hammer++, entity edits made in a row join the step before them, even if that was a brush edit or the user's own work. Read the map after an undo.")]
     public MenuResult Undo() => Post("undo", MenuCommands.Undo, "undo the last change (Edit > Undo)");
 
     [McpServerTool(Name = "redo")]

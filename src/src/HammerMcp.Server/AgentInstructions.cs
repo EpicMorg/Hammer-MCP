@@ -18,6 +18,8 @@ internal static class AgentInstructions
         How live edits work (shell channel):
         - Edits go into the map currently open in Hammer and appear immediately. Creation, deletion and rotation can be
           undone (undo / Ctrl+Z); keyvalue changes cannot - read the old value with get_entity first if it matters.
+          Entity edits made in a row may share one undo step with whatever was done before them (seen in Hammer++):
+          one undo can take back all of them and the step before. To revert a single edit, make the opposite edit.
         - The map must be saved first: sessions are bound to the mapversion of the saved .vmf. If an edit is refused,
           call save_map and retry. Hammer++ does not check the version itself: save before editing there too, or the
           addresses taken from the saved file may not match what is open.
