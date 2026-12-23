@@ -24,7 +24,7 @@ Hammer-MCP recognises the editor by the hash of its exe/DLL and looks it up in t
 | Stock Hammer, 2013 branch and newer: SDK 2013 SP / MP, HL2, TF2, CS:S, HL1 Source, GMod, ZPS, Portal Prelude RTX, dedicated server; x86 and x64 | 16 | ● | ● | ● | ● | ● |
 | Stock Hammer, older branches: Episode One, Orange Box, Source 2007 / 2009, L4D, L4D2, Alien Swarm, Portal 2, CS:GO, Insurgency, Nuclear Dawn, PVKII and others | 17 | ○ ³ | ○ ³ | ○ ³ | ○ ³ | ○ ³ |
 | Psycho-A's SDK repack (old SDK Hammers) | 8 | ○ | ○ | ○ | ○ | ○ |
-| Slammin' Hammer 5.2, Black Mesa Hammer | 2 | ○ | ○ | ○ | ○ | ○ |
+| Slammin' Hammer 5.2, Black Mesa Hammer (2025 and November 2026) | 3 | ○ | ○ | ○ | ○ | ○ |
 | Strata Hammer (Portal: Revolution), x64 | 1 | — | ○ | — | — | — |
 | Strata Hammer (Portal 2: Community Edition), x64 | 1 | ○ | ○ | — | — | — |
 | Source 2 Hammer (CS2, Dota 2) | 3 | — | — | — | — | — ⁴ |
