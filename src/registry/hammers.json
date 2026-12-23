@@ -2221,6 +2221,7 @@
     },
     {
       "id": "blackmesa-blackmesa-2026-11-11-x86",
+      "injectAdapter": "menu",
       "family": "blackmesa", "branch": "blackmesa", "arch": "x86",
       "match": { "dll": "hammer_dll.dll", "sha256": "e882584919cfcf0139d84d07fda7db0ddff9f29ccb2fec64cf5f449671990f07", "linked": "2026-11-11" },
       "shell": { "present": true },

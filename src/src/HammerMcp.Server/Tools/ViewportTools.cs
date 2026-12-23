@@ -79,7 +79,7 @@ public sealed class ViewportTools(HammerTarget target)
     }
 
     [McpServerTool(Name = "look_around", Destructive = false, OpenWorld = false)]
-    [Description("Pictures of one place in the open Source 1 map from several sides: moves Hammer's 3D camera around the point, takes a picture from each side and puts the camera back. Sides hidden by brushes of the saved map are avoided, so a thing in a wall is seen from where it shows. Use it to judge what check_model_clipping, check_brush_overlaps or check_cubemaps found: give the middle of the hit's min / max. Needs the injected adapter (Advanced mode); the map is not changed, the 2D views end up centred on the 3D camera.")]
+    [Description("Pictures of one place in the open Source 1 map from several sides: moves Hammer's 3D camera around the point, takes a picture from each side and puts the camera back. Sides hidden by brushes of the saved map are avoided, so a thing in a wall is seen from where it shows. Use it to judge what check_model_clipping, check_brush_overlaps or check_cubemaps found: give the middle of the hit's min / max. Needs the injected adapter (Advanced mode); the map is not changed, the 2D views and any further 3D views end up at the first 3D camera. Not while a map is loading.")]
     public async Task<CallToolResult> LookAroundAsync(float x, float y, float z,
         [Description("How much to show around the point, in units: about half the size of the thing.")] float radius = 64,
         [Description("How many sides, 1-8.")] int sides = 4,
@@ -146,7 +146,9 @@ public sealed class ViewportTools(HammerTarget target)
             {
                 float At(string key, int i) => before[key]![i]!.GetValue<float>();
                 var home = new System.Numerics.Vector3(At("position", 0), At("position", 1), At("position", 2));
-                await adapter.MoveCameraAsync(home, home + 256 * new System.Numerics.Vector3(At("forward", 0), At("forward", 1), At("forward", 2)));
+                var back = await adapter.MoveCameraAsync(home, home + 256 * new System.Numerics.Vector3(At("forward", 0), At("forward", 1), At("forward", 2)));
+                if ((string?)back["type"] == "error")
+                    content.Add(new TextContentBlock { Text = $"The camera was not put back: {(string?)back["message"]}" });
             }
             catch (Exception e) when (e is InvalidOperationException or TimeoutException or IOException)
             {

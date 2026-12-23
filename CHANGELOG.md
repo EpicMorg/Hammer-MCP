@@ -14,9 +14,15 @@ All notable changes to Hammer-MCP. Versions follow [SemVer](https://semver.org/)
 - A change waiting for your approval and closing to the tray no longer show a tray balloon: the pending changes window comes up on its own, and closing is noted in the log.
 
 ### Added
+- `check_brush_overlaps`: duplicate brushes, brushes inside others and overlaps, with the depth.
+- `look_around`: pictures of one place from several sides; sides hidden by brushes are avoided and the camera is put back. `hammer_look_at` moves the camera for the user. Both need the adapter and a build whose layout has `doc.setCamera`.
+- `check_cubemaps` knows both kinds of parallax correction (`boxmin` / `boxmax` of Black Mesa, `parallax_obb` of Mapbase and Strata) and checks placement: inside a wall, two at one place, lost faces, outside the box, unused volumes.
 - View > Theme: five VGUI colour schemes (GoldSrc, Steam, Bloodlines, CsmTheme, CsmBlack), saved right away.
 
 ### Fixed
+- `check_model_clipping` compared bounding boxes only and took triggers for walls. It now measures the model's triangles and its `.phy` collision against the brushes and names brush ids, kind and depth.
+- `viewport_capture` could not show the 3D view while Hammer was in the background; it now can, without taking the focus.
+- Messages to Source 2 tools were sometimes lost: the text had no terminating zero.
 - Settings > Apply was always enabled, even when nothing had changed.
 
 ## [0.9.1] - 2026-12-23

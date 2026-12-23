@@ -8,6 +8,9 @@
 #include <commctrl.h>
 #include <cstdint>
 #include <deque>
+#include <atomic>
+#include <map>
+#include <memory>
 #include <mutex>
 #include <string>
 #include <vector>
@@ -194,7 +197,26 @@ constexpr UINT WM_HMCP_PENDING = WM_APP + 0x1E4;
 constexpr UINT WM_HMCP_CHAT = WM_APP + 0x1E5;   // lParam 1 = a line from the agent arrived
 constexpr UINT WM_HMCP_LIVE = WM_APP + 0x1E6;   // layer 2 read on the UI thread; lParam = LiveRequest*
 
-struct LiveRequest { bool camera; std::string id, answer; bool move = false; float view[6]{}; };
+// Shared by the pipe thread and Hammer's UI thread: when the sender gives up waiting, the message may still be delivered
+// later, so the request stays alive until both are done and a late one does nothing.
+struct LiveRequest {
+    bool camera; std::string id, answer; bool move = false; float view[6]{};
+    std::atomic<int> state{ 0 };   // 0 = waiting, 1 = taken by the UI thread, 2 = given up by the sender
+};
+std::mutex g_liveLock;
+std::map<LPARAM, std::shared_ptr<LiveRequest>> g_live;   // the message carries the key, not an address
+LPARAM g_liveNext = 0;
+
+// A map is being loaded or saved (progress window), or a modal dialog is open: the document must not be touched
+bool EditorBusy() {
+    if (!IsWindowEnabled(g_hwnd)) return true;
+    bool busy = false;
+    EnumThreadWindows(GetWindowThreadProcessId(g_hwnd, nullptr), [](HWND w, LPARAM out) -> BOOL {
+        if (IsWindowVisible(w) && FindWindowExW(w, nullptr, L"msctls_progress32", nullptr)) *reinterpret_cast<bool*>(out) = true;
+        return !*reinterpret_cast<bool*>(out);
+    }, reinterpret_cast<LPARAM>(&busy));
+    return busy;
+}
 constexpr UINT_PTR kTimerId = 0xBE5F;
 
 // command ids far above Hammer's own (its highest are around 0x8100)
@@ -816,9 +838,20 @@ LRESULT CALLBACK HookProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp, UINT_PTR, D
     case WM_HMCP_LOG: FillLog(false); return 0;
     case WM_HMCP_LIVE: {
         // an exception must never leave Hammer's window procedure: any failure becomes an error answer
-        auto r = reinterpret_cast<LiveRequest*>(lp);
+        std::shared_ptr<LiveRequest> r;
+        {
+            std::lock_guard l(g_liveLock);
+            auto it = g_live.find(lp);
+            if (it == g_live.end()) return 0;
+            r = it->second;
+            g_live.erase(it);
+        }
+        int waiting = 0;
+        if (!r->state.compare_exchange_strong(waiting, 1)) return 0;
         try {
-            r->answer = r->move ? live::SetCamera(r->id, r->view) : r->camera ? live::Camera(r->id) : live::Selection(r->id);
+            r->answer = EditorBusy()
+                ? "{\"type\":\"error\",\"id\":\"" + JEsc(r->id) + "\",\"message\":\"Hammer is loading or saving a map, or a dialog is open in it\"}"
+                : r->move ? live::SetCamera(r->id, r->view) : r->camera ? live::Camera(r->id) : live::Selection(r->id);
         } catch (...) {
             r->answer = "{\"type\":\"error\",\"id\":\"" + JEsc(r->id) + "\",\"message\":\"the adapter failed to read it\"}";
         }
@@ -985,17 +1018,26 @@ bool HandleLine(HANDLE pipe, const std::string& msg) {
         PostUi(WM_HMCP_PENDING);
     } else if (cmd == "get_selection" || cmd == "get_camera" || cmd == "set_camera") {
         // read on Hammer's UI thread (the editor changes these structures there); a busy UI = no answer in time
-        LiveRequest r{ cmd == "get_camera", JStr(msg, "id"), {} };
+        auto r = std::make_shared<LiveRequest>();
+        r->camera = cmd == "get_camera";
+        r->id = JStr(msg, "id");
         if (cmd == "set_camera") {
-            float* v = r.view;
-            r.move = true;
+            float* v = r->view;
+            r->move = true;
             if (sscanf_s(JStr(msg, "view").c_str(), "%f %f %f %f %f %f", v, v + 1, v + 2, v + 3, v + 4, v + 5) != 6)
                 v[0] = NAN;  // refused by SetCamera
         }
+        LPARAM key;
+        { std::lock_guard l(g_liveLock); key = ++g_liveNext; g_live[key] = r; }
         DWORD_PTR done = 0;
-        if (!g_hwnd || !SendMessageTimeoutW(g_hwnd, WM_HMCP_LIVE, 0, reinterpret_cast<LPARAM>(&r), SMTO_NORMAL, 3000, &done) || !done)
-            r.answer = "{\"type\":\"error\",\"id\":\"" + JEsc(r.id) + "\",\"message\":\"Hammer is busy (no answer from its window in 3 s)\"}";
-        WriteAll(pipe, r.answer);
+        bool ok = g_hwnd && SendMessageTimeoutW(g_hwnd, WM_HMCP_LIVE, 0, key, SMTO_NORMAL, 3000, &done) && done;
+        { std::lock_guard l(g_liveLock); g_live.erase(key); }
+        int waiting = 0;
+        if (!ok) r->state.compare_exchange_strong(waiting, 2);
+        std::string answer = ok ? r->answer
+            : "{\"type\":\"error\",\"id\":\"" + JEsc(r->id) + "\",\"message\":\"Hammer is busy (no answer from its window in 3 s)" +
+              std::string(waiting == 1 && r->move ? "; the camera may still move" : "") + "\"}";
+        WriteAll(pipe, answer);
     } else if (cmd == "notify") {
         { std::lock_guard l(g_lock); g_state.notify = JStr(msg, "text"); }
         if (g_hwnd) FlashWindow(g_hwnd, TRUE);

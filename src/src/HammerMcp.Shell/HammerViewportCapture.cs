@@ -89,7 +89,6 @@ public static partial class HammerViewportCapture
         return null;
     }
 
-    [SupportedOSPlatform("windows10.0.14393")]
     /// <summary>
     /// Hammer draws its 3D view only while it is the active program. Until disposed it believes it is (WM_ACTIVATEAPP);
     /// the focus stays where the user has it.
@@ -130,6 +129,7 @@ public static partial class HammerViewportCapture
     [LibraryImport("user32.dll")]
     private static partial nint SendMessageTimeoutW(nint window, uint message, nint w, nint l, uint flags, uint timeout, out nint result);
 
+    [SupportedOSPlatform("windows10.0.14393")]
     private static HammerViewportImage? CapturePane(nint window, string label, bool camera, int maxSize)
     {
         // Match the editor window's DPI awareness: legacy Hammer prints at logical size even on a scaled monitor.

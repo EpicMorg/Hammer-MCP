@@ -84,6 +84,22 @@ public class MapCheckTests
     }
 
     [Fact]
+    public void PropsThatMeetOnlyWithTheirCollisionGetAFiniteBox()
+    {
+        // thin models in fat collision bodies
+        ModelClipping.Prop P(int id, float x)
+        {
+            var (mesh, body) = (Cube(V(x, 0, 0), V(x + 2, 2, 2)), Cube(V(x - 10, -10, -10), V(x + 12, 12, 12)));
+            return new(id, "models/a.mdl", V(x - 10, -10, -10), V(x + 12, 12, 12), mesh, 24, [ConvexSolid.FromTriangles(body)!], body);
+        }
+        var hit = ModelClipping.AgainstProp(P(1, 0), P(2, 18), 1)!;
+        Assert.Equal("collision", hit.Kind);
+        Assert.Equal(4, hit.CollisionDepth);
+        Assert.Equal([8f, -10f, -10f], hit.Min);
+        System.Text.Json.JsonSerializer.Serialize(hit); // infinities would throw
+    }
+
+    [Fact]
     public void PhyPiecesComeOutInHammerUnits()
     {
         var phy = Phy(Cube(V(-8, -16, 0), V(8, 16, 64)));

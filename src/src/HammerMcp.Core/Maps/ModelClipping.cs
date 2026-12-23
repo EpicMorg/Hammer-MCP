@@ -10,7 +10,7 @@ public static class ModelClipping
 {
     /// <summary>One overlap. Depths are in units; a null depth could not be measured.</summary>
     /// <param name="Kind">
-    /// buried (the whole model is inside the brush), through (it comes out on the other side), sunk (it goes in), prop (two props), collision (only the collision models meet, nothing shows), box
+    /// buried (the whole model is inside one brush), through (it comes out on the other side), sunk (it goes in), prop (two props), collision (only the collision models meet, nothing shows), box
     /// (only the bounding boxes are known to overlap: the mesh could not be read).
     /// </param>
     public sealed record Hit(string Kind, int PropId, string Model, int? BrushId, string? BrushOwner, int? OtherPropId, string? OtherModel,
@@ -22,7 +22,7 @@ public static class ModelClipping
     /// <summary>A model as the game loads it: triangles, area and collision pieces in model space.</summary>
     private sealed record Shape(Vector3 Min, Vector3 Max, Vector3[]? Mesh, IReadOnlyList<Vector3[]>? Collision);
 
-    private sealed record Prop(int Id, string Model, Vector3 Min, Vector3 Max, Vector3[]? Mesh, float Area, ConvexSolid[]? Collision, Vector3[]? CollisionMesh);
+    internal sealed record Prop(int Id, string Model, Vector3 Min, Vector3 Max, Vector3[]? Mesh, float Area, ConvexSolid[]? Collision, Vector3[]? CollisionMesh);
 
     public static Report Check(string path, AssetResolver assets, float minDepth = 1, int limit = 100, TimeSpan? timeLimit = null)
     {
@@ -79,7 +79,7 @@ public static class ModelClipping
             XYZ(seen?.Min ?? prop.Min), XYZ(seen?.Max ?? prop.Max));
     }
 
-    private static Hit? AgainstProp(Prop a, Prop b, float minDepth)
+    internal static Hit? AgainstProp(Prop a, Prop b, float minDepth)
     {
         if (a.Mesh is null || b.Mesh is null)
             return new("box", a.Id, a.Model, null, null, b.Id, b.Model, null, null, null, XYZ(Vector3.Max(a.Min, b.Min)), XYZ(Vector3.Min(a.Max, b.Max)));
@@ -91,7 +91,10 @@ public static class ModelClipping
             foreach (var x in a.Collision)
                 foreach (var y in b.Collision)
                     if (x.Intersect(y) is { } o)
+                    {
                         collision = MathF.Max(collision.Value, o.Depth);
+                        (min, max) = (Vector3.Min(min, o.Min), Vector3.Max(max, o.Max));
+                    }
         }
         // how deep the visible mesh of one goes into the body of the other: its collision pieces stand for the body
         foreach (var (mesh, body) in new[] { (a.Mesh, b.Collision), (b.Mesh, a.Collision) })
@@ -101,7 +104,8 @@ public static class ModelClipping
                     depth = MathF.Max(depth ?? 0, o.Depth);
                     (min, max) = (Vector3.Min(min, o.Min), Vector3.Max(max, o.Max));
                 }
-        // the meshes must really cross (or one be inside the other), a collision body is often fatter than the model
+        // the meshes must really cross: a collision body is often fatter than the model (a prop wholly inside another one is
+        // found only when they have collision models)
         var cross = TriangleCrossing.Find(a.Mesh, b.Mesh);
         if (cross is { } region)
         {
