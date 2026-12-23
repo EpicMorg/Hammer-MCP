@@ -6,7 +6,7 @@ namespace HammerMcp.Core.Maps;
 internal static class DisplacementSupport
 {
     /// <summary>A dispinfo block: Moves = where each point of the (2^power + 1) square grid goes, row by row.</summary>
-    internal readonly record struct Field(int Power, Vector3 Start, float Elevation, Vector3[] Moves);
+    internal readonly record struct Field(int Power, Vector3 Start, Vector3[] Moves);
 
     internal static Field Parse(string data)
     {
@@ -27,7 +27,7 @@ internal static class DisplacementSupport
             throw Invalid();
         int side = (1 << power) + 1;
         var start = Numbers(values.GetValueOrDefault(("", "startposition"))?.Trim('[', ']'), 3);
-        var elevation = Numbers(values.GetValueOrDefault(("", "elevation")) ?? "0", 1)[0];
+        // "elevation" is left out: the map compilers do not read it
         var moves = new Vector3[side * side];
         for (int i = 0; i < side; i++)
         {
@@ -40,7 +40,7 @@ internal static class DisplacementSupport
                 moves[i * side + j] = float.IsFinite(move.LengthSquared()) ? move : throw Invalid();
             }
         }
-        return new(power, new(start), elevation, moves);
+        return new(power, new(start), moves);
     }
 
     // Source's full-resolution tessellation fans each 2-by-2 block around its center.
@@ -63,7 +63,7 @@ internal static class DisplacementSupport
                 // A sideways displacement may fold or move the patch boundary. Don't infer support from its base rectangle.
                 if (move.X != 0 || move.Y != 0)
                     throw new InvalidDataException("The displacement moves sideways; its support footprint cannot be verified.");
-                vertices[i * side + j] = new(corners[corner] + row * i + col * j, field.Start.Z + field.Elevation + move.Z);
+                vertices[i * side + j] = new(corners[corner] + row * i + col * j, field.Start.Z + move.Z);
             }
         float height = float.NegativeInfinity;
         for (int r = 0; r < cells; r++)

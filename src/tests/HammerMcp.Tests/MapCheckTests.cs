@@ -226,6 +226,29 @@ public class MapCheckTests
         Assert.Null(ModelClipping.AgainstTerrain(P(V(240, 100, -90), V(272, 132, -50)), sheets, 1)); // a room below
     }
 
+    [Fact]
+    public void GroundThroughALargePlateIsFound()
+    {
+        var hill = DisplacementSheet.FromBrush(Terrain(2, V(0, 0, 0), V(256, 256, 64), (r, c) => r == 2 && c == 2 ? 40 : 0))!;
+        Vector3[] plate = [V(-900, -900, 80), V(900, -900, 80), V(0, 1500, 80)]; // the hill top is at 104, no corner is over the hill
+        var hit = ModelClipping.AgainstTerrain(new(9, "models/a.mdl", V(-900, -900, 80), V(900, 1500, 80), plate, ModelArea(plate), null, null), hill, 1)!;
+        Assert.Equal("terrain", hit.Kind);
+        Assert.InRange(hit.Depth!.Value, 5, 24);
+    }
+
+    [Fact]
+    public void DamagedAnimationIsAMalformedModel()
+    {
+        var mdl = new byte[1000];
+        void I(int at, int v) => BitConverter.TryWriteBytes(mdl.AsSpan(at), v);
+        I(156, 1); I(160, 240); I(244, -1);           // one bone
+        BitConverter.TryWriteBytes(mdl.AsSpan(240 + 56), 1f);
+        I(180, 1); I(184, 460); I(188, 1); I(192, 600); // one animation, one sequence
+        I(660, 100);
+        I(460 + 56, 5000);
+        Assert.Throws<InvalidDataException>(() => StudioPose.Read(mdl));
+    }
+
     private static float ModelArea(Vector3[] mesh) =>
         Enumerable.Range(0, mesh.Length / 3).Sum(i => Vector3.Cross(mesh[i * 3 + 1] - mesh[i * 3], mesh[i * 3 + 2] - mesh[i * 3]).Length() / 2);
 
