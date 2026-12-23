@@ -12,8 +12,8 @@
 <p align="center"><a href="README.md">English</a> · <b>Русский</b></p>
 
 <p align="center">
-  <img alt="status" src="https://img.shields.io/badge/status-beta-yellow">
-  <img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D6">
+  <a href="https://github.com/EpicMorg/Hammer-MCP/releases"><img alt="release" src="https://img.shields.io/github/v/release/EpicMorg/Hammer-MCP"></a>
+  <img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6">
   <img alt=".NET" src="https://img.shields.io/badge/.NET-10-512BD4">
   <img alt="MCP" src="https://img.shields.io/badge/MCP-Streamable%20HTTP-6f42c1">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-green">
@@ -45,19 +45,22 @@ Valve встроила в редактор 20 лет назад (`Worldcraft_She
 
 ## Что уже работает
 
-Проверено вживую на **[Hammer++](https://github.com/ficool2/HammerPlusPlus-Website) 8873** x64 ([TF2 Classified](https://store.steampowered.com/app/3545060/)) и x86 (мод на Source SDK 2013 SP), агентом с другой машины по локальной сети:
+Проверено вживую в Hammer++, стоковом Hammer многих игр, Source Level Editor, GoldSrc-Hammer и инструментах Source 2 ([что именно](#поддерживаемые-редакторы)), в том числе агентом с другой машины по локальной сети:
 
 | | |
 |---|---|
 | ✅ Создание точечных сущностей с keyvalues (`light`, `info_target`, `prop_dynamic` с моделью, …) | ✅ Вращение сущностей (крутящийся шкаф ~28 правок/с, Hammer не тормозит) |
 | ✅ Изменение keyvalues, удаление сущностей | ✅ Правки попадают в историю **undo** Hammer — Ctrl+Z работает |
 | ✅ Save / undo / redo / Run Map / Check for Problems через команды меню | ✅ Сводка карты из сохранённого `.vmf` (сущности, браши, классы, skybox…) |
-| ✅ Узнаёт запущенную сборку Hammer по хэшу (реестр из 183 известных сборок) | ✅ Авторизация по токену, по умолчанию только localhost |
+| ✅ Узнаёт запущенную сборку Hammer по хэшу (реестр из 199 известных сборок) | ✅ Авторизация по токену, по умолчанию только localhost |
 | ✅ Знание карты: сущности, outputs, граф логики, проверка по FGD игры | ✅ Компиляция собственными Run Map-последовательностями Hammer, разбор лога, путь утечки, сущности скомпилированного `.bsp` |
+| ✅ С адаптером: живое выделение, 3D-камера, чат и список подтверждения прямо в Hammer | ✅ Снимки вьюпортов; агент может осмотреть место с нескольких сторон |
+| ✅ Проверки карты: пропы в стенах, в рельефе и друг в друге, пересечения брашей, кубмапы | ✅ Живая правка брашей; расстановка пропов на поверхностях и на других пропах |
+| ✅ Source 2 (CS2, Dota 2): чтение `.vmap`, открытие карт, выделение сущностей, без внедрения | ✅ GoldSrc: карты, WAD, логи компиляции; выделение и камера |
 
 ### Скриншоты
 
-| Выбор процесса Hammer | Подключено: сборка, shell-канал | Живой лог демо |
+| Выбор процесса Hammer | Подключено: сборка, адаптер, shell-канал | Живой лог |
 |---|---|---|
 | <img src="docs/media/screenshot-1.png" width="260"> | <img src="docs/media/screenshot-2.png" width="260"> | <img src="docs/media/screenshot-3.png" width="260"> |
 
@@ -65,26 +68,30 @@ Valve встроила в редактор 20 лет назад (`Worldcraft_She
 
 Shell-канал есть во **всех стоковых Source-Hammer с 2006 года** и в **Hammer++ начиная со сборки 8867**;
 идентификаторы команд меню одинаковы во **всех 152 проанализированных сборках Source Hammer**. Начиная с релиза 0.9
-адаптер на сборках с известной раскладкой памяти читает и живое выделение, и 3D-камеру.
+адаптер на сборках с известной раскладкой памяти читает и живое выделение, и 3D-камеру, а с 1.0 может и двигать камеру (Source 1).
 
 | Редактор | Живые правки (shell) | Команды меню | Выделение и камера (адаптер, 0.9) | Файлы карт |
 |---|:---:|:---:|:---:|:---:|
 | [Hammer++](https://github.com/ficool2/HammerPlusPlus-Website) 8867+ (все игры, x86 и x64) | ✅ | ✅ | ✅ | ✅ |
 | Hammer++ ≤ 8866 | — | ✅ | ✅ | ✅ |
-| [Source Level Editor](https://developer.valvesoftware.com/wiki/Source_Level_Editor_(SLE)) 3.129 | ✅ | ✅ | ✅ | ✅ |
-| Стоковый Hammer, ветка 2013 и новее — Source SDK 2013 SP/MP, HL2, TF2, CS:S, HL1, GMod, … (x86 и x64) | ✅ | ✅ | ✅ ² | ✅ |
-| Стоковый Hammer, старые ветки — Orange Box, L4D/L4D2, Portal 2, Alien Swarm, CS:GO, … (EP1: выделение в работе) | ✅ | ✅ | ✅ ² | ✅ |
-| [Slammin' Hammer 5.2](https://developer.valvesoftware.com/wiki/Slammin'_Source_Map_Tools), Black Mesa, Nuclear Dawn | ✅ | ✅ | ✅ ¹ ² | ✅ |
-| [Strata](https://github.com/StrataSource) Hammer (Portal: Revolution, P2CE, …) | — | ✅ | — | ✅ |
-| Hammer Source 2 (CS2, Dota 2, …) — распознаётся, `.vmap` и FGD читаются, несохранённое состояние через VConsole2 | — | — | — | ✅ чтение |
+| [Source Level Editor](https://developer.valvesoftware.com/wiki/Source_Level_Editor_(SLE)) 2.104–3.129 | ✅ | ✅ | ✅ ¹ | ✅ |
+| Стоковый Hammer, ветка 2013 и новее — Source SDK 2013 SP/MP, HL2, TF2, CS:S, HL1, GMod, … (x86 и x64) | ✅ | ✅ | ✅ | ✅ |
+| Стоковый Hammer, старые ветки — Orange Box, L4D/L4D2, Portal 2, Alien Swarm, Insurgency, Kayf-Life, CS:GO, Episode One, … | ✅ | ✅ | ✅ ² | ✅ |
+| [Slammin' Hammer 5.2](https://developer.valvesoftware.com/wiki/Slammin'_Source_Map_Tools), Black Mesa, Nuclear Dawn | ✅ | ✅ | ✅ ² | ✅ |
+| [Strata](https://github.com/StrataSource) Hammer (Portal 2: Community Edition, Portal: Revolution) | ✅ ³ | ✅ | — | ✅ |
+| Hammer Source 2 (CS2, Dota 2, …) — без внедрения: чтение `.vmap` и FGD, несохранённое состояние, открытие карты, выделение по id | — | — | — ⁴ | ✅ чтение |
 | GoldSrc: Hammer 3.4 / 3.5 и его моды (Neon, Neo, CSM) | — | ✅ | ✅ | чтение RMF / MAP |
-| GoldSrc: Worldcraft 1.1–3.3; [J.A.C.K.](https://store.steampowered.com/app/496450/) | — | частично | — | чтение RMF / MAP |
+| GoldSrc: Worldcraft 3.3 | — | ✅ | ✅ | чтение RMF / MAP |
+| GoldSrc: Worldcraft 1.1–2.1; [J.A.C.K.](https://store.steampowered.com/app/496450/) | — | частично | — | чтение RMF / MAP |
 
-¹ Включая Nuclear Dawn.
-² Раскладка памяти выведена из бинарников, живая проверка впереди.
+¹ Адаптер включён только для 3.129.<br>
+² Большинство проверено вживую; у некоторых (Orange Box, CS:GO, Slammin', Black Mesa 2025 года и других) раскладка памяти
+выведена только из бинарников. Hammer из Episode One не запускается вне старого SDK Launcher.<br>
+³ Portal 2: Community Edition; в Portal: Revolution shell-канала нет.<br>
+⁴ Выделение читается через Windows UI Automation (`source2_ui`), без адаптера.
 
 Вживую пока проверены Hammer++ 8873 (x64 и x86), 8862, 8849 и 8846; стоковый Hammer из TF2 x64, HL2, Garry's Mod x86 / x64,
-CS:S x64, Nuclear Dawn, Portal 2, L4D, L4D2, Alien Swarm, Reactive Drop, Insurgency, Black Mesa и Source SDK Base 2013 MP; Strata Hammer из Portal 2: Community Edition (правки через shell); Source Level Editor 3.129; Valve Hammer Editor 3.4 и 3.5; Worldcraft 3.3;
+CS:S x64, Nuclear Dawn, Portal 2, L4D, L4D2, Alien Swarm, Reactive Drop, Insurgency, Kayf-Life, Black Mesa и Source SDK Base 2013 MP; Strata Hammer из Portal 2: Community Edition (правки через shell); Source Level Editor 3.129; Valve Hammer Editor 3.4 и 3.5; Worldcraft 3.3;
 CS2 и Dota 2; остальное — статический анализ бинарников. Подробно по сборкам, что проверено вживую, а что нет:
 **[таблица поддержки редакторов](docs/editors.ru.md)**. Отчёты по другим сборкам очень приветствуются.
 
@@ -137,8 +144,12 @@ CS2 и Dota 2; остальное — статический анализ бин
 | `run_compile` | Запускает одну из этих последовательностей (vbsp / vvis / vrad, копирование .bsp); только в режимах с правками |
 | `create_entity` | Точечная сущность в x y z, с keyvalues |
 | `set_keyvalue` · `rotate_entity` · `delete_entity` | Правка сущности заданного класса в заданной точке |
-| `list_live_brushes` | Несохранённая геометрия Source 1: ID брашей, их сущности, материалы и границы по точкам плоскостей |
+| `list_live_brushes` · `get_live_brush_faces` | Несохранённая геометрия Source 1: ID брашей, их сущности, материалы и границы по точкам плоскостей; грани одного браша с осями текстур |
 | `move_brush` · `scale_brush` · `delete_brush` | Правка одного браша по LIVE ID или по текущему выделению |
+| `place_prop_on_surface` · `place_prop_on_prop` | Поставить `prop_static` на браш, дисплейсмент или другой проп |
+| `preview_generated_section` · `save_generated_section` · `insert_brush_section` | Секции из брашей, написанные агентом: проверить, сохранить рядом с картой, вставить в открытую карту (Hammer++; заменяет буфер обмена, только с явного разрешения) |
+| `check_brush_clearance` | Свободен ли от брашей прямой проход для игрока (Hammer++, несохранённая карта) |
+| `focus_3d_on_selection` | Навести 3D-виды на выделенное |
 | `save_map` · `undo` · `redo` | Команды меню Hammer |
 | `open_run_map_dialog` · `open_check_for_problems` | Открыть эти диалоги Hammer для пользователя |
 | `find_assets` | Найти модели, материалы, текстуры, звуки, имена звуковых скриптов, спрайты, частицы по имени в файлах игры и VPK (GoldSrc: файлы и текстуры / декали из WAD); возвращает, что писать в сущность |
@@ -146,7 +157,7 @@ CS2 и Dota 2; остальное — статический анализ бин
 | `pending_changes` | Режим подтверждения: что ждёт решения пользователя и что он решил |
 | `hammer_selection` · `hammer_camera` (0.9) | С адаптером: что выделено в Hammer прямо сейчас (сущности с keyvalues, браши с гранями и текстурами) и куда смотрит 3D-вид |
 | `hammer_ui` (0.9) | Что известно об интерфейсе подключённого Hammer: id меню и диалогов, проверенные пошаговые рецепты |
-| `check_model_clipping` (1.0) | Сохранённая карта Source 1: пропы, которые входят в браши, дисплейсменты или друг в друга, по треугольникам самой модели и её коллизии: утоплен целиком, насквозь, частично, на какую глубину |
+| `check_model_clipping` (1.0) | Сохранённая карта Source 1: пропы, которые входят в браши, дисплейсменты или друг в друга, по треугольникам самой модели и её коллизии: утоплен целиком, насквозь, частично, спрятан под землёй, на какую глубину |
 | `check_brush_overlaps` (1.0) | Сохранённая карта Source 1: дубли брашей, браши внутри других, пересечения и их глубина |
 | `check_cubemaps` (1.0) | `env_cubemap`: внутри стены, два в одной точке, потерянные грани и параллакс-коррекция всех трёх видов: `boxmin` / `boxmax` (Black Mesa), `parallax_obb` (Mapbase, Strata) и `comp_cubemap_parallax` (HammerAddons, Reactive Drop) |
 | `look_around` · `hammer_look_at` (1.0) | С адаптером: снимки места с нескольких сторон, камера потом возвращается; или навести камеру туда для пользователя |
@@ -162,9 +173,19 @@ CS2 и Dota 2; остальное — статический анализ бин
 
 Чтобы агент мог посмотреть на карту, вызовите `viewport_capture` в OMP или другом клиенте с поддержкой изображений
 (например, `{"views":"all","maxSize":1024}`). Снимок показывает несохранённые правки, не меняя карту, камеру и
-режим отображения. Не сворачивайте Hammer. Если Valve Hammer не отдаёт 3D-кадр, выведите его на передний план
-и наведите камеру на карту. Требуется Windows 10 версии 1607 или новее. Снимок не включает рабочий стол.
+режим отображения. Hammer может оставаться в фоне, но не свёрнутым. Требуется Windows 10 версии 1607 или новее. Снимок не включает рабочий стол.
 В режиме Advanced инструмент недоступен.
+
+### Проверка карты (1.0)
+
+`check_model_clipping`, `check_brush_overlaps` и `check_cubemaps` читают сохранённый `.vmf` и модели игры, адаптер им не нужен.
+Обычный порядок: запустить проверку, осмотреть находку через `look_around` (середина её `min` / `max`; здесь адаптер нужен),
+затем исправить или показать пользователю через `hammer_look_at`.
+
+- Виды находок `check_model_clipping`, от худших: `buried`, `through`, `sunk` (браши), `prop` (два пропа), `terrain` (входит в
+  дисплейсмент), `under` (спрятан прямо под ним), `collision` (касаются только коллизии), `box` (модель не удалось прочитать).
+- Камни и деревья обычно утоплены в землю нарочно, поэтому на открытой карте находок `terrain` много.
+- Модели берутся в первом кадре первой анимации; другая `DefaultAnim` не учитывается.
 
 ### LIVE-правки брашей в Valve Hammer и Hammer++
 
@@ -188,7 +209,7 @@ CS2 и Dota 2; остальное — статический анализ бин
 агента, статус, отключение. Работаете в OpenCode? Вкладка **OpenCode** в приложении отправляет строки чата в сессию
 OpenCode, и агент там просыпается и отвечает. **Disconnect** выгружает адаптер, Hammer продолжает работать. Начиная с 0.9
 на сборках с известной раскладкой памяти адаптер также читает **живое выделение** и **3D-камеру** (`hammer_selection`,
-`hammer_camera`) — см. [таблицу поддержки редакторов](docs/editors.ru.md). Папка `native` из архива должна лежать рядом с `hammer-mcp.exe`.
+`hammer_camera`), а с 1.0 может двигать камеру (`look_around`, `hammer_look_at`) — см. [таблицу поддержки редакторов](docs/editors.ru.md). Папка `native` из архива должна лежать рядом с `hammer-mcp.exe`.
 
 ### Ограничения shell-канала
 
@@ -231,7 +252,7 @@ cd src
 dotnet build HammerMcp.sln
 dotnet test --solution HammerMcp.sln
 ```
-.NET 10 SDK. Приложение и сервер — `net10.0-windows` (собираются и на Linux через `EnableWindowsTargeting`, запускаются на Windows 10/11 x64).
+.NET 10 SDK. Приложение и сервер — `net10.0-windows` (собираются и на Linux через `EnableWindowsTargeting`, запускаются на Windows 10/11).
 
 ```
 src/src/HammerMcp.Core      форматы (VMF с outputs, RMF/MAP через Sledge, терпимый парсер FGD с расширениями
@@ -251,12 +272,14 @@ src/native/                 C++ инжектор и адаптер (CMake; MSVC 
 - [x] Shell-канал: сущности, keyvalues, вращение, удаление · команды меню · реестр сборок · приложение в трее · сеть + токен
 - [x] Чтение карты: сущности, outputs, граф логики; справочник FGD по игровому конфигу Hammer; проверка карты; защита от неоднозначной адресации перед правками
 - [x] Компиляция: Run Map-последовательности Hammer, run_compile, разбор логов, путь утечки; проверка ассетов по gameinfo.txt + VPK
-- [x] Релизы 0.1 – 0.8: однофайловые сборки `win-x64` и `win-x86` — см. [CHANGELOG.ru.md](CHANGELOG.ru.md)
+- [x] Релизы начиная с 0.1: однофайловые сборки `win-x64` и `win-x86` — см. [CHANGELOG.ru.md](CHANGELOG.ru.md)
 - [x] Адаптер, слой 1 (0.7): меню MCP в Hammer, чат, живой журнал, список подтверждения
 - [x] Адаптер, слой 2 (0.9): живое чтение выделения и 3D-камеры (раскладки памяти по сборкам; Hammer++, стоковый Source Hammer всех веток начиная с Orange Box, SLE, GoldSrc 3.4 / 3.5)
-- [ ] Слой 2 для Episode One; живые проверки статических раскладок; док-панели в Hammer
-- [ ] Картинки вьюпортов, живая правка брашей, аудит видимости BSP (из [форка HammerOMP-MCP](https://github.com/EpicMorg/Hammer-MCP/issues/1))
-- [x] Проверки кубмапов, проникновения моделей и пересечения брашей с осмотром через камеру
+- [x] Картинки вьюпортов, живая правка брашей, аудит видимости BSP (из [форка HammerOMP-MCP](https://github.com/EpicMorg/Hammer-MCP/issues/1))
+- [x] Source 2 без внедрения (0.9.1): открыть карту, выделить, прочитать выделение и сообщения
+- [x] Проверки кубмапов, проникновения моделей и пересечения брашей с осмотром через камеру (1.0)
+- [x] Новое окно с темой VGUI (1.0)
+- [ ] Живые проверки раскладок, найденных статикой; док-панели в Hammer
 
 ## Релизы
 
