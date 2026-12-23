@@ -16,7 +16,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x460",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x400",
         "solid.vtable": "0x9adb60", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x360", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x97e818", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x97e818", "view3d.camera": "0x108", "doc.setCamera": "0xd3cc0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "notes": "Also shipped by TF2 Classified's toolslauncher. No 'modified' marker in the title. Memory layout (Source reader): derived statically (Linux agent, 2026-11-16); checked live 2026-11-20: selection (solid faces/texture/bounds, entity class/origin/keyvalues) and camera (doc views at 0x58, camera = [[view3d + 0x108]] found by a memory diff, position at 0, row-major view matrix at 0x3c; mouse wheel = +60 along forward)."
     },
@@ -32,7 +32,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x8675fc", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f8", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x8496e0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x8496e0", "view3d.camera": "0x98", "doc.setCamera": "0xe2890", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "injectAdapter": "menu"
     },
@@ -50,7 +50,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x5d811c", "solid.faces": "0x110", "solid.faceCount": "0x11c",
         "face.size": "0x200", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x5c3c20", "view3d.camera": "0x94", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x5c3c20", "view3d.camera": "0x94", "doc.setCamera": "0xbe530", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -68,7 +68,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x5d6dc0", "solid.faces": "0x110", "solid.faceCount": "0x11c",
         "face.size": "0x200", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x5c28b0", "view3d.camera": "0x94", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x5c28b0", "view3d.camera": "0x94", "doc.setCamera": "0xbd6b0", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -86,7 +86,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x5d811c", "solid.faces": "0x110", "solid.faceCount": "0x11c",
         "face.size": "0x200", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x5c3c20", "view3d.camera": "0x94", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x5c3c20", "view3d.camera": "0x94", "doc.setCamera": "0xbe620", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -104,7 +104,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x5d79f8", "solid.faces": "0x110", "solid.faceCount": "0x11c",
         "face.size": "0x200", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x5c3260", "view3d.camera": "0x94", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x5c3260", "view3d.camera": "0x94", "doc.setCamera": "0xc1b10", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -122,7 +122,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x5d790c", "solid.faces": "0x110", "solid.faceCount": "0x11c",
         "face.size": "0x200", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x5c3160", "view3d.camera": "0x94", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x5c3160", "view3d.camera": "0x94", "doc.setCamera": "0xc1900", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -140,7 +140,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x5d8988", "solid.faces": "0x110", "solid.faceCount": "0x11c",
         "face.size": "0x200", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x5c41f0", "view3d.camera": "0x94", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x5c41f0", "view3d.camera": "0x94", "doc.setCamera": "0xc1a70", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -158,7 +158,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x5daa58", "solid.faces": "0x110", "solid.faceCount": "0x11c",
         "face.size": "0x200", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x5c63a0", "view3d.camera": "0x94", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x5c63a0", "view3d.camera": "0x94", "doc.setCamera": "0xc26c0", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -176,7 +176,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x5da97c", "solid.faces": "0x110", "solid.faceCount": "0x11c",
         "face.size": "0x200", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x5c62b0", "view3d.camera": "0x94", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x5c62b0", "view3d.camera": "0x94", "doc.setCamera": "0xc24b0", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -194,7 +194,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x5da9f8", "solid.faces": "0x110", "solid.faceCount": "0x11c",
         "face.size": "0x200", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x5c6340", "view3d.camera": "0x94", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x5c6340", "view3d.camera": "0x94", "doc.setCamera": "0xc2620", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -212,7 +212,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x5daa18", "solid.faces": "0x110", "solid.faceCount": "0x11c",
         "face.size": "0x200", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x5c6380", "view3d.camera": "0x94", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x5c6380", "view3d.camera": "0x94", "doc.setCamera": "0xc26b0", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -230,7 +230,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x5da94c", "solid.faces": "0x110", "solid.faceCount": "0x11c",
         "face.size": "0x200", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x5c62a0", "view3d.camera": "0x94", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x5c62a0", "view3d.camera": "0x94", "doc.setCamera": "0xc24a0", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -248,7 +248,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x5da9b8", "solid.faces": "0x110", "solid.faceCount": "0x11c",
         "face.size": "0x200", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x5c6320", "view3d.camera": "0x94", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x5c6320", "view3d.camera": "0x94", "doc.setCamera": "0xc2610", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -264,7 +264,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x706ae8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f08f0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f08f0", "view3d.camera": "0x98", "doc.setCamera": "0xd7350", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -280,7 +280,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x706ae8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f08f0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f08f0", "view3d.camera": "0x98", "doc.setCamera": "0xd7340", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -296,7 +296,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x74ade8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x734480", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x734480", "view3d.camera": "0x98", "doc.setCamera": "0xa2ec0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -312,7 +312,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x705ad8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6ef8e0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6ef8e0", "view3d.camera": "0x98", "doc.setCamera": "0xd7380", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -328,7 +328,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x706ae8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f08f0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f08f0", "view3d.camera": "0x98", "doc.setCamera": "0xd7350", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -344,7 +344,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x705ae8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6ef8f0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6ef8f0", "view3d.camera": "0x98", "doc.setCamera": "0xd7340", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -360,7 +360,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x74add8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x734480", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x734480", "view3d.camera": "0x98", "doc.setCamera": "0xa2ec0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -376,7 +376,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x705ad8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6ef8e0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6ef8e0", "view3d.camera": "0x98", "doc.setCamera": "0xd7380", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -392,7 +392,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x706bd8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f09e0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f09e0", "view3d.camera": "0x98", "doc.setCamera": "0xd7580", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -408,7 +408,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x706be8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f09f0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f09f0", "view3d.camera": "0x98", "doc.setCamera": "0xd7570", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -424,7 +424,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x74aee8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x734590", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x734590", "view3d.camera": "0x98", "doc.setCamera": "0xa30f0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -440,7 +440,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x705bd8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6ef9e0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6ef9e0", "view3d.camera": "0x98", "doc.setCamera": "0xd75b0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -456,7 +456,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x706bd8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f09e0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f09e0", "view3d.camera": "0x98", "doc.setCamera": "0xd7780", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -472,7 +472,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x706be8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f09f0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f09f0", "view3d.camera": "0x98", "doc.setCamera": "0xd7770", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -488,7 +488,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x74aee8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x734590", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x734590", "view3d.camera": "0x98", "doc.setCamera": "0xa32e0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -504,7 +504,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x705bd8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6ef9e0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6ef9e0", "view3d.camera": "0x98", "doc.setCamera": "0xd77b0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -520,7 +520,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x70bc68", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f5a40", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f5a40", "view3d.camera": "0x98", "doc.setCamera": "0xd7aa0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -536,7 +536,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x70bc68", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f5a40", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f5a40", "view3d.camera": "0x98", "doc.setCamera": "0xd7a80", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -552,7 +552,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x74ff78", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7395f0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7395f0", "view3d.camera": "0x98", "doc.setCamera": "0xa36a0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -568,7 +568,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x70ac58", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f4a30", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f4a30", "view3d.camera": "0x98", "doc.setCamera": "0xd7ad0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -584,7 +584,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x70bc48", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f5a20", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f5a20", "view3d.camera": "0x98", "doc.setCamera": "0xd7a10", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -600,7 +600,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x70ac58", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f4a30", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f4a30", "view3d.camera": "0x98", "doc.setCamera": "0xd79f0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -616,7 +616,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x74ff68", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7395e0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7395e0", "view3d.camera": "0x98", "doc.setCamera": "0xa35c0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -632,7 +632,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x70ac48", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f4a20", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f4a20", "view3d.camera": "0x98", "doc.setCamera": "0xd7a40", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -648,7 +648,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x70bc18", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f5a30", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f5a30", "view3d.camera": "0x98", "doc.setCamera": "0xd7a70", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -664,7 +664,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x70ac18", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f4a30", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f4a30", "view3d.camera": "0x98", "doc.setCamera": "0xd7a50", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -680,7 +680,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x74ff18", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7395e0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7395e0", "view3d.camera": "0x98", "doc.setCamera": "0xa3620", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -696,7 +696,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x70ac08", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f4a20", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f4a20", "view3d.camera": "0x98", "doc.setCamera": "0xd7aa0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -712,7 +712,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x70d0e8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f6b50", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f6b50", "view3d.camera": "0x98", "doc.setCamera": "0xd7ea0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -728,7 +728,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x70d0e8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f6b50", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f6b50", "view3d.camera": "0x98", "doc.setCamera": "0xd7e80", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -744,7 +744,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x752488", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x73b710", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x73b710", "view3d.camera": "0x98", "doc.setCamera": "0xa3ae0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -760,7 +760,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x70c0e8", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x6f5b50", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x6f5b50", "view3d.camera": "0x98", "doc.setCamera": "0xd7ed0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -776,7 +776,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x71d030", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7065e0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7065e0", "view3d.camera": "0x98", "doc.setCamera": "0xe45c0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -792,7 +792,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x71d030", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7065e0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7065e0", "view3d.camera": "0x98", "doc.setCamera": "0xe45a0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -808,7 +808,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x761400", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x74a1c0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x74a1c0", "view3d.camera": "0x98", "doc.setCamera": "0xb01f0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -824,7 +824,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x71c020", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7055d0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7055d0", "view3d.camera": "0x98", "doc.setCamera": "0xe45f0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -840,7 +840,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x71d0c0", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7065e0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7065e0", "view3d.camera": "0x98", "doc.setCamera": "0xe4920", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -856,7 +856,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x71d0c0", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7065e0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7065e0", "view3d.camera": "0x98", "doc.setCamera": "0xe4900", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -872,7 +872,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x761490", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x74a1c0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x74a1c0", "view3d.camera": "0x98", "doc.setCamera": "0xb0550", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -888,7 +888,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x71c0b0", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7055d0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7055d0", "view3d.camera": "0x98", "doc.setCamera": "0xe4950", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -904,7 +904,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x76d7c0", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x751d40", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x751d40", "view3d.camera": "0x98", "doc.setCamera": "0xd9010", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -920,7 +920,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x76d7c0", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x751d40", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x751d40", "view3d.camera": "0x98", "doc.setCamera": "0xd8ff0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -936,7 +936,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x7e7ad0", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7cb880", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7cb880", "view3d.camera": "0x98", "doc.setCamera": "0xa4c00", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -952,7 +952,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x76c7b0", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x750d30", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x750d30", "view3d.camera": "0x98", "doc.setCamera": "0xd9040", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -968,7 +968,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x76d7e0", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x751d50", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x751d50", "view3d.camera": "0x98", "doc.setCamera": "0xd9060", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -984,7 +984,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x76d7e0", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x751d50", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x751d50", "view3d.camera": "0x98", "doc.setCamera": "0xd9040", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "notes": "Memory layout (Source reader): derived statically from the code (Linux agent, 2026-11-16); selection checked live and camera found live by memory diff (Windows agent, 2026-11-20): doc views CPtrList at 0x2c, camera = [[view3d + 0x98]], position at 0, row-major view matrix at 0x3c (rows right, up, -forward).",
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
@@ -1001,7 +1001,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x7e7b00", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7cb8a0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7cb8a0", "view3d.camera": "0x98", "doc.setCamera": "0xa4c90", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1017,7 +1017,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x76c7e0", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x750d50", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x750d50", "view3d.camera": "0x98", "doc.setCamera": "0xd9090", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1033,7 +1033,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x775b00", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x759d40", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x759d40", "view3d.camera": "0x98", "doc.setCamera": "0xdb790", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1049,7 +1049,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x774af0", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x758d40", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x758d40", "view3d.camera": "0x98", "doc.setCamera": "0xdb770", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1065,7 +1065,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x7efe90", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7d38f0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7d38f0", "view3d.camera": "0x98", "doc.setCamera": "0xa73e0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1081,7 +1081,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x783b50", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x767d80", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x767d80", "view3d.camera": "0x98", "doc.setCamera": "0xd7160", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1097,7 +1097,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x77fe50", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x763e20", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x763e20", "view3d.camera": "0x98", "doc.setCamera": "0xe0c70", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1113,7 +1113,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x77ee30", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x762e10", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x762e10", "view3d.camera": "0x98", "doc.setCamera": "0xe0c50", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1129,7 +1129,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x7fa1d0", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7dd9c0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7dd9c0", "view3d.camera": "0x98", "doc.setCamera": "0xaca10", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1145,7 +1145,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x124", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x42c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x20", "kv.value": "0x2c", "kv.valueLength": "0x400",
         "solid.vtable": "0x78de80", "solid.faces": "0x130", "solid.faceCount": "0x13c", "face.size": "0x2d8", "face.texture": "0x18", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x771e50", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x771e50", "view3d.camera": "0x98", "doc.setCamera": "0xdc660", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1161,7 +1161,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x434",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x28", "kv.value": "0x34", "kv.valueLength": "0x400",
         "solid.vtable": "0x8038a4", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f4", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7e6c90", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7e6c90", "view3d.camera": "0x98", "doc.setCamera": "0xde780", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1177,7 +1177,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x434",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x28", "kv.value": "0x34", "kv.valueLength": "0x400",
         "solid.vtable": "0x8038a4", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f4", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7e6c90", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7e6c90", "view3d.camera": "0x98", "doc.setCamera": "0xde740", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1193,7 +1193,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x438",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x28", "kv.value": "0x38", "kv.valueLength": "0x400",
         "solid.vtable": "0x943868", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x358", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x915d08", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x915d08", "view3d.camera": "0x108", "doc.setCamera": "0xcf6c0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1209,7 +1209,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x434",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x28", "kv.value": "0x34", "kv.valueLength": "0x400",
         "solid.vtable": "0x87f664", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f4", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x862a00", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x862a00", "view3d.camera": "0x98", "doc.setCamera": "0xa9580", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1225,7 +1225,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x438",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x28", "kv.value": "0x38", "kv.valueLength": "0x400",
         "solid.vtable": "0x934830", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x358", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x906c58", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x906c58", "view3d.camera": "0x108", "doc.setCamera": "0xcfe90", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1241,7 +1241,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x434",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x28", "kv.value": "0x34", "kv.valueLength": "0x400",
         "solid.vtable": "0x7d7c3c", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f4", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7ba208", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7ba208", "view3d.camera": "0x98", "doc.setCamera": "0xaae90", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1257,7 +1257,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x434",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x28", "kv.value": "0x34", "kv.valueLength": "0x400",
         "solid.vtable": "0x7d7c3c", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f4", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7ba208", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7ba208", "view3d.camera": "0x98", "doc.setCamera": "0xaae70", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1273,7 +1273,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x438",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x28", "kv.value": "0x38", "kv.valueLength": "0x400",
         "solid.vtable": "0x9331c0", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x358", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x904350", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x904350", "view3d.camera": "0x108", "doc.setCamera": "0xc91c0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1289,7 +1289,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x434",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x28", "kv.value": "0x34", "kv.valueLength": "0x400",
         "solid.vtable": "0x882c1c", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f4", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x865080", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x865080", "view3d.camera": "0x98", "doc.setCamera": "0xa5ec0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1305,7 +1305,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x438",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x28", "kv.value": "0x38", "kv.valueLength": "0x400",
         "solid.vtable": "0x924178", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x358", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x8f52a0", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x8f52a0", "view3d.camera": "0x108", "doc.setCamera": "0xc99a0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1321,7 +1321,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x434",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x28", "kv.value": "0x34", "kv.valueLength": "0x400",
         "solid.vtable": "0x7d9eec", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f4", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7bc278", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7bc278", "view3d.camera": "0x98", "doc.setCamera": "0xaaaa0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1337,7 +1337,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x434",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x28", "kv.value": "0x34", "kv.valueLength": "0x400",
         "solid.vtable": "0x7d9eec", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f4", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x7bc278", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x7bc278", "view3d.camera": "0x98", "doc.setCamera": "0xaaa60", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1353,7 +1353,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x438",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x28", "kv.value": "0x38", "kv.valueLength": "0x400",
         "solid.vtable": "0x936480", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x358", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x907348", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x907348", "view3d.camera": "0x108", "doc.setCamera": "0xca150", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1369,7 +1369,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x434",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x28", "kv.value": "0x34", "kv.valueLength": "0x400",
         "solid.vtable": "0x884e9c", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f4", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x867090", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x867090", "view3d.camera": "0x98", "doc.setCamera": "0xa5aa0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1385,7 +1385,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x438",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x28", "kv.value": "0x38", "kv.valueLength": "0x400",
         "solid.vtable": "0x927448", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x358", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x8f8298", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x8f8298", "view3d.camera": "0x108", "doc.setCamera": "0xca910", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1401,7 +1401,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x434",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x28", "kv.value": "0x34", "kv.valueLength": "0x400",
         "solid.vtable": "0x84d54c", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f4", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x82f3f8", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x82f3f8", "view3d.camera": "0x98", "doc.setCamera": "0xe0410", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1417,7 +1417,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x434",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x28", "kv.value": "0x34", "kv.valueLength": "0x400",
         "solid.vtable": "0x84d53c", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f4", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x82f3f8", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x82f3f8", "view3d.camera": "0x98", "doc.setCamera": "0xe03d0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1433,7 +1433,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x460",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x400",
         "solid.vtable": "0x994ee8", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x358", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x9655d8", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x9655d8", "view3d.camera": "0x108", "doc.setCamera": "0xd4260", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1449,7 +1449,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x434",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x28", "kv.value": "0x34", "kv.valueLength": "0x400",
         "solid.vtable": "0x8ca4ec", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f4", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x8ac210", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x8ac210", "view3d.camera": "0x98", "doc.setCamera": "0xab2b0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1465,7 +1465,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x460",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x400",
         "solid.vtable": "0x991e30", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x358", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x9624a8", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x9624a8", "view3d.camera": "0x108", "doc.setCamera": "0xd3ce0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt", "notes": "Release 8868_hotfix2."
     },
@@ -1481,7 +1481,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x8530dc", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f0", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x835320", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x835320", "view3d.camera": "0x98", "doc.setCamera": "0xe0cc0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1497,7 +1497,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x85312c", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f0", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x835370", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x835370", "view3d.camera": "0x98", "doc.setCamera": "0xe0d90", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1513,7 +1513,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x460",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x400",
         "solid.vtable": "0x994638", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x358", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x965468", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x965468", "view3d.camera": "0x108", "doc.setCamera": "0xd4550", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1529,7 +1529,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x8cc104", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f0", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x8ae1c0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x8ae1c0", "view3d.camera": "0x98", "doc.setCamera": "0xab3a0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1545,7 +1545,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x8d01a4", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f0", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x8b2220", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x8b2220", "view3d.camera": "0x98", "doc.setCamera": "0xab3f0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1561,7 +1561,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x460",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x400",
         "solid.vtable": "0x991630", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x358", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x962488", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x962488", "view3d.camera": "0x108", "doc.setCamera": "0xd4010", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1577,7 +1577,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x85133c", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f8", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x8334e0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x8334e0", "view3d.camera": "0x98", "doc.setCamera": "0xe1cc0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1593,7 +1593,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x85138c", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f8", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x833530", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x833530", "view3d.camera": "0x98", "doc.setCamera": "0xe1d90", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1609,7 +1609,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x460",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x400",
         "solid.vtable": "0x9948e0", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x360", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x965638", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x965638", "view3d.camera": "0x108", "doc.setCamera": "0xd53e0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1625,7 +1625,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x8ca344", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f8", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x8ac370", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x8ac370", "view3d.camera": "0x98", "doc.setCamera": "0xac470", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1641,7 +1641,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x8cf3f4", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f8", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x8b13e0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x8b13e0", "view3d.camera": "0x98", "doc.setCamera": "0xac4a0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1657,7 +1657,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x460",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x400",
         "solid.vtable": "0x993870", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x360", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x964628", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x964628", "view3d.camera": "0x108", "doc.setCamera": "0xd5390", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1673,7 +1673,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x85c32c", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f8", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x83e4d0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x83e4d0", "view3d.camera": "0x98", "doc.setCamera": "0xe2270", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1689,7 +1689,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x85b37c", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f8", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x83d520", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x83d520", "view3d.camera": "0x98", "doc.setCamera": "0xe2320", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1705,7 +1705,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x460",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x400",
         "solid.vtable": "0x99d908", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x360", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x96e628", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x96e628", "view3d.camera": "0x108", "doc.setCamera": "0xd3330", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1721,7 +1721,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x8d5374", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f8", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x8b73a0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x8b73a0", "view3d.camera": "0x98", "doc.setCamera": "0xac8a0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1737,7 +1737,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x460",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x400",
         "solid.vtable": "0x9b09c0", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x360", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x981678", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x981678", "view3d.camera": "0x108", "doc.setCamera": "0xd4e80", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1753,7 +1753,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x8da424", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f8", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x8bc410", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x8bc410", "view3d.camera": "0x98", "doc.setCamera": "0xac8d0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1769,7 +1769,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x460",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x400",
         "solid.vtable": "0x99e8a0", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x360", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x96f618", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x96f618", "view3d.camera": "0x108", "doc.setCamera": "0xd35b0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1785,7 +1785,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x8675ac", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f8", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x849690", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x849690", "view3d.camera": "0x98", "doc.setCamera": "0xe27f0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1801,7 +1801,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x8675fc", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f8", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x8496e0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x8496e0", "view3d.camera": "0x98", "doc.setCamera": "0xe28b0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1817,7 +1817,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x460",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x400",
         "solid.vtable": "0x9acc08", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x360", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x97d838", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x97d838", "view3d.camera": "0x108", "doc.setCamera": "0xd3b60", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1833,7 +1833,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x8e05b4", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f8", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x8c2530", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x8c2530", "view3d.camera": "0x98", "doc.setCamera": "0xacd50", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1849,7 +1849,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x460",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x400",
         "solid.vtable": "0x9adb60", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x360", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x97e818", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x97e818", "view3d.camera": "0x108", "doc.setCamera": "0xd3cc0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1865,7 +1865,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x8e5674", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f8", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x8c75a0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x8c75a0", "view3d.camera": "0x98", "doc.setCamera": "0xacd80", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1881,7 +1881,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x8675ac", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f8", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x849690", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x849690", "view3d.camera": "0x98", "doc.setCamera": "0xe27e0", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1897,7 +1897,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x198", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x460",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x400",
         "solid.vtable": "0x9acc08", "solid.faces": "0x1a0", "solid.faceCount": "0x1b0", "face.size": "0x360", "face.texture": "0x58", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x97d838", "view3d.camera": "0x108", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x97d838", "view3d.camera": "0x108", "doc.setCamera": "0xd3b60", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1913,7 +1913,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x8e05b4", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f8", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x8c2530", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x8c2530", "view3d.camera": "0x98", "doc.setCamera": "0xacd40", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1929,7 +1929,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x134", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x45c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x400",
         "solid.vtable": "0x8e5674", "solid.faces": "0x140", "solid.faceCount": "0x14c", "face.size": "0x2f8", "face.texture": "0x30", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x8c75a0", "view3d.camera": "0x98", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x8c75a0", "view3d.camera": "0x98", "doc.setCamera": "0xacd70", "camera.indirect": "0x1", "camera.position": "0x0", "camera.matrix": "0x3c", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/hammerplusplus/hammerplusplus_gameconfig.txt"
     },
@@ -1947,7 +1947,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x47a210", "solid.faceBlocks": "0xe0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x23c",
         "face.size": "0x1c8", "face.texture": "0x20", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x464c84", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x464c84", "view3d.camera": "0x8c", "doc.setCamera": "0xc6150", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/level_editor/cfg/GameConfig.txt",
       "notes": "Standard and nomanifest releases share the editor DLL. Standard edition tested on Windows: shell session, version check, entity create/delete, x86 adapter connection, selection and Send selection for four point entities. Re-checked live 2026-11-23: shell create / set keyvalue / delete, adapter + MCP menu, selection incl. a brush (faces, texture, bounds); camera found by a memory diff: doc views at 0x2c, camera = [view3d + 0x8c] (direct, the camera has a vtable), row-major view matrix at 0x4, position at 0x44; mouse wheel = +60 along forward."
@@ -1963,7 +1963,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xdc", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0",
         "kv.right": "0x2", "kv.nodeSize": "0x25c", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x463de0", "solid.faceBlocks": "0xd8", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x234", "face.size": "0x1c0", "face.texture": "0x18",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x44eeac", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x44eeac", "view3d.camera": "0x8c", "doc.setCamera": "0xc18f0", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/level_editor/cfg/GameConfig.txt",
@@ -1980,7 +1980,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xdc", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0",
         "kv.right": "0x2", "kv.nodeSize": "0x25c", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x463de0", "solid.faceBlocks": "0xd8", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x234", "face.size": "0x1c0", "face.texture": "0x18",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x44eeac", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x44eeac", "view3d.camera": "0x8c", "doc.setCamera": "0xc18f0", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/level_editor/cfg/GameConfig.txt",
@@ -1997,7 +1997,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xdc", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0",
         "kv.right": "0x2", "kv.nodeSize": "0x25c", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x463de0", "solid.faceBlocks": "0xd8", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x234", "face.size": "0x1c0", "face.texture": "0x18",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x44eeac", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x44eeac", "view3d.camera": "0x8c", "doc.setCamera": "0xc18f0", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/level_editor/cfg/GameConfig.txt",
@@ -2014,7 +2014,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xe4", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0",
         "kv.right": "0x2", "kv.nodeSize": "0x25c", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x4f9880", "solid.faceBlocks": "0xe0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x23c", "face.size": "0x1c8", "face.texture": "0x20",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x4e45d4", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x4e45d4", "view3d.camera": "0x8c", "doc.setCamera": "0xca330", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/level_editor/cfg/GameConfig.txt",
@@ -2031,7 +2031,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xe4", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0",
         "kv.right": "0x2", "kv.nodeSize": "0x25c", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x4f9880", "solid.faceBlocks": "0xe0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x23c", "face.size": "0x1c8", "face.texture": "0x20",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x4e45d4", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x4e45d4", "view3d.camera": "0x8c", "doc.setCamera": "0xca330", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/level_editor/cfg/GameConfig.txt",
@@ -2048,7 +2048,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xe4", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0",
         "kv.right": "0x2", "kv.nodeSize": "0x25c", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x476ea0", "solid.faceBlocks": "0xe0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x23c", "face.size": "0x1c8", "face.texture": "0x20",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x461b74", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x461b74", "view3d.camera": "0x8c", "doc.setCamera": "0xc5400", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/level_editor/cfg/GameConfig.txt",
@@ -2065,7 +2065,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xe4", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.left": "0x0",
         "kv.right": "0x2", "kv.nodeSize": "0x25c", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x476ea0", "solid.faceBlocks": "0xe0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x23c", "face.size": "0x1c8", "face.texture": "0x20",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x461b74", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x461b74", "view3d.camera": "0x8c", "doc.setCamera": "0xc5400", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/level_editor/cfg/GameConfig.txt",
@@ -2085,7 +2085,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x3a671c", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c",
         "face.size": "0x1bc", "face.texture": "0x14", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x394a38", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x394a38", "view3d.camera": "0x8c", "doc.setCamera": "0xa6020", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt",
       "notes": "Source SDK Base 2013 Singleplayer, 'upcoming' beta. Also shipped by many SP mods (Entropy: Zero, Prospekt, ...)."
@@ -2104,7 +2104,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x3a670c", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c",
         "face.size": "0x1bc", "face.texture": "0x14", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x3949e8", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x3949e8", "view3d.camera": "0x8c", "doc.setCamera": "0xa60a0", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt"
     },
@@ -2122,7 +2122,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x3a74ac", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c",
         "face.size": "0x1bc", "face.texture": "0x14", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x395818", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x395818", "view3d.camera": "0x8c", "doc.setCamera": "0xa6130", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt",
       "notes": "Half-Life 2 20th anniversary; also Portal, Portal: Revolution (bin/), Lost in Aperture."
@@ -2141,7 +2141,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x3dee94", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c",
         "face.size": "0x1bc", "face.texture": "0x14", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x3ccce4", "view3d.camera": "0x98", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x3ccce4", "view3d.camera": "0x98", "doc.setCamera": "0xa7970", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt"
     },
@@ -2159,7 +2159,7 @@
         "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x200",
         "solid.vtable": "0x46a760", "solid.faceBlocks": "0x120", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x3d8",
         "face.size": "0x1f0", "face.texture": "0x20", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x44be68", "view3d.camera": "0x110", "camera.position": "0x48", "camera.matrix": "0x8", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x44be68", "view3d.camera": "0x110", "doc.setCamera": "0x86290", "camera.position": "0x48", "camera.matrix": "0x8", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/GameConfig.txt"
     },
@@ -2177,7 +2177,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x3e9ba4", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c",
         "face.size": "0x1b4", "face.texture": "0x14", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x3d5630", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x3d5630", "view3d.camera": "0x8c", "doc.setCamera": "0x13bdf0", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt",
       "notes": "Slammin' Hammer 5.2 (Slammin' Source Map Tools, Slartibarty)."
@@ -2193,7 +2193,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xd8", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x4d5764", "solid.faceBlocks": "0xd4", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x230", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x4ce114", "view3d.camera": "0x68", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x4ce114", "view3d.camera": "0x68", "doc.setCamera": "0x5b600", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2214,7 +2214,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x56556c", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c",
         "face.size": "0x1bc", "face.texture": "0x14", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x5522d0", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x5522d0", "view3d.camera": "0x8c", "doc.setCamera": "0xb5a90", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt",
       "notes": "Seen in: Black Mesa"
@@ -2230,7 +2230,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xdc", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x62aa5c", "solid.faceBlocks": "0xd8", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x234", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x612ab8", "view3d.camera": "0x98", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x612ab8", "view3d.camera": "0x98", "doc.setCamera": "0xa5050", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2248,7 +2248,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xd4", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x6d56ec", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x6c0688", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x6c0688", "view3d.camera": "0x8c", "doc.setCamera": "0x8a930", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2266,7 +2266,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xdc", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x617a14", "solid.faceBlocks": "0xd8", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x234", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x6009f4", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x6009f4", "view3d.camera": "0x8c", "doc.setCamera": "0x5d680", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2287,7 +2287,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x3a5714", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c",
         "face.size": "0x1bc", "face.texture": "0x14", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x393a98", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x393a98", "view3d.camera": "0x8c", "doc.setCamera": "0xa6630", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt",
       "notes": "Seen in: Portal Prelude RTX, hl2-vr, portal-rtx"
@@ -2311,7 +2311,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xdc", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x61792c", "solid.faceBlocks": "0xd8", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x234", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x600904", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x600904", "view3d.camera": "0x8c", "doc.setCamera": "0x5d520", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2332,7 +2332,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x3dde94", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c",
         "face.size": "0x1bc", "face.texture": "0x14", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x3cbce4", "view3d.camera": "0x98", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x3cbce4", "view3d.camera": "0x98", "doc.setCamera": "0xa7970", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt",
       "notes": "Seen in: Source SDK Base 2013 Dedicated Server"
@@ -2351,7 +2351,7 @@
         "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x200",
         "solid.vtable": "0x469750", "solid.faceBlocks": "0x120", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x3d8",
         "face.size": "0x1f0", "face.texture": "0x20", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x44ae68", "view3d.camera": "0x110", "camera.position": "0x48", "camera.matrix": "0x8", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x44ae68", "view3d.camera": "0x110", "doc.setCamera": "0x860c0", "camera.position": "0x48", "camera.matrix": "0x8", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/GameConfig.txt",
       "notes": "Seen in: Source SDK Base 2013 Dedicated Server"
@@ -2367,7 +2367,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xd8", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x4d55e4", "solid.faceBlocks": "0xd4", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x230", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x4cdfc4", "view3d.camera": "0x68", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x4cdfc4", "view3d.camera": "0x68", "doc.setCamera": "0x5b760", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2403,7 +2403,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x3dee94", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c",
         "face.size": "0x1bc", "face.texture": "0x14", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x3ccce4", "view3d.camera": "0x98", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x3ccce4", "view3d.camera": "0x98", "doc.setCamera": "0xa7970", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt",
       "notes": "Seen in: css, dod-source"
@@ -2422,7 +2422,7 @@
         "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x200",
         "solid.vtable": "0x46a760", "solid.faceBlocks": "0x120", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x3d8",
         "face.size": "0x1f0", "face.texture": "0x20", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x44be68", "view3d.camera": "0x110", "camera.position": "0x48", "camera.matrix": "0x8", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x44be68", "view3d.camera": "0x110", "doc.setCamera": "0x86290", "camera.position": "0x48", "camera.matrix": "0x8", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/GameConfig.txt",
       "notes": "Seen in: css, dod-source"
@@ -2444,7 +2444,7 @@
         "object.origin": "0x10", "object.mins": "0x40", "object.maxs": "0x4c", "object.parent": "0x4", "entity.vtable": "0x25cf24", "entity.className": "0xc8",
         "entity.classNameLength": "0x40", "entity.keyValues": "0xb0", "entity.keyValueCount": "0xbc", "entity.keyValueSize": "0x250", "entity.keyLength": "0x50", "entity.valueOffset": "0x50",
         "entity.valueLength": "0x200", "solid.vtable": "0x25e164", "solid.faceBlocks": "0xac", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x15c", "face.size": "0x1b4",
-        "face.texture": "0x10", "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x258224", "view3d.camera": "0x64", "camera.position": "0x44",
+        "face.texture": "0x10", "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x258224", "view3d.camera": "0x64", "doc.setCamera": "0x6a530", "camera.position": "0x44",
         "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2465,7 +2465,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x5642fc", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c",
         "face.size": "0x1bc", "face.texture": "0x14", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x550044", "view3d.camera": "0x98", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x550044", "view3d.camera": "0x98", "doc.setCamera": "0xb0d70", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt",
       "notes": "Seen in: gmod"
@@ -2484,7 +2484,7 @@
         "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x200",
         "solid.vtable": "0x6510a0", "solid.faceBlocks": "0x120", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x3d8",
         "face.size": "0x1f0", "face.texture": "0x20", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x62f110", "view3d.camera": "0x110", "camera.position": "0x48", "camera.matrix": "0x8", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x62f110", "view3d.camera": "0x110", "doc.setCamera": "0x981a0", "camera.position": "0x48", "camera.matrix": "0x8", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/win64/GameConfig.txt",
       "notes": "Seen in: gmod"
@@ -2503,7 +2503,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x3dde94", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c",
         "face.size": "0x1bc", "face.texture": "0x14", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x3cbce4", "view3d.camera": "0x98", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x3cbce4", "view3d.camera": "0x98", "doc.setCamera": "0xa7970", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt",
       "notes": "Seen in: hl1sourcedm, hl2dm"
@@ -2522,7 +2522,7 @@
         "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x200",
         "solid.vtable": "0x46a760", "solid.faceBlocks": "0x120", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x3d8",
         "face.size": "0x1f0", "face.texture": "0x20", "face.textureLength": "0x104",
-        "doc.views": "0x58", "view3d.vtable": "0x44be68", "view3d.camera": "0x110", "camera.position": "0x48", "camera.matrix": "0x8", "camera.matrixRows": "0x1"
+        "doc.views": "0x58", "view3d.vtable": "0x44be68", "view3d.camera": "0x110", "doc.setCamera": "0x86290", "camera.position": "0x48", "camera.matrix": "0x8", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/x64/GameConfig.txt",
       "notes": "Seen in: hl1sourcedm, hl2dm"
@@ -2540,7 +2540,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xdc", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x5a67a8", "solid.faceBlocks": "0xd8", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x234", "face.size": "0x1bc", "face.texture": "0x14", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x58fc74", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x58fc74", "view3d.camera": "0x8c", "doc.setCamera": "0x84b50", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
       "gameConfig": "bin/GameConfig.txt",
@@ -2557,7 +2557,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xb8", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x297d2c", "solid.faceBlocks": "0xb4", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x164", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x29148c", "view3d.camera": "0x68", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x29148c", "view3d.camera": "0x68", "doc.setCamera": "0x57530", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2575,7 +2575,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xd4", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x5e80a4", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x5d208c", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x5d208c", "view3d.camera": "0x8c", "doc.setCamera": "0x5e7f0", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2593,7 +2593,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xd4", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x5e90f4", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x5d30dc", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x5d30dc", "view3d.camera": "0x8c", "doc.setCamera": "0x5eb40", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2611,7 +2611,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xd4", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x37cce4", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x36addc", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x36addc", "view3d.camera": "0x8c", "doc.setCamera": "0x5c740", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2629,7 +2629,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xd4", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x3e808c", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x3d49d4", "view3d.camera": "0x94", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x3d49d4", "view3d.camera": "0x94", "doc.setCamera": "0xa6f60", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2647,7 +2647,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0x128", "kv.nodes": "0x8", "kv.alloc": "0x10", "kv.root": "0x18", "kv.nodeSize": "0x260",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0x10", "kv.keyLength": "0x50", "kv.value": "0x60", "kv.valueLength": "0x200",
         "solid.vtable": "0x45d690", "solid.faceBlocks": "0x120", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x3d8", "face.size": "0x1f0", "face.texture": "0x20",
-        "face.textureLength": "0x104", "doc.views": "0x58", "view3d.vtable": "0x43db40", "view3d.camera": "0x108", "camera.position": "0x48", "camera.matrix": "0x8",
+        "face.textureLength": "0x104", "doc.views": "0x58", "view3d.vtable": "0x43db40", "view3d.camera": "0x108", "doc.setCamera": "0x807f0", "camera.position": "0x48", "camera.matrix": "0x8",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2667,7 +2667,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xdc", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x61aa34", "solid.faceBlocks": "0xd8", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x234", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x6039fc", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x6039fc", "view3d.camera": "0x8c", "doc.setCamera": "0x5eb20", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2688,7 +2688,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x3a671c", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c",
         "face.size": "0x1bc", "face.texture": "0x14", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x394a80", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x394a80", "view3d.camera": "0x8c", "doc.setCamera": "0xa5330", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt",
       "notes": "Seen in: sdk2013-dc, sdk2013mp-legacy"
@@ -2704,7 +2704,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xd8", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x4d55e4", "solid.faceBlocks": "0xd4", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x230", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x4cdfbc", "view3d.camera": "0x68", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x4cdfbc", "view3d.camera": "0x68", "doc.setCamera": "0x5b4a0", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2722,7 +2722,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xdc", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x5fe6d4", "solid.faceBlocks": "0xd8", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x234", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x5e7c64", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x5e7c64", "view3d.camera": "0x8c", "doc.setCamera": "0x5e680", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2739,7 +2739,7 @@
         "object.origin": "0x10", "object.mins": "0x40", "object.maxs": "0x4c", "object.parent": "0x4", "entity.vtable": "0x25cf24", "entity.className": "0xc8",
         "entity.classNameLength": "0x40", "entity.keyValues": "0xb0", "entity.keyValueCount": "0xbc", "entity.keyValueSize": "0x250", "entity.keyLength": "0x50", "entity.valueOffset": "0x50",
         "entity.valueLength": "0x200", "solid.vtable": "0x25e164", "solid.faceBlocks": "0xac", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x15c", "face.size": "0x1b4",
-        "face.texture": "0x10", "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x258224", "view3d.camera": "0x64", "camera.position": "0x44",
+        "face.texture": "0x10", "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x258224", "view3d.camera": "0x64", "doc.setCamera": "0x6a530", "camera.position": "0x44",
         "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2757,7 +2757,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xd4", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x44975c", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x4421c4", "view3d.camera": "0x68", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x4421c4", "view3d.camera": "0x68", "doc.setCamera": "0x52c30", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2775,7 +2775,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xd4", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x37cce4", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x36addc", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x36addc", "view3d.camera": "0x8c", "doc.setCamera": "0x5c740", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2793,7 +2793,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xdc", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x617874", "solid.faceBlocks": "0xd8", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x234", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x60088c", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x60088c", "view3d.camera": "0x8c", "doc.setCamera": "0x5d6c0", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2811,7 +2811,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xb8", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x231c04", "solid.faceBlocks": "0xb4", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x210", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x22b474", "view3d.camera": "0x68", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x22b474", "view3d.camera": "0x68", "doc.setCamera": "0x4dbf0", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2829,7 +2829,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xd4", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x24a624", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x243bcc", "view3d.camera": "0x68", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x243bcc", "view3d.camera": "0x68", "doc.setCamera": "0x53190", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2847,7 +2847,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xb8", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x231c04", "solid.faceBlocks": "0xb4", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x210", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x22b474", "view3d.camera": "0x68", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x22b474", "view3d.camera": "0x68", "doc.setCamera": "0x4dbf0", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2865,7 +2865,7 @@
         "entity.classNameLength": "0x40", "entity.keyValues": "0xd4", "kv.nodes": "0x4", "kv.alloc": "0x8", "kv.root": "0x10", "kv.nodeSize": "0x25c",
         "kv.left": "0x0", "kv.right": "0x2", "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x24a624", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c", "face.size": "0x1bc", "face.texture": "0x14",
-        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x243bcc", "view3d.camera": "0x68", "camera.position": "0x44", "camera.matrix": "0x4",
+        "face.textureLength": "0x104", "doc.views": "0x2c", "view3d.vtable": "0x243bcc", "view3d.camera": "0x68", "doc.setCamera": "0x53190", "camera.position": "0x44", "camera.matrix": "0x4",
         "camera.matrixRows": "0x1"
       },
       "shell": { "present": true },
@@ -2886,7 +2886,7 @@
         "kv.key": "0xc", "kv.keyLength": "0x50", "kv.value": "0x5c", "kv.valueLength": "0x200",
         "solid.vtable": "0x3a7744", "solid.faceBlocks": "0xd0", "solid.faceBlockSize": "0x6", "solid.faceCount16": "0x22c",
         "face.size": "0x1bc", "face.texture": "0x14", "face.textureLength": "0x104",
-        "doc.views": "0x2c", "view3d.vtable": "0x395aa8", "view3d.camera": "0x8c", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
+        "doc.views": "0x2c", "view3d.vtable": "0x395aa8", "view3d.camera": "0x8c", "doc.setCamera": "0xa5880", "camera.position": "0x44", "camera.matrix": "0x4", "camera.matrixRows": "0x1"
       },
       "gameConfig": "bin/GameConfig.txt",
       "notes": "Seen in: zps"
