@@ -184,5 +184,5 @@ public static class ModelClipping
     }
 
     private static float? Round(float? v) => v is { } f ? MathF.Round(f, 1) : null;
-    private static float[] XYZ(Vector3 v) => [MathF.Round(v.X, 1), MathF.Round(v.Y, 1), MathF.Round(v.Z, 1)];
+    private static float[] XYZ(Vector3 v) => [MathF.Round(v.X, 1) + 0f, MathF.Round(v.Y, 1) + 0f, MathF.Round(v.Z, 1) + 0f]; // + 0: no "-0"
 }

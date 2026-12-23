@@ -36,5 +36,5 @@ public static class BrushOverlaps
     }
 
     private static bool Inside(ConvexSolid a, ConvexSolid b) => a.Faces.All(f => f.All(p => b.DepthOf(p) > -0.1f));
-    private static float[] XYZ(Vector3 v) => [MathF.Round(v.X, 1), MathF.Round(v.Y, 1), MathF.Round(v.Z, 1)];
+    private static float[] XYZ(Vector3 v) => [MathF.Round(v.X, 1) + 0f, MathF.Round(v.Y, 1) + 0f, MathF.Round(v.Z, 1) + 0f]; // + 0: no "-0"
 }
