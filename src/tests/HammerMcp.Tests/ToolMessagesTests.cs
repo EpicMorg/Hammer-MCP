@@ -25,12 +25,12 @@ public class ToolMessagesTests
         ToolMessages.Append(b, "second!");
 
         Assert.Equal(1, BinaryPrimitives.ReadInt32LittleEndian(b.AsSpan(8)));
-        Assert.Equal(0x20UL + 16 + 5 + 16 + 7, BinaryPrimitives.ReadUInt64LittleEndian(b.AsSpan(20)));
+        Assert.Equal(0x20UL + 16 + 6 + 16 + 8, BinaryPrimitives.ReadUInt64LittleEndian(b.AsSpan(20)));
         Assert.Equal(2UL, BinaryPrimitives.ReadUInt64LittleEndian(b.AsSpan(28)));
-        var second = b.AsSpan(4 + 0x20 + 16 + 5);
+        var second = b.AsSpan(4 + 0x20 + 16 + 6);
         Assert.Equal(1UL, BinaryPrimitives.ReadUInt64LittleEndian(second));
-        Assert.Equal(7UL, BinaryPrimitives.ReadUInt64LittleEndian(second[8..]));
-        Assert.Equal("second!", Encoding.UTF8.GetString(second.Slice(16, 7)));
+        Assert.Equal(8UL, BinaryPrimitives.ReadUInt64LittleEndian(second[8..]));
+        Assert.Equal("second!\0", Encoding.UTF8.GetString(second.Slice(16, 8)));
     }
 
     [Theory]

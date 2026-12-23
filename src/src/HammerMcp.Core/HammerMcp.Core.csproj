@@ -16,4 +16,7 @@
     <EmbeddedResource Include="..\..\registry\hammers.json" LogicalName="hammers.json" Link="registry\hammers.json" />
     <EmbeddedResource Include="..\..\registry\ui\*.json" LogicalName="ui/%(Filename).json" Link="registry\ui\%(Filename).json" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="HammerMcp.Tests" />
+  </ItemGroup>
 </Project>

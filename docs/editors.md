@@ -3,7 +3,7 @@
 [Русская версия](editors.ru.md) · [Shell channel](https://github.com/EpicMorg/HammerShell/blob/master/docs/shell-channel.md)
 
 Hammer-MCP recognises the editor by the hash of its exe/DLL and looks it up in the
-[build registry](../src/registry/hammers.json) (190 builds). What it can do then depends on the editor:
+[build registry](../src/registry/hammers.json) (199 builds). What it can do then depends on the editor:
 
 - **Shell edits**: create / change / delete entities through Hammer's [shell channel](https://github.com/EpicMorg/HammerShell/blob/master/docs/shell-channel.md).
 - **Menu commands**: Save, Undo, Redo, Run Map, Check for Problems as `WM_COMMAND` messages to the main window.
@@ -21,11 +21,13 @@ Hammer-MCP recognises the editor by the hash of its exe/DLL and looks it up in t
 | Hammer++ 8867–8873, x86 and x64 | 41 | ● | ● | ● | ● | ● |
 | Hammer++ 8846–8866, x86 and x64 | 78 | — | ● | ● | ● ¹ | ● |
 | Source Level Editor 2.104–3.129 (all GitHub releases) | 8 | ● | ● | ● | ● | ● ² |
-| Stock Hammer, 2013 branch and newer: SDK 2013 SP / MP, HL2, TF2, CS:S, HL1 Source, GMod, ZPS, Portal Prelude RTX, dedicated server; x86 and x64 | 16 | ● | ● | ● | ● | ● |
-| Stock Hammer, older branches: Episode One, Orange Box, Source 2007 / 2009, L4D, L4D2, Alien Swarm, Portal 2, CS:GO, Insurgency, Nuclear Dawn, PVKII and others | 17 | ○ ³ | ○ ³ | ○ ³ | ○ ³ | ○ ³ |
+| Stock Hammer, 2013 branch and newer: SDK 2013 SP / MP, HL2, TF2, CS:S, HL1 Source, GMod, ZPS, Portal Prelude RTX, dedicated server; x86 and x64, December 2026 updates included | 22 | ● | ● | ● | ● | ● |
+| Stock Hammer, older branches: Episode One, Orange Box, Source 2007 / 2009, L4D, L4D2, Alien Swarm, Portal 2, CS:GO, Insurgency, Nuclear Dawn, PVKII, Kayf-Life and others | 18 | ○ ³ | ○ ³ | ○ ³ | ○ ³ | ○ ³ |
 | Psycho-A's SDK repack (old SDK Hammers) | 8 | ○ | ○ | ○ | ○ | ○ |
-| Slammin' Hammer 5.2, Black Mesa Hammer | 2 | ○ | ○ | ○ | ○ | ○ |
+| Slammin' Hammer 5.2, Black Mesa Hammer (2025) | 2 | ○ | ○ | ○ | ○ | ○ |
+| Black Mesa Hammer (November 2026) | 1 | ● | ● | ● | ● | ● |
 | Strata Hammer (Portal: Revolution), x64 | 1 | — | ○ | — | — | — |
+| Strata Hammer (Portal 2: Community Edition), x64 | 1 | ● | ● | — | — | — |
 | Source 2 Hammer (CS2, Dota 2) | 3 | — | — | — | — | — ⁴ |
 | GoldSrc: Valve Hammer Editor 3.4 / 3.5 and its mods (CSM, Neo, Neon) | 7 | — | ● | ● | ● | ● |
 | GoldSrc: Worldcraft 1.1–3.3 | 7 | — | ○ ⁵ | ● ⁵ | ● ⁵ | ● ⁵ |
@@ -57,7 +59,10 @@ Live checks so far (0.9 development builds; each one covers shell edits where th
 the selection with entities and a brush, the camera and a mouse-wheel step):
 
 - Hammer++: 8873 TF2 x64, 8862, 8849 and 8846 x86 (no shell channel).
-- Stock Hammer: TF2 x64, HL2 (2024) x86, Garry's Mod x86 and x64, Counter-Strike: Source x64, Nuclear Dawn.
+- Stock Hammer: TF2 x64, HL2 (2024) x86, Garry's Mod x86 and x64, Counter-Strike: Source x64, Nuclear Dawn; the December 2026
+  updates of TF2, Source SDK Base 2013 MP and Garry's Mod, x86 and x64 each.
+- Black Mesa (November 2026). Portal 2: Community Edition: shell edits only.
+- Moving the camera (`look_around`, `hammer_look_at`): Hammer++ 8846, HL2, Black Mesa and the December 2026 builds above.
 - Source Level Editor 3.129; Valve Hammer Editor 3.4 and 3.5; Worldcraft 3.3; CS2 (map reading incl. unsaved state).
 
 Static rows become live ones as they are checked; the registry records the details per build.
@@ -68,8 +73,9 @@ Static rows become live ones as they are checked; the registry records the detai
   Hammer.
 - **Stock Hammer** and all its forks (Hammer++, Slammin', Black Mesa, Strata, …) use the same command ids for the key
   menu items, so menu commands work the same way across 152 Source 1 builds.
-- **Strata Hammer** has a Qt-based interface and no shell channel; the adapter is never loaded into it. Hammer-MCP reads
-  its maps, configs and Run Map sequences.
+- **Strata Hammer** has a Qt-based interface; the adapter is never loaded into it. The Portal: Revolution build has no
+  shell channel, the Portal 2: Community Edition build has the stock one (checked live: create, change and delete entities).
+  Hammer-MCP reads its maps, configs and Run Map sequences.
 - **GoldSrc editors** have no shell channel at all; it appeared with Source Hammer 4.x. Hammer-MCP reads `.rmf` /
   `.map` maps, WAD lists and ZHLT / VHLT compile logs.
 - **J.A.C.K.** and Jackhammer are separate editors (not Valve code); Hammer-MCP reads their game configs, maps and

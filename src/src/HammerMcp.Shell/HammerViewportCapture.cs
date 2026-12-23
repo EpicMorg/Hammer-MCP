@@ -51,7 +51,14 @@ public static partial class HammerViewportCapture
             if (HammerBrushWindow.ActiveDocument(frame) != document || !NativeMethods.IsWindowVisible(pane.Window))
                 throw new InvalidOperationException("The active Hammer document or viewport changed during capture.");
             var label = pane.Camera ? "3D" : $"2D {++orthographic}";
-            if (CapturePane(pane.Window, label, pane.Camera, maxSize) is { } image)
+            var image = CapturePane(pane.Window, label, pane.Camera, maxSize);
+            if (image is null)
+                using (KeepDrawing(editor))
+                {
+                    Thread.Sleep(400);
+                    image = CapturePane(pane.Window, label, pane.Camera, maxSize);
+                }
+            if (image is not null)
                 images.Add(image);
             else
                 warnings.Add("The 3D viewport did not render a usable frame. Bring Hammer to the foreground and aim the camera at geometry, then try again.");
@@ -81,6 +88,46 @@ public static partial class HammerViewportCapture
         if (style.StartsWith("1008:", StringComparison.OrdinalIgnoreCase)) return HammerViewportKind.Orthographic;
         return null;
     }
+
+    /// <summary>
+    /// Hammer draws its 3D view only while it is the active program. Until disposed it believes it is (WM_ACTIVATEAPP);
+    /// the focus stays where the user has it.
+    /// </summary>
+    public static IDisposable KeepDrawing(HammerProcess editor)
+    {
+        var frame = editor.MainWindow;
+        if (IsActive(editor))
+            return new Release(null);
+        SendMessageTimeoutW(frame, WmActivateApp, 1, 0, SmtoAbortIfHung, 2000, out _);
+        return new Release(() =>
+        {
+            if (!IsActive(editor))
+                SendMessageTimeoutW(frame, WmActivateApp, 0, 0, SmtoAbortIfHung, 2000, out _);
+        });
+    }
+
+    private const uint WmActivateApp = 0x001C, SmtoAbortIfHung = 0x0002;
+
+    private static bool IsActive(HammerProcess editor)
+    {
+        GetWindowThreadProcessId(GetForegroundWindow(), out var pid);
+        return pid == (uint)editor.ProcessId;
+    }
+
+    private sealed class Release(Action? action) : IDisposable
+    {
+        private Action? _action = action;
+        public void Dispose() => Interlocked.Exchange(ref _action, null)?.Invoke();
+    }
+
+    [LibraryImport("user32.dll")]
+    private static partial nint GetForegroundWindow();
+
+    [LibraryImport("user32.dll")]
+    private static partial uint GetWindowThreadProcessId(nint window, out uint pid);
+
+    [LibraryImport("user32.dll")]
+    private static partial nint SendMessageTimeoutW(nint window, uint message, nint w, nint l, uint flags, uint timeout, out nint result);
 
     [SupportedOSPlatform("windows10.0.14393")]
     private static HammerViewportImage? CapturePane(nint window, string label, bool camera, int maxSize)

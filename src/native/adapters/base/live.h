@@ -1,5 +1,5 @@
 // Layer 2: reads what Hammer holds in memory (the selection, the 3D camera) by a per-build layout that the server sends
-// in its profile ("features": {"activeDoc": "0x…", "doc.selection": "0x…", …}, see PROTOCOL.md). Read-only: every read
+// in its profile ("features": {"activeDoc": "0x…", "doc.selection": "0x…", …}, see PROTOCOL.md). Every read
 // goes through ReadProcessMemory on our own process, so a wrong address gives an error, never a crash. Call on Hammer's
 // UI thread (the editor changes these structures there).
 #pragma once
@@ -19,5 +19,9 @@ std::string Reason();
 // id (if not empty) is repeated in the answer
 std::string Selection(const std::string& id);
 std::string Camera(const std::string& id);
+
+// moves the camera of every view with Hammer's own document method (doc.setCamera) and answers like Camera();
+// v = position x y z, look-at point x y z
+std::string SetCamera(const std::string& id, const float (&v)[6]);
 
 }  // namespace live

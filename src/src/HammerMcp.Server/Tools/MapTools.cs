@@ -85,50 +85,71 @@ public sealed class MapTools(HammerTarget target, GameData gameData)
     }
 
     [McpServerTool(Name = "check_model_clipping", ReadOnly = true)]
-    [Description("Find candidates for visual inspection in a saved Source 1 VMF: positive-volume overlaps of prop model view boxes (hull bounds when the view box is empty) with brush boxes or other props. Uses world-axis bounds, not mesh collision. Brush indices are traversal order; coordinates locate each brush.")]
-    public object CheckModelClipping(string? configName = null, int limit = 100)
+    [Description("Props of the saved Source 1 map that go into brushes or into each other, measured on the model's own triangles and on its collision model (.phy). Kinds, worst first: buried (the whole model is inside one brush; sunk into several at once it gives a hit for each), through (it comes out on the other side of the brush), sunk (goes in), prop (two props), collision (only the collision models meet, nothing shows), box (model geometry unreadable: only the boxes overlap). depth = how deep the visible model goes, collisionDepth = the same for its collision model (less certain for models that are not static props); units. A lamp set 2 units into a wall is normal: judge by kind, depth and place, and look before calling it a mistake. Triggers, clips and other invisible volumes are ignored; displacements are not checked (listed).")]
+    public object CheckModelClipping(string? configName = null,
+        [Description("Ignore anything shallower, in units")] float minDepth = 1, int limit = 50)
     {
         var (path, _) = target.MapSource(false);
-        if (!string.Equals(Path.GetExtension(path), ".vmf", StringComparison.OrdinalIgnoreCase) || path is null)
+        if (path is null || !string.Equals(Path.GetExtension(path), ".vmf", StringComparison.OrdinalIgnoreCase))
             return new { error = "open a saved Source 1 VMF" };
         var selection = gameData.Select(configName);
         if (selection.Active is null || gameData.Assets(selection.Active) is not {} assets)
             return new { error = selection.Problem ?? "could not resolve model search paths for this game config" };
-        return ModelClipping.Check(path, assets, Math.Clamp(limit, 1, 1000));
+        try
+        {
+            return ModelClipping.Check(path, assets, Depth(minDepth), Math.Clamp(limit, 1, 1000));
+        }
+        catch (InvalidDataException e)
+        {
+            return new { error = e.Message };
+        }
     }
+
+    [McpServerTool(Name = "check_brush_overlaps", ReadOnly = true)]
+    [Description("Brushes of the saved Source 1 map that share volume: duplicate (same body twice), inside (one wholly inside another), overlap. depth = the shortest move that separates them, units. World brushes and func_* entities; triggers, clips, sky and other invisible volumes are ignored, displacement brushes are only listed. func_detail running into a wall is common and harmless; duplicates and overlapping world brushes usually are mistakes.")]
+    public object CheckBrushOverlaps([Description("Ignore anything shallower, in units")] float minDepth = 1, int limit = 50)
+    {
+        var (path, _) = target.MapSource(false);
+        if (path is null || !string.Equals(Path.GetExtension(path), ".vmf", StringComparison.OrdinalIgnoreCase))
+            return new { error = "open a saved Source 1 VMF" };
+        try
+        {
+            using var reader = new StreamReader(path);
+            return BrushOverlaps.Check(reader, Depth(minDepth), Math.Clamp(limit, 1, 1000));
+        }
+        catch (InvalidDataException e)
+        {
+            return new { error = e.Message };
+        }
+    }
+
+    private static float Depth(float v) => float.IsFinite(v) ? Math.Clamp(v, 0.1f, 1024) : 1;
 
     [McpServerTool(Name = "check_cubemaps", ReadOnly = true)]
-    [Description("Inspect env_cubemap projection settings in the saved map using Black Mesa conventions. Reports disabled correction, missing explicit box bounds, malformed vectors and inverted or empty boxes.")]
-    public object CheckCubemaps(bool fromAutosave = false)
+    [Description("env_cubemap entities of the map: placement (inside a wall, two at one place, assigned to faces that no longer exist) and parallax correction in the way the game does it - Black Mesa: parallax with boxmin / boxmax on the cubemap; Mapbase, Strata and other custom VBSPs: a parallax_obb brush named in parallaxobb (missing, ambiguous, not a box, cubemap outside it, volumes nobody uses). correction = on, off or broken. Off is not an error: outdoors it is right, in a box-shaped room with reflective floors the reflections will drift.")]
+    public object CheckCubemaps(bool fromAutosave = false, string? configName = null)
     {
-        var (entities, error) = LoadMap(fromAutosave);
-        if (entities is null) return new { error };
-        var probes = entities.Where(e => e.ClassName.Equals("env_cubemap", StringComparison.OrdinalIgnoreCase))
-            .Select(e =>
+        var (path, source) = target.MapSource(fromAutosave);
+        if (path is null)
+            return new { error = "no saved map open in the attached Hammer" };
+        VmfBrushSnapshot? brushes = null;
+        string? note = null;
+        if (string.Equals(Path.GetExtension(path), ".vmf", StringComparison.OrdinalIgnoreCase))
+            try
             {
-                var mode = e.KeyValues.GetValueOrDefault("parallax") ?? "0";
-                var issues = new List<string>();
-                var min = e.KeyValues.GetValueOrDefault("boxmin");
-                var max = e.KeyValues.GetValueOrDefault("boxmax");
-                if (mode == "1")
-                {
-                    var lo = ReadBound("boxmin", min, issues);
-                    var hi = ReadBound("boxmax", max, issues);
-                    if (lo is {} a && hi is {} b && (a.X >= b.X || a.Y >= b.Y || a.Z >= b.Z))
-                        issues.Add("boxmin must be below boxmax on every axis");
-                }
-                else if (mode != "0") issues.Add("parallax must be 0 or 1");
-                return new { e.Id, parallax = mode, boxmin = min, boxmax = max, issues };
-            }).ToList();
-        return new { source = _source, total = probes.Count, probes };
-    }
-
-    private static System.Numerics.Vector3? ReadBound(string key, string? raw, List<string> issues)
-    {
-        if (VmfEntities.ParseVector(raw) is {} v && float.IsFinite(v.X) && float.IsFinite(v.Y) && float.IsFinite(v.Z))
-            return v;
-        issues.Add(raw is null ? $"{key} is missing from the map" : $"{key} must contain three finite coordinates");
-        return null;
+                using var reader = new StreamReader(path);
+                brushes = VmfBrushSnapshot.Parse(reader);
+            }
+            catch (InvalidDataException e)
+            {
+                note = $"brush geometry not checked: {e.Message}";
+            }
+        CubemapCheck.Scheme? scheme = null;
+        if (LoadFgd(configName).Fgd?.Resolve("env_cubemap") is { } cls)
+            scheme = cls.Properties.Any(p => p.Name.Equals("parallaxobb", StringComparison.OrdinalIgnoreCase)) ? CubemapCheck.Scheme.Brush
+                : cls.Properties.Any(p => p.Name.Equals("boxmin", StringComparison.OrdinalIgnoreCase)) ? CubemapCheck.Scheme.Box
+                : null; // a stock FGD: the map may still carry the keys of a custom compiler
+        return new { source, note, result = CubemapCheck.Check(MapEntities.Read(path), brushes, scheme) };
     }
 
     [McpServerTool(Name = "get_entity", ReadOnly = true)]

@@ -84,7 +84,7 @@ adapter also reads the live selection and 3D camera on builds with a known memor
 ² Memory layout derived from the binaries; live check pending.
 
 Checked live so far: Hammer++ 8873 (x64 and x86), 8862, 8849 and 8846; stock Hammer of TF2 x64, HL2, Garry's Mod x86 / x64,
-CS:S x64, Nuclear Dawn, Portal 2, L4D, L4D2, Alien Swarm, Reactive Drop and Insurgency; Source Level Editor 3.129; Valve Hammer Editor 3.4 and 3.5; Worldcraft 3.3;
+CS:S x64, Nuclear Dawn, Portal 2, L4D, L4D2, Alien Swarm, Reactive Drop, Insurgency, Black Mesa and Source SDK Base 2013 MP; Strata Hammer of Portal 2: Community Edition (shell edits); Source Level Editor 3.129; Valve Hammer Editor 3.4 and 3.5; Worldcraft 3.3;
 CS2 and Dota 2; the rest comes from static analysis of the binaries. Per-build details, what is live-checked and what is not:
 **[editor support matrix](docs/editors.md)**. Reports for other builds are very welcome.
 
@@ -146,7 +146,10 @@ The release also has `hammer-mcp-cli.exe` - the same server for MCP clients that
 | `pending_changes` | Approval mode: what is waiting for the user and what they decided |
 | `hammer_selection` · `hammer_camera` (0.9) | With the adapter: what is selected in Hammer right now (entities with keyvalues, brushes with faces and textures) and where the 3D view looks |
 | `hammer_ui` (0.9) | What is known about the attached Hammer's UI: menu and dialog ids, verified step-by-step recipes |
-| `check_model_clipping` · `check_cubemaps` (0.9) | Saved map: props whose model boxes overlap brushes or other props (candidates to look at), `env_cubemap` projection settings |
+| `check_model_clipping` (1.0) | Saved Source 1 map: props that go into brushes or into each other, measured on the model's own triangles and its collision model: buried, through, sunk, how deep |
+| `check_brush_overlaps` (1.0) | Saved Source 1 map: duplicate brushes, brushes inside others, overlaps with their depth |
+| `check_cubemaps` (1.0) | `env_cubemap`: inside a wall, two at one place, lost faces, and parallax correction both ways: `boxmin` / `boxmax` (Black Mesa) and `parallax_obb` (Mapbase, Strata) |
+| `look_around` · `hammer_look_at` (1.0) | With the adapter: pictures of a place from several sides, the camera is put back afterwards; or move the camera there for the user |
 
 **Modes:** *Auto* (best available: the adapter if you connected it, otherwise the shell channel, otherwise read-only) ·
 *Basic* (read-only) · *Shell* (live edits + menu through the shell channel only) · *Advanced* (strict adapter-only mode, for debugging).
@@ -249,7 +252,7 @@ src/native/                 C++ injector and adapter (CMake; MSVC or clang-cl), 
 - [x] Adapter, layer 2 (0.9): live read of the selection and the 3D camera (per-build memory layouts; Hammer++, stock Source Hammer of every branch since Orange Box, SLE, GoldSrc 3.4 / 3.5)
 - [ ] Layer 2 for Episode One; live checks of the static layouts; docked panels in Hammer
 - [ ] Viewport images, live brush edits, BSP visibility audit (from the [HammerOMP-MCP fork](https://github.com/EpicMorg/Hammer-MCP/issues/1))
-- [ ] Cubemap and model clipping checks with a look through the camera
+- [x] Cubemap, model clipping and brush overlap checks with a look through the camera
 
 ## Releases
 

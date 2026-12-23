@@ -99,6 +99,7 @@ a flat object of `"name": "0x…"`:
 | `doc.selectionBounds` | offset of the selection's mins (maxs follow) |
 | `view3d.vtable`, `view3d.camera` | the 3D view's vtable and the offset of its camera pointer |
 | `camera.position`, `camera.matrix` / `camera.forward`, `camera.fov` | camera fields; `matrix` = OpenGL modelview (forward = minus its third row) |
+| `doc.setCamera` | address (module-relative) of the document method that moves the camera of every view: `void (const Vector* position, const Vector* target, const float* zoom2d)`, thiscall on the document, any argument may be null; it rebuilds the matrices and marks the views for redraw. UI thread only |
 | `object.origin`, `.mins`, `.maxs`, `.parent` | fields of every map object |
 | `entity.vtable`, `.className`, `.classNameLength`, `.keyValues`, `.keyValueCount`, `.keyValueSize`, `.keyLength`, `.valueOffset`, `.valueLength` | entities: class name and the key/value array |
 | `solid.vtable`, `.faces`, `face.size`, `.texture`, `.textureLength` | solids: the face array (`new[]`, count right before it) and each face's texture |
@@ -111,6 +112,7 @@ thread. Other objects in the selection are reported by their RTTI class name (`g
 |---|---|---|
 | → adapter | `{"cmd":"get_selection","id":"…"}` | → `{"type":"selection","id":"…","count":N,"bounds":{"mins":[…],"maxs":[…]},"items":[…],"truncated":true?}` (first 200 items) |
 | → adapter | `{"cmd":"get_camera","id":"…"}` | → `{"type":"camera","id":"…","position":[…],"forward":[…],"yaw":°,"pitch":° (positive = down),"fov":°}` |
+| → adapter | `{"cmd":"set_camera","id":"…","view":"x y z tx ty tz"}` | moves the camera of all views to x y z, looking at tx ty tz, with Hammer's own method (`doc.setCamera`); → the new `camera`. The 2D views are centred there too |
 | adapter → | `{"type":"selection",…}` without `id` | the user chose **Send selection to agent** (enabled when the server is connected and the layout has a selection) |
 | adapter → | `{"type":"error","id":"…","message":"…"}` | no map open, layout does not match, Hammer busy (no answer from its window in 3 s) |
 
