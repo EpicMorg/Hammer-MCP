@@ -21,6 +21,8 @@ All notable changes to Hammer-MCP. Versions follow [SemVer](https://semver.org/)
 - View > Theme: five VGUI colour schemes (GoldSrc, Steam, Bloodlines, CsmTheme, CsmBlack), saved right away.
 
 ### Fixed
+- `hammer_look_at` turns the camera in Hammer++ also when Hammer is in the background; before, the camera arrived but kept looking the old way.
+- The agent is told that in Hammer++ one undo can take back several entity edits in a row and the step before them.
 - Hammer++ could crash when the adapter was asked for something while a map was loading. Such requests are now refused, and one that arrives too late is dropped.
 - The window: an unexpected error in a button no longer ends the program, Exit works even when disconnecting fails, Esc in the Logs tab clears the selection so the log follows again.
 - `check_model_clipping` compared bounding boxes only and took triggers for walls. It now measures the model's triangles and its `.phy` collision against the brushes and displacements and names brush ids, kind and depth. Models without `$staticprop` are posed by their first animation frame, as Hammer draws them; before, most stood a quarter turn off, also when a prop was placed on top of one.
